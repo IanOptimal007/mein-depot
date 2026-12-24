@@ -6,11 +6,7 @@
     "ueberschrift": "Ruhige Weihnachten.",
     "titel": "Heute musst du nichts tun.",
     "text": "Am 24. Dezember sind die US-Börsen noch einmal gestiegen. Trump will das neue Chip-Gesetz unterschreiben, und China droht mit einer Antwort.",
-    "hinweis": {
-      "text": "Bis zum 4. Januar: kurz mit Ian auf deinen Freistellungsauftrag schauen.",
-      "ziel": "t-steuer",
-      "bis": "2027-01-04"
-    }
+    "hinweis": null
   },
   "nachrichten": [
     {
@@ -223,9 +219,9 @@
       "zeile": "Die Vorabpauschale. Sie kommt jedes Jahr.",
       "heute": "Heute wird die kleine ETF-Steuer fällig.",
       "worum": "Die Vorabpauschale ist eine kleine Steuer-Vorauszahlung auf ETFs. Sie gilt am 4. Januar als fällig. Die Bank bucht sie in den Tagen danach ab, wenn etwas zu zahlen ist. Beim späteren Verkauf wird sie angerechnet. Für jeden vollen Monat vor deinem Kauf fällt ein Zwölftel weg. Weil du erst seit Kurzem dabei bist, bleibt sie also klein.",
-      "gut": "Dein Freistellungsauftrag ist bei der Bank eingerichtet und reicht aus. Dann wird nichts abgebucht.",
-      "wenigerGut": "Es gibt keinen Auftrag. Dann bucht die Bank einen kleinen Betrag ab. Zu viel gezahlte Steuer kannst du dir über die Steuererklärung zurückholen.",
-      "tun": "Ob dein Auftrag eingerichtet ist, wissen wir noch nicht. Schau am besten vor dem 4. Januar mit Ian nach.",
+      "gut": "Dein Freistellungsauftrag reicht für die kleine Steuer aus. Dann wird nichts abgebucht.",
+      "wenigerGut": "Der Auftrag reicht nicht ganz aus. Dann bucht die Bank einen kleinen Betrag ab. Zu viel gezahlte Steuer kannst du dir über die Steuererklärung zurückholen.",
+      "tun": "Du musst nichts tun. Dein Freistellungsauftrag bei der Bank ist eingerichtet.",
       "betrifft": [
         "Alle deine ETFs",
         "Nicht die Nvidia-Aktie"
