@@ -5,7 +5,7 @@ Braucht ffmpeg. Beim ersten Mal laedt es die Stimme (rund 390 MB) von HuggingFac
 import json, os, re, subprocess, sys, tempfile
 W = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); Z = os.path.join(W, 'stimme')
 # F1 bis F5 weiblich, M1 bis M5 maennlich. Bei einer anderen Stimme vorher alle mp3 loeschen
-STIMME, TEMPO = 'F3', 1.0
+STIMME, TEMPO = 'M4', 1.0
 TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 glatt = lambda t: re.sub(r'[\s\u00ad]+', ' ', t).strip()

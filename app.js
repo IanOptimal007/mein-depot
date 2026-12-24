@@ -120,7 +120,7 @@ const Leiste = {
   zeile(y) { const z = this.reihe?.[Math.max(0, Math.min(144, Math.round(y)))]; return z ? '#' + z.map(x => x.toString(16).padStart(2, '0')).join('') : ''; },
   setze() {
     if (Intro.an) return; const f = this.farbe(); if (f === this.jetzt) return; this.jetzt = f;
-    document.querySelector('meta[name=theme-color]').content = f; document.documentElement.style.backgroundColor = breit() ? '' : f;
+    document.querySelector('meta[name=theme-color]').content = f; document.documentElement.style.backgroundColor = breit() ? '' : f; document.documentElement.style.setProperty('--leiste', f);
   }
 };
 const band = () => `<div class="band" aria-hidden="true"><img alt="" src="${esc(bild)}"></div>`;
@@ -460,7 +460,7 @@ const Voll = {
   },
   aus() {
     if (!this.an) return; const s = this.pos ?? scrollY; this.an = false; this.pos = null;
-    document.documentElement.classList.remove('voll'); $('detail').scrollTop = s; scrollTo(0, this.start);
+    document.documentElement.classList.remove('voll'); $('detail').style.top = this.start + 'px'; $('detail').scrollTop = s; scrollTo(0, this.start);
   }
 };
 function hintergrund(aus) { for (const t of TABS) $('v-' + t).inert = aus; }
@@ -471,7 +471,7 @@ function oeffne(id, inhalt) {
   d.innerHTML = `${band()}<button type="button" class="zurueck" id="zurueck">${breit() ? 'Schließen' : 'Zurück'}</button><h1 id="d-titel" tabindex="-1">${esc(inhalt[1])}</h1>${Extra.knopf}${inhalt[2]}`;
   Extra.stopp(); Extra.regler();
   document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen')); document.querySelector(`#v-${tab} a.karte[href="#${CSS.escape(id)}"]`)?.classList.add('offen');
-  d.hidden = false; d.scrollTop = 0; if (Voll.an) scrollTo(0, 0); if (!breit()) hintergrund(true);
+  d.style.top = breit() ? '' : scrollY + 'px'; d.hidden = false; d.scrollTop = 0; if (Voll.an) scrollTo(0, 0); if (!breit()) hintergrund(true);
   $('zurueck').onclick = schliessen;
   if (!still.matches && breit()) {
     if (!war) d.animate({ opacity: [0, 1], transform: ['translateX(40px) scale(.98)', 'none'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
@@ -561,7 +561,7 @@ still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pr
 addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
 /* Fenster wird breit oder schmal: Bilder, Leinwände und Seiten neu ordnen */
 breitMq.addEventListener('change', () => {
-  Voll.aus(); klasseBreit(); if (!D) return; const o = offen;
+  Voll.aus(); klasseBreit(); $('detail').style.top = ''; if (!D) return; const o = offen;
   if (o) { offen = null; $('detail').hidden = true; $('detail').innerHTML = ''; hintergrund(false); }
   for (const t of TABS) $('v-' + t).hidden = t !== tab && !(breit() && t === 'heute');
   $('tief').style.transform = ''; Winter.stop(); schneeStop(true); Himmel.stop(); bild = ''; landschaft(); tiefe(); Wetter.pruefe();
