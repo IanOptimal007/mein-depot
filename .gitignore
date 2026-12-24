@@ -1,0 +1,17 @@
+v/
+weit/
+saison/
+gross/
+r/
+dach/
+extra/
+tier/
+__pycache__/
+*.png
+*.exr
+*.npy
+*.raw
+*.log
+*.stat
+berg/ero
+berg/therm
