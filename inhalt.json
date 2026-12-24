@@ -1,11 +1,11 @@
 {
   "stand": "2026-12-24",
-  "standText": "24. Dezember 2026, früh am Morgen",
+  "standText": "24. Dezember 2026, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Ruhig in die Feiertage.",
+    "ueberschrift": "Ruhige Weihnachten.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Die USA und China haben ihren Handelsfrieden bis Juli verlängert. Beim Streit um Computerchips war am 23. Dezember noch alles offen.",
+    "text": "Am 24. Dezember sind die US-Börsen noch einmal gestiegen. Trump will das neue Chip-Gesetz unterschreiben, und China droht mit einer Antwort.",
     "hinweis": {
       "text": "Bis zum 4. Januar: kurz mit Ian auf deinen Freistellungsauftrag schauen.",
       "ziel": "t-steuer",
@@ -14,13 +14,52 @@
   },
   "nachrichten": [
     {
+      "id": "n-chips",
+      "titel": "Trump will unterschreiben",
+      "zeile": "Es geht um das Chip-Gesetz. China droht mit einer Antwort.",
+      "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. China droht mit Gegenmaßnahmen, hat aber keine genannt.",
+      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem leicht im Plus. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
+      "fest": "Am Abend des 24. Dezember war noch keine Unterschrift gemeldet. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berechnungen der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
+      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Trump selbst sagt, das Gesetz könne viele Probleme machen. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
+      "quellen": [
+        {
+          "name": "CBS News (Englisch)",
+          "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+        },
+        {
+          "name": "cash.ch",
+          "url": "https://www.cash.ch/news/trump-will-paket-zu-china-exportkontrollen-unterzeichnen-994882"
+        },
+        {
+          "name": "AIStockWire (Englisch)",
+          "url": "https://aistockwire.com/blog/when-does-chip-export-bill-take-effect-nvidia-nvda-asml-december-2026"
+        },
+        {
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html"
+        },
+        {
+          "name": "Kalkine (Englisch)",
+          "url": "https://kalkine.com/news/general-news/ai-stocks-rise-on-christmas-eve-anthropic-nasdaqant-and-nvidia-nasdaqnvda-close-higher"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
+        },
+        {
+          "name": "Stock Analysis (Englisch)",
+          "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
+        }
+      ]
+    },
+    {
       "id": "n-china",
       "titel": "Handelsfrieden verlängert",
       "zeile": "Die USA und China gewinnen ein halbes Jahr.",
       "passiert": "Die USA und China verzichten weiter auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern. Das gab die US-Regierung am 23. Dezember bekannt. Die Pause sollte am 10. Januar enden. Jetzt gilt sie bis zum 10. Juli 2027.",
       "fuerDich": "Das ist eine gute Nachricht für fast alle deine Anlagen. Viele Firmen in deinen ETFs verkaufen in die ganze Welt und können jetzt besser planen.",
       "fest": "Das neue Enddatum ist der 10. Juli 2027. Auch China lockert weiter seine Ausfuhrregeln für seltene Erden. Das sind Rohstoffe, die viele Fabriken brauchen.",
-      "einschaetzung": "Der Streit ist damit aufgeschoben und nicht gelöst. Das neue Chip-Gesetz der USA könnte den Frieden wieder belasten.",
+      "einschaetzung": "Der Streit ist damit aufgeschoben und nicht gelöst. Trump will das neue Chip-Gesetz unterschreiben. Das könnte den Frieden wieder belasten.",
       "quellen": [
         {
           "name": "Joyn Newstime",
@@ -29,57 +68,61 @@
         {
           "name": "Spectrum News (Englisch)",
           "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/23/us-china-trade-truce-july-2027"
+        },
+        {
+          "name": "CBS News (Englisch)",
+          "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
         }
       ]
     },
     {
-      "id": "n-chips",
-      "titel": "Chip-Gesetz: China droht",
-      "zeile": "Am 23. Dezember war noch nichts entschieden.",
-      "passiert": "Der US-Kongress, also das Parlament der USA, will leistungsstarke KI-Chips von China fernhalten. Trump lässt offen, ob er das Gesetz unterschreibt. China droht mit Gegenmaßnahmen. Laut einem Bericht vom 23. Dezember überlegt das Land, den Verkauf seltener Erden ins Ausland stark zu begrenzen oder ganz zu verbieten. Das sind Rohstoffe, die viele Fabriken brauchen.",
-      "fuerDich": "Deine Nvidia-Aktie schwankt gerade stark. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen, deshalb merkst du es viel weniger.",
-      "fest": "Trump hat zehn Tage Zeit, Sonntage zählen nicht mit. Mehrere Medien rechnen mit dem 1. Januar als letztem Tag, eines nennt den 2. Januar. Tut er nichts, wird das Gesetz normalerweise trotzdem gültig. Ob es in der Pause des Kongresses auch scheitern kann, ist umstritten.",
-      "einschaetzung": "Ob China ernst macht, ist nicht bekannt. Der Bericht stützt sich auf Personen, die nicht genannt werden. Kommt das Gesetz, könnte Nvidia weniger nach China verkaufen. Trump selbst sagt, es könnte die Chip-Aktien stark drücken. Sicher ist das nicht.",
+      "id": "n-dax",
+      "titel": "Die Woche endet im Plus",
+      "zeile": "Der S&P 500 stieg am 24. Dezember um 0,7 Prozent.",
+      "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 gewann dabei 0,7 Prozent. In der ganzen Woche waren es 1,8 Prozent. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX war am 23. Dezember um 1,4 Prozent gestiegen, das war sein fünfter Gewinntag in Folge.",
+      "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
+      "fest": "Am 25. Dezember bleiben beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
+      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
       "quellen": [
         {
-          "name": "Handelsblatt",
-          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
         },
         {
-          "name": "Berliner Zeitung",
-          "url": "https://www.berliner-zeitung.de/article/bericht-china-erwaegt-schaerfere-exportbeschraenkungen-fuer-seltene-erden-wegen-us-chipgesetzen-10730891"
+          "name": "The Private Banker (Englisch)",
+          "url": "https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/"
         },
         {
-          "name": "Der Standard",
-          "url": "https://www.derstandard.at/story/3000000355672/trump-zweifelt-an-us-exportkontrollgesetz-f252r-hochleistungschips?rank=1"
+          "name": "ARIVA",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
         },
         {
-          "name": "Washington Examiner (Englisch)",
-          "url": "https://www.washingtonexaminer.com/news/white-house/4843536/trump-export-control-bill-veto-constitutional-quirk/"
+          "name": "ARIVA",
+          "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
         },
         {
-          "name": "Stock Analysis (Englisch)",
-          "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
-        },
-        {
-          "name": "Radar Digital (Englisch)",
-          "url": "https://www.radardigital.ai/en/articles/s6088-trump-deadline-january-1-pocket-veto/"
-        },
-        {
-          "name": "24/7 Wall St. (Englisch)",
-          "url": "https://247wallst.com/investing/2026/12/23/trump-says-the-china-chip-bill-could-send-chip-stocks-down-very-substantially/"
+          "name": "CapTrader, Handelstage",
+          "url": "https://www.captrader.com/mediathek/boerse-weihnachten-silvester-2026-handelstage/"
         }
       ]
     },
     {
       "id": "n-note",
-      "titel": "Nvidia erholt sich wieder",
-      "zeile": "Erst deutlich runter, dann fast ganz zurück.",
-      "passiert": "Am 22. Dezember fiel Nvidia um 4,6 Prozent, am 23. Dezember stieg es um 4,4 Prozent. Laut einem Zeitungsbericht will die Firma SpaceX im Jahr 2027 sehr viele Chips bei Nvidia kaufen. Es geht um rund 250 Milliarden Dollar. Am Tag davor hatte die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Kreditnote sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann.",
-      "fuerDich": "Der größte Teil des Rückgangs ist aufgeholt. Du siehst daran, wie stark eine einzelne Aktie in zwei Tagen schwanken kann. AA- ist weiterhin eine sehr gute Note.",
+      "titel": "Nvidia hat aufgeholt",
+      "zeile": "Der Rückgang vom 22. Dezember ist wettgemacht.",
+      "passiert": "Am 22. Dezember fiel Nvidia um 4,6 Prozent. Am 23. Dezember stieg es um 4,4 Prozent und am 24. Dezember noch einmal um 0,7 Prozent. Laut einem Zeitungsbericht will die Firma SpaceX im Jahr 2027 sehr viele Chips bei Nvidia kaufen. Es geht um rund 250 Milliarden Dollar. Am 22. Dezember hatte die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Kreditnote sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann.",
+      "fuerDich": "Der Rückgang ist aufgeholt. Du siehst daran, wie stark eine einzelne Aktie in wenigen Tagen schwanken kann. AA- ist weiterhin eine sehr gute Note.",
       "fest": "Die Prüfer bemängeln die Führung und die internen Kontrollen. Behörden untersuchen, ob Nvidia die Exportregeln eingehalten hat. Bisher wurde laut Bericht kein Verstoß festgestellt. Der Ausblick der Prüfer ist negativ, eine weitere Senkung ist also möglich.",
       "einschaetzung": "Der Auftrag von SpaceX ist nicht offiziell bestätigt. Er wäre ungefähr ein Drittel vom erwarteten Umsatz, also den gesamten Verkäufen. Das wäre viel Geschäft, aber auch viel Abhängigkeit von einem Kunden.",
       "quellen": [
+        {
+          "name": "Kalkine (Englisch)",
+          "url": "https://kalkine.com/news/general-news/ai-stocks-rise-on-christmas-eve-anthropic-nasdaqant-and-nvidia-nasdaqnvda-close-higher"
+        },
+        {
+          "name": "AIStockWire (Englisch)",
+          "url": "https://aistockwire.com/blog/when-does-chip-export-bill-take-effect-nvidia-nvda-asml-december-2026"
+        },
         {
           "name": "onvista",
           "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
@@ -99,37 +142,6 @@
         {
           "name": "Taipei Times (Englisch)",
           "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/24/2003869991"
-        }
-      ]
-    },
-    {
-      "id": "n-dax",
-      "titel": "Gute Tage an den Börsen",
-      "zeile": "DAX und S&P 500 legen vor Weihnachten zu.",
-      "passiert": "Der DAX stieg am 23. Dezember um 1,4 Prozent. Es war der fünfte Gewinntag in Folge. Bis zu seinem Rekord von Mitte November fehlten weniger als 700 Punkte, also knapp 3 Prozent. Der S&P 500 gewann 0,8 Prozent nach einem schwächeren 22. Dezember. Geholfen haben vor allem die Chip-Firmen. Auch Öl wurde billiger.",
-      "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
-      "fest": "Die Frankfurter Börse macht am 24. und 25. Dezember Pause. In den USA wird am 24. Dezember kürzer gehandelt und am 25. Dezember gar nicht. Am 28. Dezember geht es an beiden Börsen weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres.",
-      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
-      "quellen": [
-        {
-          "name": "ARIVA",
-          "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
-        },
-        {
-          "name": "finanzen.ch",
-          "url": "https://www.finanzen.ch/nachrichten/aktien/aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-richtung-rekordhoch-1036852037"
-        },
-        {
-          "name": "CapTrader, Handelstage",
-          "url": "https://www.captrader.com/mediathek/boerse-weihnachten-silvester-2026-handelstage/"
-        },
-        {
-          "name": "ABC News (Englisch)",
-          "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
-        },
-        {
-          "name": "Coinpaper (Englisch)",
-          "url": "https://coinpaper.com/40841/is-the-stock-market-open-on-christmas-eve-2026-nyse-and-nasdaq-holiday-hours"
         }
       ]
     },
@@ -167,17 +179,25 @@
       "datum": "2027-01-01",
       "unbestaetigt": true,
       "titel": "Frist für das Chip-Gesetz",
-      "zeile": "Trump kann auch früher entscheiden.",
+      "zeile": "Trump will unterschreiben, vielleicht schon früher.",
       "heute": "Heute endet wohl die Frist für das Chip-Gesetz.",
-      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump kann das Gesetz unterschreiben oder ablehnen. Mehrere Medien berechnen den 1. Januar als letzten Tag, eines nennt den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
-      "gut": "Es gibt bald Klarheit, und der Streit mit China wird nicht schärfer.",
-      "wenigerGut": "China antwortet mit Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen, oder es bleibt lange unklar. Dann können Chip-Aktien wie Nvidia stark schwanken.",
+      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump hat am 24. Dezember gesagt, dass er das Gesetz unterschreiben will. Einen Tag nannte er nicht. Mehrere Medien berechnen den 1. Januar als letzten Tag, eines nennt den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
+      "gut": "Es gibt Klarheit, und China antwortet zurückhaltend.",
+      "wenigerGut": "China antwortet mit harten Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen. Dann können Chip-Aktien wie Nvidia stark schwanken.",
       "betrifft": [
         "Nvidia",
         "S&P 500",
         "MSCI World"
       ],
       "quellen": [
+        {
+          "name": "CBS News (Englisch)",
+          "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+        },
+        {
+          "name": "AIStockWire (Englisch)",
+          "url": "https://aistockwire.com/blog/when-does-chip-export-bill-take-effect-nvidia-nvda-asml-december-2026"
+        },
         {
           "name": "Stock Analysis (Englisch)",
           "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
@@ -409,10 +429,18 @@
       "id": "a-nvidia",
       "titel": "Nvidia",
       "vielLos": true,
-      "zeile": "Erst stark gefallen, dann fast ganz erholt.",
+      "zeile": "Am 24. Dezember 0,7 Prozent im Plus. Der Rückgang ist aufgeholt.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
-      "achten": "Unterschreibt Trump das Chip-Gesetz, und wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
+      "achten": "Trump will das Chip-Gesetz unterschreiben. Wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
+        {
+          "name": "Kalkine (Englisch)",
+          "url": "https://kalkine.com/news/general-news/ai-stocks-rise-on-christmas-eve-anthropic-nasdaqant-and-nvidia-nasdaqnvda-close-higher"
+        },
+        {
+          "name": "CBS News (Englisch)",
+          "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+        },
         {
           "name": "onvista",
           "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
@@ -438,7 +466,7 @@
     {
       "id": "a-world",
       "titel": "MSCI World",
-      "zeile": "Nichts Eigenes. Die US-Börsen legten am 23. Dezember zu.",
+      "zeile": "Nichts Eigenes. Die US-Börsen legten am 24. Dezember zu.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -451,32 +479,32 @@
           "url": "https://live.deutsche-boerse.com/index/msci-world?mic=ARIVA"
         },
         {
-          "name": "ABC News (Englisch)",
-          "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
         }
       ]
     },
     {
       "id": "a-sp500",
       "titel": "S&P 500",
-      "zeile": "Am 23. Dezember 0,8 Prozent im Plus.",
+      "zeile": "Am 24. Dezember 0,7 Prozent im Plus.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "Vom Wochenbeginn bis zum 23. Dezember steht ein Plus von 1,1 Prozent. Nvidia hat in beide Richtungen kräftig mitgewirkt. Wichtig sind jetzt die US-Zinsen im Januar.",
+      "achten": "In der Woche bis zum 24. Dezember steht ein Plus von 1,8 Prozent. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
       "quellen": [
         {
-          "name": "onvista",
-          "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
         },
         {
-          "name": "ABC News (Englisch)",
-          "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
+          "name": "The Private Banker (Englisch)",
+          "url": "https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/"
         }
       ]
     },
     {
       "id": "a-dax",
       "titel": "DAX",
-      "zeile": "Fünf Gewinntage in Folge vor Weihnachten.",
+      "zeile": "Weihnachtspause. Am 28. Dezember geht es weiter.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
       "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
       "quellen": [
@@ -491,6 +519,10 @@
         {
           "name": "Handelsblatt",
           "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
+        },
+        {
+          "name": "CapTrader, Handelstage",
+          "url": "https://www.captrader.com/mediathek/boerse-weihnachten-silvester-2026-handelstage/"
         }
       ]
     },
@@ -736,6 +768,11 @@
     }
   ],
   "tagebuch": [
+    {
+      "datum": "2026-12-24",
+      "lage": "ruhig",
+      "satz": "Kurzer Handel in den USA: Der S&P 500 stieg um 0,7 Prozent. Frankfurt hatte zu. Trump will das Chip-Gesetz unterschreiben."
+    },
     {
       "datum": "2026-12-23",
       "lage": "ruhig",
