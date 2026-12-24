@@ -1,0 +1,210 @@
+:root{color-scheme:light;--petrol:#17323d;--ink:#1c1c1e;--grau:#5d5d63;--flaeche:#f4f4f6;--linie:#e4e4e8;--himmel:#4a4c84;--weich:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--himmel);overscroll-behavior:none;transition:background-color 1.2s;-webkit-text-size-adjust:100%}
+body{margin:0;overscroll-behavior:none;color:var(--ink);font:400 1.125rem/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+#app{position:relative;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+/* Rahmen nur bei Bedienung mit der Tastatur, nie beim Tippen und nie um die Überschrift */
+:focus,:focus-visible{outline:none}
+.tastatur a:focus-visible,.tastatur button:focus-visible{outline:3px solid #5b9bb0;outline-offset:3px}
+
+/* Landschaft */
+.hero{position:relative;aspect-ratio:1000/1450;overflow:hidden;background:var(--himmel);color:#fff}
+/* Bild, Schnee und Rauch liegen in einer Ebene und bewegen sich immer gemeinsam */
+#tief,#zoom,.scene,.scene div,#snow{position:absolute;inset:0;width:100%;height:100%}
+#tief{will-change:transform}
+#zoom.heran{animation:heran 1.8s var(--weich)}
+@keyframes heran{from{transform:scale(1.045)}}
+.scene div{opacity:0;transition:opacity 1.2s ease}
+.scene div.an{opacity:1}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.scene div::after{content:"";position:absolute;inset:0 0 58%;background:linear-gradient(var(--h),var(--h) 55.7%,transparent);opacity:var(--a)}
+#snow{pointer-events:none}
+.sky{position:absolute;inset:0 0 auto;padding:clamp(18px,7%,34px) 26px 0;will-change:transform}
+.sky p{font-size:1.125rem;font-weight:600;line-height:1.3}
+.sky h1{margin-top:5px;font-size:clamp(1.9rem,8.9vw,2.35rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:11.5em;text-wrap:balance}
+@media(min-width:480px){.sky h1{font-size:2.5rem}}
+
+/* Inhalte */
+.boden{position:relative;z-index:2;margin-top:-34px}
+#kante{position:absolute;top:-40px;left:0;width:100%;height:74px;pointer-events:none}
+.sheet{position:relative;padding:30px 24px 150px;border-radius:32px 32px 0 0;background:#fff}
+.page{position:relative;padding:206px 24px 150px}
+/* Band mit Bergen und Bäumen aus dem aktuellen Bild */
+.band{position:absolute;inset:0 0 auto;height:230px;overflow:hidden;background:var(--himmel)}
+.band img{display:block;width:100%;aspect-ratio:1000/1450;margin-top:-23%;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,0) 32%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.6) 71%,rgba(255,255,255,.93) 88%,#fff 98%)}
+.page>:not(.band),#detail>:not(.band){position:relative}
+.page>h1,#d-titel{font-size:2.25rem;line-height:1.1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.page>h1{margin-bottom:26px}
+.sheet h2{font-size:1.4rem;line-height:1.25;letter-spacing:-.015em;font-weight:700}
+.sheet>p{margin-top:6px;color:var(--grau)}
+.hinweis{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:16px;color:var(--petrol);font-weight:500;line-height:1.4;text-decoration:none}
+.hinweis::after,.zurueck::before{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.liste{display:grid;gap:14px;margin-top:24px}
+.page .liste{margin-top:0}
+.karte{display:block;width:100%;padding:22px;border-radius:26px;background:var(--flaeche);color:inherit;text-decoration:none;transition:transform .35s var(--weich),background .35s}
+.karte:active{transform:scale(.972);background:#ededf0}
+.karte .kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.karte h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.012em;font-weight:600}
+.karte p{margin-top:4px;color:var(--grau);line-height:1.42}
+.marke{color:var(--petrol);font-size:1rem;font-weight:700;white-space:nowrap}
+.dunkel{background:var(--petrol);color:#fff}
+.dunkel:active{background:#1d3d4a}
+.dunkel p{color:#d3dee2}
+.dunkel .gross{font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#fff;margin:0 0 12px}
+.dunkel .marke{color:#fff}
+.dunkel .count{margin-top:18px;color:#fff;font-weight:600}
+.naehe{display:block;height:4px;margin-top:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.naehe i{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:left;transform:scaleX(var(--n));animation:laufen 1.1s .25s var(--weich) backwards}
+@keyframes laufen{from{transform:scaleX(0)}}
+.stand{margin-top:28px!important;font-size:.9375rem;color:var(--grau)}
+
+/* Aufklappen */
+.begriffe{margin-top:36px}
+.begriffe h2{margin-bottom:8px;font-size:1.4rem;letter-spacing:-.015em}
+.begriff{border-bottom:1px solid var(--linie)}
+.begriff button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;padding:14px 0;font-weight:500;line-height:1.35}
+.begriff button::after{content:"+";flex:none;font-size:1.6rem;font-weight:400;line-height:1;color:var(--petrol);transition:transform .35s var(--weich)}
+.begriff button[aria-expanded=true]::after{transform:rotate(45deg)}
+.falte{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--weich),visibility .4s}
+.falte>p,.falte>ol{overflow:hidden;color:var(--grau)}
+.falte ol{margin:0;padding:0 0 0 1.4em}.falte li+li{margin-top:8px}.falte li:last-child{margin-bottom:18px}
+.auf .falte{grid-template-rows:1fr;visibility:visible}
+.falte>p::after{content:"";display:block;height:18px}
+.mitbild{display:flex;align-items:center;gap:16px}.mitbild img{flex:none;border-radius:16px;box-shadow:0 0 0 1px var(--linie)}.mitbild h2{margin:0}
+.liebe{margin-top:56px;text-align:center;font-size:1.25rem;font-weight:600;color:var(--petrol)}
+
+/* Einzelseite */
+#detail{position:fixed;z-index:5;inset:0;left:50%;width:100%;max-width:480px;margin-left:max(-50vw,-240px);padding:18px 24px 150px;background:#fff;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+.zurueck{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 18px;margin-bottom:138px;border-radius:99px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 2px 14px rgba(20,35,45,.1);color:var(--petrol);font-weight:600}
+#detail>.zurueck{position:sticky;z-index:2;top:0}
+.zurueck::before{transform:rotate(-135deg);margin-right:2px}
+.wann{margin-top:10px;color:var(--petrol);font-weight:600}
+.block{margin-top:26px}
+.block h2{margin-bottom:6px;font-size:1.25rem;line-height:1.3;letter-spacing:-.012em;font-weight:600}
+.block.box{margin-top:14px;padding:22px;border-radius:26px;background:var(--flaeche)}
+.block+.box{margin-top:26px}.box+.box{margin-top:14px!important}
+.art{display:block;margin:14px 0 2px;font-size:1rem;font-weight:700;color:var(--petrol)}
+.box h2+.art{margin-top:8px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--linie)}
+.box li b{display:block;font-weight:600}
+.box li span{color:var(--grau)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{padding:7px 15px;border-radius:99px;background:#fff;font-size:1rem;font-weight:500}
+.quellen{margin-top:26px;color:var(--grau);font-size:1rem}
+.quellen a{display:flex;align-items:center;min-height:44px;color:var(--petrol);font-weight:500;text-underline-offset:4px}
+
+/* Leiste */
+#nav{position:fixed;z-index:10;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:min(calc(100% - 28px),440px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:99px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(20,35,45,.16),0 0 0 .5px rgba(20,35,45,.08)}
+#nav a{position:relative;display:grid;place-items:center;height:50px;border-radius:99px;color:#3a3a3e;font-size:1rem;font-weight:600;text-decoration:none;transition:color .3s}
+#nav a[aria-current]{color:#fff}
+#pill{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/4);border-radius:99px;background:var(--petrol);transition:transform .45s var(--weich)}
+.fehler{padding:80px 24px;text-align:center}
+
+
+/* Das Haus lebt: Flächen sitzen in Anteilen auf dem Bild */
+#feuer,#dach,#haus,#nachtbild{position:absolute;inset:0;width:100%;height:100%}
+#feuer,#dach,#haus,#nachtbild{pointer-events:none}
+#leben{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#haus>button{position:absolute;display:block;pointer-events:auto;border-radius:12px;touch-action:manipulation}
+/* Briefkasten: rechts oben ausgespart, damit das mittlere Fenster frei bleibt */
+#h-post{clip-path:polygon(0 0,55% 0,55% 10%,100% 10%,100% 100%,0 100%)}
+@keyframes atmen{50%{opacity:.45}}
+#blase{position:absolute;right:5%;max-width:min(74%,280px);padding:11px 16px;border-radius:20px;background:#fff;color:var(--ink);font-size:1rem;font-weight:500;line-height:1.35;box-shadow:0 6px 22px rgba(20,35,45,.22);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:80% 100%;transition:opacity .3s,transform .4s var(--weich),visibility .3s}
+#blase::after{content:"";position:absolute;right:42px;bottom:-6px;width:14px;height:14px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+#blase.an{opacity:1;visibility:visible;transform:none}
+
+/* Fakt des Tages */
+#lampe{position:relative;float:right;display:grid;place-items:center;width:48px;height:48px;margin:-6px -8px 4px 12px;border-radius:50%;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+#lampe svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#lampe::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,226,160,.3);box-shadow:0 0 20px 5px rgba(255,220,150,.6);opacity:0;transition:opacity .8s}
+#lampe.an{color:#fff3d6}
+#lampe.an::before{opacity:1;animation:atmen 4s ease-in-out infinite}
+#blatt{position:fixed;z-index:20;inset:0;display:grid;padding:24px 18px;overflow-y:auto;overscroll-behavior:contain;background:rgba(12,24,34,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tafel{width:100%;max-width:440px;margin:auto;padding:28px 26px 22px;border-radius:32px;background:#fff;box-shadow:0 20px 60px rgba(10,20,30,.3)}
+.tafel .art{margin:0 0 6px}
+.tafel h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.tafel h2+p{margin-top:12px}
+.mit{margin-top:20px;padding:18px 20px;border-radius:22px;background:var(--flaeche)}
+.mit h3{margin-bottom:3px;font-size:1rem;font-weight:700;color:var(--petrol)}
+.mit p{font-weight:500}
+.tafel .quellen{margin-top:18px}
+.papier{background:#fdf8ec}
+.tafel h2+.leise{margin-top:4px}
+.papier p+p{margin-top:12px}
+.papier .gez{margin:18px 0 22px}
+.gez{color:var(--petrol)!important;font-weight:600}
+.falte .gez{margin-bottom:18px}
+.nennung{margin-top:28px;font-size:.8125rem;line-height:1.45;color:var(--grau)}.nennung a{color:inherit;white-space:nowrap}
+.fertig{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:99px;background:var(--petrol);color:#fff;font-weight:600;text-align:center}
+.falte>div{overflow:hidden;color:var(--grau)}.falte>div p+p{margin-top:8px}.falte b{color:var(--ink);font-weight:600}
+.falte .quellen{margin:10px 0 14px}
+.leise{color:var(--grau)}
+.mehr{min-height:52px;color:var(--petrol);font-weight:600}
+.schluss{margin-top:34px!important;text-align:center;text-wrap:balance;font-weight:500;color:var(--petrol)!important}
+.fragen{margin:0;padding-left:1.3em}.fragen li::marker{color:var(--petrol);font-weight:700}
+.box .fragen li+li{padding-top:0;border:0}
+
+/* Frag Ian */
+.frag{display:flex;align-items:center;min-height:48px;margin-top:22px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--linie);color:var(--petrol);font-weight:600}
+.frag:active{background:var(--flaeche)}
+#meldung{position:fixed;z-index:12;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);width:max-content;max-width:min(calc(100% - 40px),420px);padding:13px 20px;border-radius:22px;background:var(--petrol);color:#fff;font-size:1rem;font-weight:500;line-height:1.4;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .3s,transform .4s var(--weich),visibility .3s}
+#meldung.an{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Dein Weg */
+.weg{margin-bottom:14px;padding:22px;border-radius:26px;background:var(--flaeche)}
+.weg h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.012em;font-weight:600}
+.weg p,.weg span{color:var(--grau)}
+.weg p{margin-top:2px}
+.weg .anteil{color:var(--ink);font-weight:500}
+.weg ol{margin:18px 0 0;padding:0;list-style:none}
+.weg li{position:relative;padding:0 0 18px 34px;line-height:1.4}
+.weg li:last-child{padding-bottom:0}
+.weg b,.weg span{display:block}.weg b{font-weight:600}.weg span{font-size:1rem}
+.weg li::before{content:"";position:absolute;z-index:1;left:3px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--flaeche);box-shadow:inset 0 0 0 2px #a9b4b9}
+.weg li:not(:last-child)::after{content:"";position:absolute;left:9px;top:13px;bottom:-13px;width:2px;background:#d3d8db}
+.weg .erledigt::before{background:var(--petrol);box-shadow:none}
+.weg .erledigt::after{background:var(--petrol)!important}
+.weg .jetzt{color:var(--petrol)}
+.weg .jetzt::before{left:0;top:3px;width:20px;height:20px;background:var(--petrol);box-shadow:inset 0 0 0 3px var(--petrol),inset 0 0 0 7px #fff}
+
+/* Erster Start: Nachtbild auf der Landschaft, darunter gespiegelter Schnee bis zum Rand */
+.start{overflow:hidden;background:#060b1f}
+.start #app{background:#060b1f}
+.start .hero{background:#060b1f}
+.start .scene{visibility:hidden}.los .scene,.hoch .scene{visibility:visible}
+/* 6 Pixel über den Rand der Landschaft, davon 4 weich und 2 deckend, damit an der Naht nie der dunkle Grund durchscheint */
+#nachtboden{display:none;position:absolute;top:0;left:0;right:0;margin-top:calc(145% - 6px);-webkit-mask-image:linear-gradient(transparent,#000 4px);mask-image:linear-gradient(transparent,#000 4px);height:100vh;overflow:hidden;pointer-events:none}
+.start #nachtboden{display:block}
+#nachtbild i,#nachtboden i{position:absolute;inset:0;background-size:100% 100%}
+#nachtbild i+i,#nachtboden i+i{opacity:0}
+.los #nachtbild i+i,.los #nachtboden i+i{animation:an .7s ease forwards}
+/* Dunkle Decke über allem, bis beide Nachtbilder fertig gemalt sind */
+.start #v-heute::after{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:100vh;background:#060b1f;pointer-events:none}
+.los #v-heute::after,.hoch #v-heute::after{opacity:0;transition:opacity .5s ease}
+#nachtboden i{--f:41,56,81;height:100vh;background:none!important}
+#nachtboden i+i{--f:73,103,147}
+#nachtboden i::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1000/2600;background:var(--b) 0 0/100% 100%;transform:scaleY(-1)}
+#nachtboden i::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(var(--f),0),rgb(var(--f)) 88px)}
+.los #nachtbild i:last-child,.los #nachtboden i:last-of-type{animation-duration:.9s}
+#nachtboden::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgba(10,18,48,0) 40px,rgba(10,18,48,.6) 420px)}
+.start #snow{opacity:.6;-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%)}
+.start .sky,.start #leben{opacity:0}
+.start .boden{transform:translateY(100vh)}
+.start #nav{transform:translate(-50%,200%)}
+.hoch #snow{opacity:1;transition:opacity 1.4s .3s}
+/* Die Nacht blendet erst aus, wenn die Karte die Naht verdeckt */
+.hoch #nachtbild{opacity:0;transition:opacity 1.1s .9s ease-in-out}
+.hoch #leben{opacity:1;transition:opacity 1.1s .9s ease-in-out}
+.hoch .boden{transform:none;transition:transform 1.4s cubic-bezier(.2,.75,.2,1)}
+.hoch #nav{transform:translate(-50%,0);transition:transform 1.3s .2s cubic-bezier(.2,.75,.2,1)}
+.hoch .sky{opacity:1;transition:opacity 1.1s .8s ease}
+.flott .boden,.flott #nav,.flott .sky,.flott #snow{transition-duration:.8s;transition-delay:.05s}
+.flott #nachtbild,.flott #leben{transition-duration:.4s;transition-delay:.55s}
+@keyframes an{to{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.scene div{transform:none}}

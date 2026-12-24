@@ -1,0 +1,324 @@
+{
+ "hinweis": "Reihenfolge = Wichtigkeit. sturm: true heißt, der Fakt hilft bei fallenden Kursen und kommt an Tagen mit Tageslage bewegt zuerst. id nie ändern, daran merkt sich das Handy, was schon gelesen ist. Zahlen geprüft am 23.12.2026.",
+ "fakten": [
+  {
+   "id": "schwankung",
+   "sturm": true,
+   "titel": "Ein Minus mitten im Jahr ist normal",
+   "text": "Der S&P 500 rutschte seit 1980 in jedem Jahr zwischendurch ab, im Schnitt um rund 14 Prozent. Trotzdem endeten 35 von 46 Jahren im Plus.",
+   "mitnehmen": "Ein Rückgang im Lauf des Jahres heißt noch nicht, dass das Jahr schlecht endet.",
+   "quelle": {
+    "name": "J.P. Morgan, Seite 16 (Englisch, PDF)",
+    "url": "https://cdn.jpmorganfunds.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/mi-guide-to-the-markets-us.pdf"
+   }
+  },
+  {
+   "id": "fuenfzehn",
+   "sturm": true,
+   "titel": "15 Jahre haben bisher immer gereicht",
+   "text": "Wer den MSCI World seit 1975 mindestens 15 Jahre lang hielt, machte keinen Verlust. Im schlechtesten Fall blieben 1,3 Prozent im Jahr. Das war die Vergangenheit und ist keine Garantie.",
+   "mitnehmen": "Zeit ist bei breiten ETFs deine wichtigste Hilfe.",
+   "quelle": {
+    "name": "Finanztip",
+    "url": "https://www.finanztip.de/indexfonds-etf/msci-world/"
+   }
+  },
+  {
+   "id": "einzelaktie",
+   "titel": "Eine einzelne Aktie ist etwas anderes",
+   "text": "Nvidia fiel ab Oktober 2007 um rund 85 Prozent. Bis zum alten Höchststand dauerte es über acht Jahre. Andere Firmen erholen sich gar nicht mehr.",
+   "mitnehmen": "Geduld hilft bei breiten ETFs. Bei einer einzelnen Aktie reicht sie manchmal nicht.",
+   "quelle": {
+    "name": "ChartingLens (Englisch)",
+    "url": "https://chartinglens.com/blog/nvidia-stock-drawdowns-history"
+   }
+  },
+  {
+   "id": "dax20",
+   "sturm": true,
+   "titel": "20 Jahre DAX, auch mit Pech",
+   "text": "Wer 20 Jahre lang im DAX blieb, bekam in den letzten 50 Jahren im Schnitt 8,4 Prozent im Jahr. Im schlechtesten Fall waren es 3,3 Prozent. Auch das ist keine Garantie für die Zukunft.",
+   "mitnehmen": "Auch wer zu einem schlechten Zeitpunkt anfing, lag nach 20 Jahren im Plus.",
+   "quelle": {
+    "name": "Deutsches Aktieninstitut (PDF)",
+    "url": "https://www.dai.de/fileadmin/user_upload/251231_DAX-Rendite-Dreieck_50_Jahre_Web.pdf"
+   }
+  },
+  {
+   "id": "beste-tage",
+   "sturm": true,
+   "titel": "Gute und schlechte Tage liegen dicht beieinander",
+   "text": "J.P. Morgan hat 20 Jahre an der US-Börse bis Ende 2018 untersucht. Sechs der zehn besten Tage lagen höchstens zwei Wochen von einem der zehn schlimmsten entfernt.",
+   "mitnehmen": "Wer nach einem schlimmen Tag aussteigt, verpasst leicht die Erholung.",
+   "quelle": {
+    "name": "J.P. Morgan (Englisch)",
+    "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/insights/market-insights/market-updates/on-the-minds-of-investors/why-should-i-stay-invested/"
+   }
+  },
+  {
+   "id": "dreizehn",
+   "titel": "Ehrlich gesagt: Es kann lange dauern",
+   "text": "Ab September 2000 verlor der MSCI World rund 54 Prozent. Bis zum alten Stand dauerte es über 13 Jahre. So etwas kann wieder passieren.",
+   "mitnehmen": "Hier gehört nur Geld hinein, das du viele Jahre nicht brauchst.",
+   "quelle": {
+    "name": "Finanztip",
+    "url": "https://www.finanztip.de/indexfonds-etf/msci-world/"
+   }
+  },
+  {
+   "id": "buffett-index",
+   "titel": "Was Buffett den meisten rät",
+   "text": "Warren Buffett ist einer der bekanntesten Anleger der Welt. In seinem Brief von 2013 rät er Menschen, die sich nicht beruflich damit beschäftigen: Sucht keine Gewinner, ein günstiger Fonds auf den S&P 500 genügt.",
+   "mitnehmen": "Einfach und breit ist kein Notbehelf. Es ist ein guter Weg.",
+   "quelle": {
+    "name": "Warren Buffett, Aktionärsbrief 2013 (Englisch, PDF)",
+    "url": "https://www.berkshirehathaway.com/letters/2013ltr.pdf"
+   }
+  },
+  {
+   "id": "schlechte-nachrichten",
+   "sturm": true,
+   "titel": "Nicht verkaufen, wenn alles schlecht klingt",
+   "text": "Buffett schreibt 2013, was gegen schlechtes Timing hilft: über lange Zeit Anteile sammeln. Und nie verkaufen, wenn die Nachrichten schlecht sind und die Kurse weit unter ihrem Hoch stehen. Er meint damit breite Fonds, keine einzelne Aktie.",
+   "mitnehmen": "Schlechte Nachrichten allein sind kein Grund zu verkaufen.",
+   "quelle": {
+    "name": "Warren Buffett, Aktionärsbrief 2013 (Englisch, PDF)",
+    "url": "https://www.berkshirehathaway.com/letters/2013ltr.pdf"
+   }
+  },
+  {
+   "id": "finanzkrise",
+   "sturm": true,
+   "titel": "Die Finanzkrise ging vorbei",
+   "text": "Von November 2007 bis Februar 2009 verlor der MSCI World rund 49 Prozent. Nach 5 Jahren und 8 Monaten war der alte Stand wieder erreicht.",
+   "mitnehmen": "Selbst eine fast halbierte Börse kam zurück. Es brauchte aber Jahre.",
+   "quelle": {
+    "name": "Finanztip",
+    "url": "https://www.finanztip.de/indexfonds-etf/msci-world/"
+   }
+  },
+  {
+   "id": "doppelt",
+   "sturm": true,
+   "titel": "Verluste fühlen sich doppelt so groß an",
+   "text": "Die Forscher Tversky und Kahneman haben gemessen, wie Menschen Gewinne und Verluste empfinden. Ein Verlust wog im Mittel gut doppelt so schwer wie ein gleich großer Gewinn.",
+   "mitnehmen": "Dein Bauch übertreibt bei einem Minus. Das geht fast allen so.",
+   "quelle": {
+    "name": "Tversky und Kahneman, 1992 (Englisch, PDF)",
+    "url": "https://psych.fullerton.edu/mbirnbaum/psych466/articles/Tversky_Kahneman_JRU_92.pdf"
+   }
+  },
+  {
+   "id": "corona",
+   "sturm": true,
+   "titel": "Corona: tiefer Fall, schnelle Erholung",
+   "text": "Im Frühjahr 2020 fiel der S&P 500 in gut einem Monat um fast 34 Prozent. Schon am 18. August stand er höher als vor dem Absturz. So schnell geht es selten.",
+   "mitnehmen": "Wann es dreht, weiß vorher niemand. Wer dabei blieb, war dabei.",
+   "quelle": {
+    "name": "PBS (Englisch)",
+    "url": "https://www.pbs.org/newshour/economy/sp-500-closes-at-a-record-erasing-last-of-pandemic-losses"
+   }
+  },
+  {
+   "id": "muenze",
+   "sturm": true,
+   "titel": "Ein Tag ist fast wie ein Münzwurf",
+   "text": "An einem einzelnen Tag stieg der S&P 500 seit 1929 nur in 54 Prozent der Fälle. Über ein ganzes Jahr waren es 75 Prozent.",
+   "mitnehmen": "Je seltener du schaust, desto öfter siehst du ein Plus.",
+   "quelle": {
+    "name": "Nasdaq (Englisch)",
+    "url": "https://www.nasdaq.com/articles/the-most-important-investment-chart-youll-ever-see"
+   }
+  },
+  {
+   "id": "bauernhof",
+   "sturm": true,
+   "titel": "Buffetts Bauernhof",
+   "text": "Buffett besitzt seit 1986 eine Farm. Einen täglichen Preis dafür hat er nie gesehen, und das stört ihn nicht. Bei Aktien steht der Preis jede Minute da, und viele werden davon unruhig.",
+   "mitnehmen": "Nur weil du den Kurs jeden Tag sehen kannst, musst du nicht handeln.",
+   "quelle": {
+    "name": "Warren Buffett, Aktionärsbrief 2013 (Englisch, PDF)",
+    "url": "https://www.berkshirehathaway.com/letters/2013ltr.pdf"
+   }
+  },
+  {
+   "id": "notgroschen",
+   "titel": "Erst der Notgroschen",
+   "text": "Die Verbraucherzentrale nennt als Faustregel zwei bis drei Monatsgehälter auf einem Tagesgeldkonto. Damit bezahlst du die kaputte Waschmaschine, ohne Anlagen zu verkaufen.",
+   "mitnehmen": "Wer Reserven hat, muss seltener in einem schlechten Moment verkaufen.",
+   "quelle": {
+    "name": "Verbraucherzentrale",
+    "url": "https://www.verbraucherzentrale.de/node/27728"
+   }
+  },
+  {
+   "id": "eigene-firma",
+   "sturm": true,
+   "titel": "Auch bei Buffett ging es steil bergab",
+   "text": "Die Aktie von Buffetts eigener Firma Berkshire ist bis 2017 vier Mal um 37 bis 59 Prozent gefallen. Er schreibt dazu: Niemand kann sagen, wann so etwas passiert.",
+   "mitnehmen": "Große Rückgänge treffen auch die Besten. Vorhersagen kann sie keiner.",
+   "quelle": {
+    "name": "Warren Buffett, Aktionärsbrief 2017 (Englisch, PDF)",
+    "url": "https://www.berkshirehathaway.com/letters/2017ltr.pdf"
+   }
+  },
+  {
+   "id": "profis",
+   "titel": "Die meisten Profis schaffen es nicht",
+   "text": "Fondsmanager wollen besser sein als der Markt. In den zehn Jahren bis Ende 2025 blieben 98 Prozent der weltweiten Aktienfonds in Euro hinter ihrem Vergleichsindex zurück.",
+   "mitnehmen": "Ein ETF will den Markt nicht schlagen. Damit lag er meistens vorn.",
+   "quelle": {
+    "name": "S&P Dow Jones Indices (Englisch, PDF)",
+    "url": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-europe-year-end-2025.pdf"
+   }
+  },
+  {
+   "id": "kosten",
+   "titel": "Kleine Gebühren, große Wirkung",
+   "text": "ETFs kosten meist zwischen 0,07 und 0,3 Prozent im Jahr. Bei Fonds mit Manager sind es in der Regel 1,5 bis 2 Prozent. Dieser Unterschied kommt jedes Jahr wieder.",
+   "mitnehmen": "Niedrige Kosten sind sicher. Hohe Gewinne sind es nie.",
+   "quelle": {
+    "name": "Verbraucherzentrale",
+    "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/welche-vorteile-und-nachteile-haben-etfs-16603"
+   }
+  },
+  {
+   "id": "crash87",
+   "sturm": true,
+   "titel": "Der Schreck von 1987",
+   "text": "Im Herbst 1987 verlor der MSCI World in nur drei Monaten rund 28 Prozent. Nach 16 Monaten war der alte Stand wieder erreicht.",
+   "mitnehmen": "Ein schneller Absturz muss keine lange Krise werden.",
+   "quelle": {
+    "name": "Finanztip",
+    "url": "https://www.finanztip.de/indexfonds-etf/msci-world/"
+   }
+  },
+  {
+   "id": "herr-markt",
+   "sturm": true,
+   "titel": "Der launische Herr Markt",
+   "text": "Buffett erzählt 1987 von einem Partner namens Herr Markt. Der nennt dir jeden Tag einen Preis, mal übermütig, mal verzweifelt. Er ist da, um dir zu dienen, und nicht, um dich zu führen.",
+   "mitnehmen": "Ein Kurs ist nur ein Angebot. Du darfst ihn einfach ignorieren.",
+   "quelle": {
+    "name": "Warren Buffett, Aktionärsbrief 1987 (Englisch)",
+    "url": "https://www.berkshirehathaway.com/letters/1987.html"
+   }
+  },
+  {
+   "id": "viel-handeln",
+   "sturm": true,
+   "titel": "Wer viel handelt, hat oft weniger",
+   "text": "Forscher haben gut 66.000 Haushalte in den USA von 1991 bis 1996 begleitet. Wer am meisten handelte, kam auf 11,4 Prozent im Jahr. Der Markt schaffte 17,9 Prozent.",
+   "mitnehmen": "Nichts zu tun ist oft die bessere Entscheidung.",
+   "quelle": {
+    "name": "Barber und Odean, 2000 (Englisch)",
+    "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:55:y:2000:i:2:p:773-806"
+   }
+  },
+  {
+   "id": "baerenmarkt",
+   "sturm": true,
+   "titel": "Schlechte Phasen gehören dazu",
+   "text": "Seit 1945 fiel der S&P 500 im Schnitt etwa alle fünf Jahre um mindestens 20 Prozent. Solche Phasen dauerten seit 1928 im Schnitt gut neun Monate, die guten Phasen etwa zwei Jahre und acht Monate.",
+   "mitnehmen": "Du wirst so eine Phase wahrscheinlich erleben. Dafür gibt es euren Plan.",
+   "quelle": {
+    "name": "Hartford Funds (Englisch, PDF)",
+    "url": "https://www.hartfordfunds.com/dam/en/docs/pub/whitepapers/CCWP045.pdf"
+   }
+  },
+  {
+   "id": "etappen",
+   "titel": "Alles auf einmal oder Schritt für Schritt?",
+   "text": "Vanguard hat das für 1976 bis 2022 nachgerechnet. In gut zwei Dritteln der Fälle brachte es mehr, alles auf einmal anzulegen. Wer Verluste schwer aushält, für den kann Schritt für Schritt trotzdem besser passen.",
+   "mitnehmen": "Etappen kosten vielleicht etwas Gewinn. Dafür schläfst du ruhiger.",
+   "quelle": {
+    "name": "Vanguard (Englisch, PDF)",
+    "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf"
+   }
+  },
+  {
+   "id": "sondervermoegen",
+   "sturm": true,
+   "titel": "Deine ETFs gehören dir",
+   "text": "ETFs sind Sondervermögen. Geht die Fondsgesellschaft oder deine Bank pleite, sind deine Anteile davon nicht betroffen. Vor fallenden Kursen schützt das nicht.",
+   "mitnehmen": "Eine Bankpleite und ein Kursrückgang sind zwei verschiedene Dinge.",
+   "quelle": {
+    "name": "Verbraucherzentrale",
+    "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/welche-vorteile-und-nachteile-haben-etfs-16603"
+   }
+  },
+  {
+   "id": "verhalten",
+   "sturm": true,
+   "titel": "Das Rein und Raus kostet",
+   "text": "Fonds in den USA brachten in den zehn Jahren bis Ende 2025 rund 9,9 Prozent im Jahr. Bei den Anlegern kamen im Schnitt nur 8,7 Prozent an, weil sie zu ungünstigen Zeiten kauften und verkauften.",
+   "mitnehmen": "Dabeibleiben ist ein Teil des Gewinns.",
+   "quelle": {
+    "name": "Morningstar (Englisch)",
+    "url": "https://www.morningstar.com/business/insights/research/mind-the-gap"
+   }
+  },
+  {
+   "id": "anleihen",
+   "sturm": true,
+   "titel": "Warum Anleihen dabei sind",
+   "text": "In den letzten hundert Jahren gab es in den USA 25 Jahre, in denen Aktien im Minus waren. In 21 davon lagen Anleihen im Plus. Immer klappt das also nicht.",
+   "mitnehmen": "Dein Multi-Asset-ETF enthält Anleihen, damit nicht alles gleichzeitig schwankt.",
+   "quelle": {
+    "name": "J.P. Morgan, Seite 40 (Englisch, PDF)",
+    "url": "https://cdn.jpmorganfunds.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/mi-guide-to-the-markets-us.pdf"
+   }
+  },
+  {
+   "id": "wenige",
+   "titel": "Wenige Firmen machen den Unterschied",
+   "text": "Von 1991 bis 2020 kam der gesamte Wertzuwachs der Aktien weltweit unter dem Strich von nur 2,4 Prozent der Firmen. Welche das sein würden, wusste vorher niemand.",
+   "mitnehmen": "Mit einem breiten ETF musst du die Gewinner nicht erraten.",
+   "quelle": {
+    "name": "Arizona State University (Englisch)",
+    "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills"
+   }
+  },
+  {
+   "id": "inflation",
+   "titel": "Auch auf dem Konto wird Geld weniger wert",
+   "text": "2022 stiegen die Preise in Deutschland um 6,9 Prozent, 2023 noch einmal um 5,9 Prozent. Was vorher 100 kostete, kostete danach rund 113.",
+   "mitnehmen": "Ein Konto schwankt nicht. Trotzdem kannst du dir davon mit der Zeit weniger kaufen.",
+   "quelle": {
+    "name": "Statistisches Bundesamt",
+    "url": "https://destatis.de/DE/Presse/Pressemitteilungen/2024/01/PD24_020_611.html"
+   }
+  },
+  {
+   "id": "zwanzig22",
+   "sturm": true,
+   "titel": "2022 ist schon wieder aufgeholt",
+   "text": "Von Januar bis September 2022 verlor der MSCI World in Euro rund 13 Prozent. Nach 18 Monaten war das wieder ausgeglichen.",
+   "mitnehmen": "Viele Rückgänge fühlen sich groß an und sind später nur eine kleine Delle.",
+   "quelle": {
+    "name": "Finanztip",
+    "url": "https://www.finanztip.de/indexfonds-etf/msci-world/"
+   }
+  },
+  {
+   "id": "rekord",
+   "titel": "Ein Rekord ist kein Warnschild",
+   "text": "J.P. Morgan hat den S&P 500 von 1988 bis 2025 angeschaut. Wer an einem Rekordtag kaufte, hatte nach einem Jahr im Schnitt 14 Prozent mehr. An einem beliebigen Tag waren es 12 Prozent. Das sind Durchschnitte und keine Zusage.",
+   "mitnehmen": "Ein Rekord heißt nicht, dass es danach bergab gehen muss.",
+   "quelle": {
+    "name": "Betashares mit Zahlen von J.P. Morgan (Englisch)",
+    "url": "https://www.betashares.com.au/insights/investing-at-record-highs/"
+   }
+  },
+  {
+   "id": "japan",
+   "titel": "Warum die ganze Welt und nicht ein Land",
+   "text": "Japans Börse stand Ende 1989 auf einem Rekord. Erst im Februar 2024 war sie wieder so hoch, nach über 34 Jahren.",
+   "mitnehmen": "Ein einzelnes Land kann sehr lange feststecken. Darum verteilst du dein Geld.",
+   "quelle": {
+    "name": "Nippon.com (Englisch)",
+    "url": "https://www.nippon.com/en/japan-data/h01927/nikkei-index-sets-first-record-high-since-1989.html"
+   }
+  }
+ ]
+}
