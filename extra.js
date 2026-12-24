@@ -116,7 +116,7 @@ const Extra = (() => {
     const saetze = teile.map(x => /[.!?:]$/.test(x.t) ? x.t : x.t + '.').join(' ').match(/[^.!?]+[.!?]*/g) || [];           // satzweise, sonst bricht der Browser nach 15 Sekunden ab
     saetze.forEach((s, i) => { const u = new SpeechSynthesisUtterance(s.trim()); u.lang = 'de-DE'; u.rate = .96; if (stimme) u.voice = stimme; if (i === saetze.length - 1) u.onend = () => { if (knopf === b) stopp(); }; speechSynthesis.speak(u); });
   }
-  const AUS = '.zurueck,.vorlesen,.frag,.quellen,.fertig,.band,svg,.legende,.firmen,.klein,.chips,.tagebuch,.stand,.schluss,.achse,input,output,.marke,script,.art,#j-text,#j-ergebnis';
+  const AUS = '.zurueck,.bescheid,.vorlesen,.frag,.quellen,.fertig,.band,svg,.legende,.firmen,.klein,.chips,.tagebuch,.stand,.schluss,.achse,input,output,.marke,script,.art,#j-text,#j-ergebnis';
   function absaetze(o) {
     return [...o.querySelectorAll('h1,h2,h3,p,li,li>b,li>span,dt,dd')].filter(x => !x.closest(AUS) && !(x.tagName === 'LI' && x.children.length) && x.offsetParent !== null)
       .map(e => ({ e, t: glatt(e.dataset.lies || e.textContent) })).filter(x => x.t).map(x => ({ ...x, s: summe(x.t) }));

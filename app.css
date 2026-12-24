@@ -337,3 +337,11 @@ dl{margin:10px 0 12px;display:grid;gap:4px}dl div{display:grid;grid-template-col
 .voll #detail{position:relative;top:0!important;height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
 /* Kein fest stehendes Element darf den oberen Rand beruehren, sonst nimmt das iPhone dessen Farbe fuer die Leiste */
 html:not(.breit) #detail>.zurueck{top:12px}
+/* ---------- Mitteilungen ---------- */
+section.bescheid{margin-top:22px;padding:20px;border-radius:24px;background:#e9f0f3}section.bescheid h3{margin:0 0 6px}section.bescheid p{color:var(--grau)}
+section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}section.bescheid button{min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--petrol);font-weight:600}section.bescheid .ja{background:var(--petrol);color:#fff}
+.bescheid button:disabled{opacity:.5}
+.schalter{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:56px;font-weight:500;line-height:1.35}.schalter~p{color:var(--grau);font-size:.9375rem}
+.schalter input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;margin:0;border-radius:99px;background:#c9d1d5;position:relative;transition:background .25s;cursor:pointer}
+.schalter input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(10,24,40,.3);transition:transform .25s var(--weich)}
+.schalter input:checked{background:var(--petrol)}.schalter input:checked::after{transform:translateX(22px)}.schalter input:disabled{opacity:.5}

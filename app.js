@@ -379,7 +379,7 @@ function zeichne() {
   $('heute-karte').innerHTML = `<h2>${esc(titel)}</h2><p>${esc(text)}</p>
     ${h && abstand(h.bis) > 0 ? `<a class="hinweis" href="#${esc(h.ziel)}"><span>${esc(h.text)}</span></a>` : ''}
     <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
-    ${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
+    ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
   $('gleich').innerHTML = k[0] ? `<a href="#${esc(k[0].id)}"><small>Als Nächstes</small><b>${datum(k[0].datum)}, ${inTagen(k[0].datum).replace(/^./, c => c.toLowerCase())}</b><span>${esc(k[0].titel)}</span></a>` : '';
 
@@ -400,6 +400,7 @@ function zeichne() {
     <div class="begriffe" id="fakten"></div>
     ${briefe().length ? `<div class="begriffe" id="briefe"><h2>Deine Briefe</h2>${briefe().map((b, i) => `<div class="begriff"><button type="button" id="p${i}" aria-expanded="false" aria-controls="q${i}">${esc(b.titel)}</button><div class="falte" id="q${i}"><div>${briefText(b)}</div></div></div>`).join('')}</div>` : ''}
     <div class="begriffe"><div class="mitbild"><img src="icon-192.png" alt="" width="64" height="64"><h2>${esc(w.handy.titel)}</h2></div>${w.handy.anleitungen.map((a, i) => `<div class="begriff"><button type="button" id="h${i}" aria-expanded="false" aria-controls="g${i}">${esc(a.frage)}</button><div class="falte" id="g${i}"><ol>${a.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div></div>`).join('')}</div>
+    ${Post.einstellung()}
     <p class="stand">Stand: ${esc(D.standText)}</p><p class="liebe">${esc(w.gruss)}</p>
     <p class="nennung">Fuchs: PixelMannen (CC0), Animation: tomkranis (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), glTF: AsoboStudio und scurest, bearbeitet.</p>`;
   zeichneFakten();
@@ -409,6 +410,21 @@ $('v-wissen').addEventListener('click', e => {
   b.setAttribute('aria-expanded', b.parentNode.classList.toggle('auf'));
   if (b.closest('#briefe')) briefGelesen(briefe()[+b.id.slice(1)]);
 });
+
+/* ---------- Mitteilungen ---------- */
+async function postKlick(el) {
+  const was = el.dataset.post, an = was === 'ein' || (was === 'schalter' && el.checked);
+  if (was === 'nein') { Speicher.merke('bescheid', 'nein'); zeichne(); return; }
+  el.disabled = true;
+  try {
+    if (!an) { await Post.aus(); melde('Mitteilungen sind aus.'); }
+    else if (await Post.ein() === 'ja') { Speicher.merke('bescheid', 'ja'); melde('Alles klar, ich sage dir Bescheid.'); }
+    else { Speicher.merke('bescheid', 'nein'); melde('In Ordnung, dann bleibt es still.'); }
+  } catch (e) { console.error(e); melde('Das hat gerade nicht geklappt. Versuch es bitte später noch einmal.'); }
+  zeichne();
+}
+document.addEventListener('click', e => { const b = e.target.closest('button[data-post]'); if (b) postKlick(b); });
+document.addEventListener('change', e => { if (e.target.dataset?.post === 'schalter') postKlick(e.target); });
 
 /* ---------- Einzelseiten ---------- */
 const block = (t, x) => `<div class="block"><h2>${t}</h2><p>${esc(x)}</p></div>`;
@@ -579,7 +595,7 @@ const lade = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw n
 const erster = location.hash === '#willkommen' || (!Speicher.lies('willkommen') && ['', '#', '#heute'].includes(location.hash));
 if (erster && !still.matches) Intro.zeige(); else $('zoom').classList.add('heran');
 Promise.all([...['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '.json')), ...['drin', 'jahre'].map(f => lade(f + '.json').catch(() => null))]).then(([d, l, f, b, drin, jahre]) => {
-  Extra.laden(drin, jahre); D = d; L = l; F = f; B = b; auffrischen(); weg();
+  Extra.laden(drin, jahre); D = d; L = l; F = f; B = b; auffrischen(); weg(); Post.start(zeichne);
   if (erster && location.hash !== '#willkommen') Intro.spiele();
 }).catch(e => {
   console.error(e); Intro.ende(true);

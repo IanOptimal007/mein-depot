@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Mitteilungen aufs Handy fuer "Mein Tal".
+  python3 werkzeug/melden.py sammeln            neue Anmeldungen abholen (verschluesselt, braucht keinen Schluessel)
+  MEINTAL_KEY=... python3 werkzeug/melden.py morgen [--probe]    entscheidet, ob es heute etwas zu melden gibt, und schickt es
+  MEINTAL_KEY=... python3 werkzeug/melden.py test "Titel" "Text" schickt eine Probe an alle Geraete
+Braucht: pip install --break-system-packages pywebpush cryptography requests
+Die Anmeldungen in mitteilungen/geraete.json sind verschluesselt. Lesen und senden kann nur, wer den Schluessel hat. Der gehoert NIE ins Repository."""
+import base64, datetime as dt, hashlib, json, os, re, sys
+from zoneinfo import ZoneInfo
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+W = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); M = os.path.join(W, 'mitteilungen')
+KANAL = 'https://ntfy.sh/meintal-post-7c19e2f4b8a6'; SEITE = 'https://ianoptimal007.github.io/mein-depot/'; ORDNUNG = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode()
+un = lambda s: base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
+kdf = lambda k, info: HKDF(hashes.SHA256(), 32, b'mein-tal', info).derive(k)
+def schluessel(zweck):
+    s = os.environ.get('MEINTAL_KEY', '').strip()
+    if not s: sys.exit('MEINTAL_KEY fehlt')
+    return ec.derive_private_key(int.from_bytes(kdf(un(s), zweck), 'big') % (ORDNUNG - 1) + 1, ec.SECP256R1())
+punkt = lambda k: k.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+def lies(n, sonst):
+    try: return json.load(open(os.path.join(M, n), encoding='utf-8'))
+    except FileNotFoundError: return sonst
+def schreib(n, d): json.dump(d, open(os.path.join(M, n), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+def sammeln():
+    import requests
+    g = lies('geraete.json', []); da = {x['id'] for x in g}; neu = 0
+    r = requests.get(KANAL + '/json?poll=1&since=12h', timeout=30); r.raise_for_status()
+    for z in r.text.splitlines():
+        try: x = json.loads(json.loads(z).get('message') or '{}')
+        except ValueError: continue
+        if not (isinstance(x, dict) and re.fullmatch(r'[0-9a-f]{64}', str(x.get('id'))) and all(re.fullmatch(r'[\w-]{10,3000}', str(x.get(f))) for f in ('k', 'n', 'c'))): continue
+        if x['id'] in da: continue
+        g.append({f: x[f] for f in ('id', 'k', 'n', 'c')}); da.add(x['id']); neu += 1
+    g = g[-12:]
+    if neu: schreib('geraete.json', g)
+    print(f'{neu} neue Anmeldungen, {len(g)} Geraete'); return g
+def oeffne(x, box):
+    p = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), un(x['k'])); s = json.loads(AESGCM(kdf(box.exchange(ec.ECDH(), p), b'geraet')).decrypt(un(x['n']), un(x['c']), None))
+    if not re.match(r'https://([\w-]+\.)*(push\.apple\.com|googleapis\.com|mozilla\.com|windows\.com)/', s['endpoint']): raise ValueError('unbekannter Push-Dienst')
+    if hashlib.sha256(s['endpoint'].encode()).hexdigest() != x['id']: raise ValueError('id passt nicht')
+    return s
+def schick(titel, text, ziel):
+    from pywebpush import webpush, WebPushException
+    from py_vapid import Vapid02
+    g = lies('geraete.json', []); box = schluessel(b'box'); v = Vapid02(); v._private_key = schluessel(b'vapid'); v._public_key = v._private_key.public_key(); weg, ok = [], 0
+    daten = json.dumps({'web_push': 8030, 'notification': {'title': titel, 'body': text, 'lang': 'de', 'navigate': SEITE + ziel, 'icon': SEITE + 'icon-192.png', 'tag': 'mein-tal', 'silent': False}, 'app_badge': '1'}, ensure_ascii=False)
+    for x in g:
+        try: s = oeffne(x, box)
+        except Exception as e: print('uebersprungen:', type(e).__name__); weg.append(x['id']); continue
+        try: webpush(s, daten, vapid_private_key=v, vapid_claims={'sub': 'mailto:IanOptimal007@users.noreply.github.com'}, ttl=43200, headers={'Urgency': 'normal'}, timeout=30); ok += 1
+        except WebPushException as e:
+            c = getattr(e.response, 'status_code', None); print('Fehler', c, (getattr(e.response, 'text', '') or '')[:160])
+            if c in (404, 410): weg.append(x['id'])       # Mitteilungen wurden ausgeschaltet
+    if weg: schreib('geraete.json', [x for x in g if x['id'] not in weg])
+    print(f'geschickt an {ok} von {len(g)}'); return ok
+def auswahl(d, st, heute):
+    """Hoechstens eine Mitteilung am Morgen, und nur, wenn es sich lohnt"""
+    tag = lambda s: (dt.date.fromisoformat(s) - heute).days; schon = set(st.get('gemeldet', [])); K = []
+    if d['tageslage'] == 'bewegt' and tag(d['stand']) >= -1: K.append(('lage-' + d['stand'], 'An der Börse war es unruhig', 'Du musst nichts tun. In deinem Tal steht, was los war.', '#heute'))
+    for t in d['termine']:
+        if tag(t['datum']) == 0 and t.get('wichtig'): K.append((f"termin-{t['id']}-{t['datum']}", 'Heute ist ein wichtiger Tag', t['heute'], '#' + t['id']))
+    h = d['heute'].get('hinweis')
+    if h and tag(h['bis']) in (0, 1, 2): K.append((f"hinweis-{h['ziel']}-{h['bis']}", 'Kleine Erinnerung', h['text'], '#' + h['ziel']))
+    for g in d.get('geaendert') or []:
+        if tag(g['datum']) >= -1: K.append((f"anders-{g['ziel']}-{g['datum']}", 'Ein Termin hat sich geändert', f"{g['titel']}: {g['jetzt']}.", '#' + g['ziel']))
+    for b in (d.get('briefe') or [])[:2]:
+        if -1 <= tag(b['datum']) <= 0: K.append((b['id'], 'Ein neuer Brief liegt vor der Tür', b['titel'], '#brief'))
+    if heute.day == 1 and heute.month in (3, 6, 9, 12):
+        L = json.load(open(os.path.join(W, 'landschaften.json'), encoding='utf-8')); L = L.get('jahreszeiten') or L
+        for k, n in (('fruehling', 'Frühling'), ('sommer', 'Sommer'), ('herbst', 'Herbst'), ('winter', 'Winter')):
+            if isinstance(L.get(k), dict) and L[k].get('bereit') and L[k]['monate'][0] == heute.month: K.insert(0, (f'{k}-{heute.year}', f'In deinem Tal ist {n}', 'Schau mal, was sich verändert hat.', '#heute'))
+    return next((x for x in K if x[0] not in schon), None)
+def morgen(probe):
+    d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); st = lies('stand.json', {'gemeldet': []}); heute = dt.datetime.now(ZoneInfo('Europe/Berlin')).date(); a = auswahl(d, st, heute)
+    if not a: print('Heute gibt es nichts zu melden.'); return
+    print('Mitteilung:', a[1], '|', a[2], '|', a[3])
+    if probe: return
+    if schick(*a[1:]): st['gemeldet'] = (st['gemeldet'] + [a[0]])[-60:]; schreib('stand.json', st)
+if __name__ == '__main__':
+    b = sys.argv[1] if len(sys.argv) > 1 else ''
+    if b == 'sammeln': sammeln()
+    elif b == 'morgen': morgen('--probe' in sys.argv)
+    elif b == 'test': schick(sys.argv[2], sys.argv[3], '#heute')
+    elif b == 'oeffentlich': print(json.dumps({'vapid': b64(punkt(schluessel(b'vapid'))), 'box': b64(punkt(schluessel(b'box')))}))
+    else: sys.exit(__doc__)
