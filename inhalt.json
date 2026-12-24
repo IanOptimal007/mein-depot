@@ -654,24 +654,24 @@
     ],
     "gruss": "Mit viel Liebe von Ian.",
     "handy": {
-      "titel": "So speicherst du „Mein Depot“ auf dem Handy",
+      "titel": "So speicherst du „Mein Tal“ auf dem Handy",
       "anleitungen": [
         {
           "frage": "Auf dem iPhone",
           "schritte": [
-            "Öffne „Mein Depot“ in Safari.",
+            "Öffne „Mein Tal“ in Safari.",
             "Tippe auf Teilen. Das ist das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, tippe erst auf die drei Punkte.",
             "Wähle „Zum Home-Bildschirm“.",
-            "Schreib als Namen „Mein Depot“ und tippe auf „Hinzufügen“."
+            "Schreib als Namen „Mein Tal“ und tippe auf „Hinzufügen“."
           ]
         },
         {
           "frage": "Auf einem Android-Handy",
           "schritte": [
-            "Öffne „Mein Depot“ in Chrome.",
+            "Öffne „Mein Tal“ in Chrome.",
             "Tippe oben rechts auf die drei Punkte.",
             "Wähle „Zum Startbildschirm hinzufügen“.",
-            "Schreib als Namen „Mein Depot“ und bestätige."
+            "Schreib als Namen „Mein Tal“ und bestätige."
           ]
         }
       ]
