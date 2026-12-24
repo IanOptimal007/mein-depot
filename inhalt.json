@@ -394,6 +394,16 @@
       ]
     }
   ],
+  "geaendert": [
+    {
+      "datum": "2026-12-23",
+      "ziel": "t-china",
+      "titel": "Handelsfrieden zwischen USA und China",
+      "vorher": "Ende am 10. Januar",
+      "jetzt": "Ende am 10. Juli",
+      "warum": "Der Termin im Januar ist weg, weil die USA den Handelsfrieden schon am 23. Dezember verlängert haben. Du musst dafür nichts tun."
+    }
+  ],
   "anlagen": [
     {
       "id": "a-nvidia",

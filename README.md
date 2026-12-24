@@ -15,12 +15,16 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 
 Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
+## Stimme
+
+`stimme/` enthält jeden Absatz als Tonaufnahme, gesprochen von einer Computerstimme (Supertonic 3). `python3 werkzeug/stimme.py` spricht neue Texte ein und räumt alte weg. `werkzeug/fest.json` enthält die festen Überschriften der Seite. Fehlt eine Aufnahme, liest das Gerät selbst vor.
+
 ## Aufbau
 
 - `app.js`, `app.css`: Seiten und Gestaltung. Ab 960 Pixel Breite gilt die Klasse `breit` (MacBook).
 - `extra.js`: Wald, Jahre, Tagebuch, Vorlesen
 - `winter.js` Schneefall und Rauch, `schneehaus.js` Schnee zum Anfassen, `leben.js` Fensterlicht, Briefkasten, Fuchs, Sternschnuppe, `himmel.js` Polarlicht, Vögel, Schlitten, `feuerwerk.js` Silvester
-- `bilder/winter`: Handybilder 1000 x 1450. `bilder/winter/weit`: Panorama, 2,55 Handybilder breit. Das Handybild liegt darin deckungsgleich ab 0,8 Breiten von links.
+- `bilder/winter`: Handybilder 1000 x 1450. Die 3D-Quellen liegen im Zweig `werkstatt`. `bilder/winter/weit`: Panorama, 2,55 Handybilder breit. Das Handybild liegt darin deckungsgleich ab 0,8 Breiten von links.
 
 ## Vorschau
 

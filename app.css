@@ -1,6 +1,6 @@
 :root{color-scheme:light;--petrol:#17323d;--ink:#1c1c1e;--grau:#5d5d63;--flaeche:#f4f4f6;--linie:#e4e4e8;--himmel:#4a4c84;--weich:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--himmel);overscroll-behavior:none;transition:background-color 1.2s;-webkit-text-size-adjust:100%}
+html{background:var(--himmel);overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{margin:0;overscroll-behavior:none;color:var(--ink);font:400 1.125rem/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
@@ -314,3 +314,21 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radiu
 /* clip statt hidden: sonst schiebt ein Klick auf Flächen am Rand die ganze Landschaft weg */
 .breit #app,.breit .hero,.breit body{overflow:clip}
 .breit #blase{left:auto;right:12%;max-width:230px}.breit #blase::after{left:auto;right:38px}
+
+/* ---------- Geänderte Termine ---------- */
+.anders{margin:14px 0 6px}.anders h2{margin:0 0 10px;font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.012em}.anders .karte+.karte{margin-top:12px}
+dl{margin:10px 0 12px;display:grid;gap:4px}dl div{display:grid;grid-template-columns:5.2em 1fr;gap:8px}dt{color:var(--grau)}dd{margin:0;font-weight:600;color:var(--petrol)}.war dd{font-weight:400;color:var(--grau);text-decoration:line-through;text-decoration-thickness:1px}
+/* ---------- Handy quer: Tal füllt das Bild, Bitte zum Drehen ---------- */
+#quer{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  #quer{position:fixed;z-index:60;inset:0;display:grid;align-content:start;justify-items:center;gap:2px;padding-top:max(5vh,14px);text-align:center;color:#fff;font-size:1.0625rem;text-shadow:0 1px 14px rgba(5,15,40,.55);background:linear-gradient(rgba(8,18,45,.30),rgba(8,18,45,.42)),var(--quer) 50% 46%/cover #14264a}
+  #quer b{font-size:1.625rem;letter-spacing:-.02em}
+  #quer svg{width:52px;margin-bottom:2px;fill:none;stroke:#fff;stroke-width:1.300;stroke-linecap:round;animation:drehen 3.2s var(--weich,ease) infinite}
+  html,body{overflow:hidden}
+}
+@keyframes drehen{0%,18%{transform:rotate(90deg)}52%,86%{transform:none}100%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){#quer svg{animation:none}}
+/* ---------- Vorlesen: der gelesene Absatz ist leicht hervorgehoben ---------- */
+#detail p,#detail li,#detail h1,#detail h2,.tafel p,.tafel h2,.tafel h3{transition:opacity .4s}
+#detail:has(.liest) :is(p,li>b,li>span,h2,dd,dt):not(.liest),.tafel:has(.liest) :is(p,h3):not(.liest,.art){opacity:.5}
+#detail:has(.liest) .liest,.tafel:has(.liest) .liest{opacity:1}

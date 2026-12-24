@@ -59,6 +59,12 @@ if d:
         if x and x.weekday() > 4: fehler(f'tagebuch {x}: kein Boersentag')
         if e.get('lage') not in ('ruhig', 'bewegt'): fehler(f'tagebuch {x}: lage falsch')
         if len(e.get('satz', '')) > 160: fehler(f'tagebuch {x}: satz zu lang ({len(e["satz"])})')
+    for g in d.get('geaendert') or []:
+        for f in ('datum', 'ziel', 'titel', 'vorher', 'jetzt', 'warum'):
+            if not g.get(f): fehler(f'geaendert: "{f}" fehlt')
+        tag(g.get('datum', ''), 'geaendert')
+        if g.get('ziel') not in ids: fehler(f'geaendert: ziel "{g.get("ziel")}" zeigt auf nichts')
+        if len(g.get('vorher', '')) > 40 or len(g.get('jetzt', '')) > 40: hinweis('geaendert: vorher und jetzt kurz halten')
     for p, t in texte(d):
         if p.endswith('.url'):
             if not re.match(r'https://[^\s]+\.[^\s]+', t): fehler(f'{p}: keine https-Adresse')

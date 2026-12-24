@@ -87,25 +87,49 @@ const Extra = (() => {
       ${t.length > 5 && !alle ? '<button type="button" class="mehr" id="tb-mehr">Alle Tage zeigen</button>' : ''}</section>`;
   }
 
-  /* ---- Vorlesen mit der Stimme des Geräts ---- */
-  const kann = 'speechSynthesis' in window; let knopf = null;
-  const knopfHtml = kann ? '<button type="button" class="vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.5 10zM15.5 9.500a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg><span>Vorlesen</span></button>' : '';
-  function stopp() { if (kann) speechSynthesis.cancel(); if (knopf) { knopf.classList.remove('an'); knopf.querySelector('span').textContent = 'Vorlesen'; knopf = null; } }
-  function lies(b, text) {
-    const war = knopf === b; stopp(); if (war) return;
-    const st = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)), stimme = st.find(v => /premium|enhanced|erweitert|siri/i.test(v.name)) || st.find(v => /anna|helena|petra/i.test(v.name)) || st[0];
-    knopf = b; b.classList.add('an'); b.querySelector('span').textContent = 'Stopp';
-    const teile = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]*/g) || [text];           // satzweise, sonst bricht der Browser nach 15 Sekunden ab
-    teile.forEach((s, i) => { const u = new SpeechSynthesisUtterance(s.trim()); u.lang = 'de-DE'; u.rate = .96; if (stimme) u.voice = stimme; if (i === teile.length - 1) u.onend = () => { if (knopf === b) stopp(); }; speechSynthesis.speak(u); });
+  /* ---- Vorlesen: fertige Tonaufnahmen aus stimme/, sonst die Stimme des Geräts ----
+     Jeder Absatz ist eine Datei. Der Name ist die Prüfsumme des Textes, genau wie in werkzeug/stimme.py */
+  const kann = 'speechSynthesis' in window, ton = new Audio(); let knopf = null, liste = null, reihe = [], pause = 0;
+  ton.preload = 'auto';
+  fetch('stimme/liste.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(l => { if (l) liste = new Set(l.dateien); }).catch(() => {});
+  const glatt = t => t.replace(/[\s\u00ad]+/g, ' ').trim();
+  function summe(t) {
+    const b = new TextEncoder().encode(glatt(t)); let h = 0x811c9dc5, g = 0x01000193;
+    for (const x of b) { h = Math.imul(h ^ x, 0x01000193) >>> 0; g = Math.imul(g ^ x, 0x85ebca6b) >>> 0; }
+    return h.toString(16).padStart(8, '0') + g.toString(16).padStart(8, '0');
   }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.vorlesen'); if (!b) return;
-    const o = b.closest('#detail, .tafel, #heute-karte'), aus = '.zurueck,.vorlesen,.frag,.quellen,.fertig,.band,svg,.legende,.firmen,.klein,.chips,.tagebuch,.stand,.schluss,.achse,input,output,.marke,script';
-    const text = [...o.querySelectorAll('h1,h2,h3,p,li')].filter(x => !x.closest(aus) && !x.querySelector('p,li') && x.offsetParent !== null).map(x => x.textContent.trim()).filter(Boolean).map(x => /[.!?:]$/.test(x) ? x : x + '.').join(' ');
-    lies(b, text);
+  const knopfHtml = '<button type="button" class="vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9.500a3.500 3.500 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg><span>Vorlesen</span></button>';
+  function stopp() {
+    clearTimeout(pause); reihe = []; ton.pause(); if (kann) speechSynthesis.cancel();
+    if (knopf) { knopf.classList.remove('an'); knopf.querySelector('span').textContent = 'Vorlesen'; knopf = null; }
+    document.querySelectorAll('.liest').forEach(e => e.classList.remove('liest'));
+  }
+  function weiter() {
+    document.querySelectorAll('.liest').forEach(e => e.classList.remove('liest'));
+    const x = reihe.shift(); if (!x) return stopp();
+    x.e.classList.add('liest'); ton.src = `stimme/${x.s}.mp3`; ton.play().catch(e => { if (e.name !== 'AbortError') stopp(); });
+    ton.onended = () => { pause = setTimeout(weiter, /^H\d$/.test(x.e.tagName) ? 320 : 480); }; ton.onerror = weiter;
+  }
+  function geraet(b, teile) {
+    if (!kann) return stopp();
+    const st = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)), stimme = st.find(v => /premium|enhanced|erweitert|siri/i.test(v.name)) || st.find(v => /anna|helena|petra/i.test(v.name)) || st[0];
+    const saetze = teile.map(x => /[.!?:]$/.test(x.t) ? x.t : x.t + '.').join(' ').match(/[^.!?]+[.!?]*/g) || [];           // satzweise, sonst bricht der Browser nach 15 Sekunden ab
+    saetze.forEach((s, i) => { const u = new SpeechSynthesisUtterance(s.trim()); u.lang = 'de-DE'; u.rate = .96; if (stimme) u.voice = stimme; if (i === saetze.length - 1) u.onend = () => { if (knopf === b) stopp(); }; speechSynthesis.speak(u); });
+  }
+  const AUS = '.zurueck,.vorlesen,.frag,.quellen,.fertig,.band,svg,.legende,.firmen,.klein,.chips,.tagebuch,.stand,.schluss,.achse,input,output,.marke,script,.art,#j-text,#j-ergebnis';
+  function absaetze(o) {
+    return [...o.querySelectorAll('h1,h2,h3,p,li,li>b,li>span,dt,dd')].filter(x => !x.closest(AUS) && !(x.tagName === 'LI' && x.children.length) && x.offsetParent !== null)
+      .map(e => ({ e, t: glatt(e.dataset.lies || e.textContent) })).filter(x => x.t).map(x => ({ ...x, s: summe(x.t) }));
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('.vorlesen'); if (!b) return;
+    const war = knopf === b; stopp(); if (war) return;
+    const alle_ = absaetze(b.closest('#detail, .tafel, #heute-karte')), da = liste ? alle_.filter(x => liste.has(x.s)) : [];
+    knopf = b; b.classList.add('an'); b.querySelector('span').textContent = 'Stopp';
+    if (da.length && da.length >= alle_.length * .6) { reihe = da; weiter(); } else geraet(b, alle_);
   });
   addEventListener('pagehide', stopp);
   return {
-    laden(d, j) { drin = d; jahre = j; }, wald, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume
+    laden(d, j) { drin = d; jahre = j; }, wald, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume, absaetze, hatTon: x => !!liste?.has(x)
   };
 })();

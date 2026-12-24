@@ -75,7 +75,8 @@ function landschaft() {
   Leben.bild(b.ordner, name);
   SchneeHaus.bild(Wetter.dach ? `${b.dach}/dach-${name}.webp` : '');
   document.documentElement.style.setProperty('--himmel', h.farbe);
-  document.querySelector('meta[name=theme-color]').content = h.farbe;
+  Leiste.neu(pfad, h.farbe);
+  document.documentElement.style.setProperty('--quer', `url("${new URL(`${b.weit || b.ordner}/${name}.jpg`, document.baseURI)}")`);
   document.querySelectorAll('.band img').forEach(i => { i.src = pfad; });
   const scene = $('scene'), neu = document.createElement('div'), img = new Image();
   neu.style.setProperty('--h', h.schatten);
@@ -90,6 +91,38 @@ function landschaft() {
   img.onerror = () => { neu.remove(); if (bild === pfad) bild = ''; };
   img.src = pfad;
 }
+/* Die Leiste hinter der Uhr hat immer die Farbe dessen, was direkt darunter steht: Himmel, Bild oder weiße Seite */
+const Leiste = {
+  oben: '#4a4c84', reihe: null, jetzt: '',
+  neu(pfad, farbe) {
+    this.oben = farbe; this.reihe = null; const i = new Image();
+    i.onload = () => {
+      try {
+        const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = 1; c.height = 145;
+        g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, 1, 145); const d = g.getImageData(0, 0, 1, 145).data;
+        if (!pfad.includes(bild) || breit()) return;
+        this.reihe = [...Array(145).keys()].map(y => [d[y * 4], d[y * 4 + 1], d[y * 4 + 2]]);
+      } catch {}
+      this.setze();
+    };
+    i.src = pfad; this.setze();
+  },
+  farbe() {
+    if (breit()) return this.oben;
+    const auf = offen ? $('detail').scrollTop : scrollY;
+    if (!offen && tab === 'heute') return $('boden').getBoundingClientRect().top <= 6 ? '#ffffff' : this.zeile(Math.max(0, scrollY) * (still.matches ? 1 : .68) / Math.min(innerWidth, 480) * 100) || this.oben;
+    const b = innerWidth > 480 ? 480 : innerWidth, y = Math.max(0, auf), z = this.zeile((b * .23 + y - Math.min(y, 230) * (still.matches ? 0 : .3)) / b * 100), q = y / 230;
+    if (!z) return q > .5 ? '#ffffff' : this.oben;
+    const st = [[0, 0], [.32, 0], [.5, .2], [.71, .6], [.88, .93], [.98, 1], [9, 1]]; let w = 1;
+    for (let k = 1; k < st.length; k++) if (q <= st[k][0]) { const [a, u] = st[k - 1], [c, v] = st[k]; w = u + (v - u) * (q - a) / (c - a); break; }
+    return '#' + z.match(/\w\w/g).map(x => Math.round(parseInt(x, 16) * (1 - w) + 255 * w).toString(16).padStart(2, '0')).join('');
+  },
+  zeile(y) { const z = this.reihe?.[Math.max(0, Math.min(144, Math.round(y)))]; return z ? '#' + z.map(x => x.toString(16).padStart(2, '0')).join('') : ''; },
+  setze() {
+    if (Intro.an) return; const f = this.farbe(); if (f === this.jetzt) return; this.jetzt = f;
+    document.querySelector('meta[name=theme-color]').content = f; document.documentElement.style.backgroundColor = breit() ? '' : f;
+  }
+};
 const band = () => `<div class="band" aria-hidden="true"><img alt="" src="${esc(bild)}"></div>`;
 
 /* Schnee und Rauch (winter.js) laufen nur, solange die Landschaft zu sehen ist */
@@ -310,7 +343,7 @@ addEventListener('keydown', e => { if (Intro.an && ['Enter', ' ', 'Escape'].incl
 let wartet = false;
 const schiebe = (e, y) => { if (e) e.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : ''; };
 function tiefe() {
-  wartet = false;
+  wartet = false; Leiste.setze();
   if (breit()) { Wetter.pruefe(); return; }
   const s = still.matches ? 0 : Math.max(0, scrollY);
   if (offen) schiebe($('detail').querySelector('.band img'), still.matches ? 0 : Math.max(0, Math.min($('detail').scrollTop, 230)) * .3);
@@ -351,9 +384,12 @@ function zeichne() {
   $('gleich').innerHTML = k[0] ? `<a href="#${esc(k[0].id)}"><small>Als Nächstes</small><b>${datum(k[0].datum)}, ${inTagen(k[0].datum).replace(/^./, c => c.toLowerCase())}</b><span>${esc(k[0].titel)}</span></a>` : '';
 
   const gross = k[0], hinweis = t => t.unbestaetigt ? marke('Noch offen') : t.wichtig ? marke('Wichtig') : '';
+  const neu = (D.geaendert || []).filter(g => -abstand(g.datum) <= 30).slice(0, 3);
+  const anders = neu.length ? `<section class="anders" aria-label="Das hat sich geändert"><h2>Das hat sich geändert</h2>${neu.map(g => `<a class="karte" href="#${esc(g.ziel)}"><h3>${esc(g.titel)}</h3>
+    <dl><div class="war"><dt>Vorher</dt><dd>${esc(g.vorher)}</dd></div><div><dt>Jetzt</dt><dd>${esc(g.jetzt)}</dd></div></dl><p>${esc(g.warum)}</p></a>`).join('')}</section>` : '';
   $('v-termine').innerHTML = `${band()}<h1>Was jetzt kommt.</h1><div class="liste">${gross ? `
     <a class="karte dunkel" href="#${esc(gross.id)}"><p class="gross">${datumJahr(gross.datum)}</p><div class="kopf"><h3>${esc(gross.titel)}</h3>${hinweis(gross)}</div><p>${esc(gross.zeile)}</p><p class="count">${inTagen(gross.datum)}</p><span class="naehe" aria-hidden="true" style="--n:${naehe(gross.datum)}"><i></i></span></a>
-    ${k.filter(t => t !== gross).map(t => `<a class="karte" href="#${esc(t.id)}"><div class="kopf"><h3>${datumJahr(t.datum)}</h3>${hinweis(t)}</div><p>${esc(t.titel)}</p></a>`).join('')}`
+    ${anders}${k.filter(t => t !== gross).map(t => `<a class="karte" href="#${esc(t.id)}"><div class="kopf"><h3>${datumJahr(t.datum)}</h3>${hinweis(t)}</div><p>${esc(t.titel)}</p></a>`).join('')}`
     : '<p>Gerade steht nichts an.</p>'}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
 
   $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
@@ -390,7 +426,8 @@ function seite(id) {
     + box('Wie geht es weiter?', `<span class="art">Steht fest</span>${p(n.fest)}<span class="art">Einschätzung</span>${p(n.einschaetzung)}`)
     + quellen(n.quellen) + frag(n.titel)];
   if (t) { const d = tag(t.datum); return ['termine', t.titel,
-    `<p class="wann">${WOCHENTAGE[d.getDay()]}, ${datumJahr(t.datum)}${t.uhrzeit ? `, ${esc(t.uhrzeit)}` : ''}${t.unbestaetigt ? ' (nicht bestätigt)' : ''}${abstand(t.datum) >= 0 ? `<br>${inTagen(t.datum)}` : '<br>Schon vorbei'}</p>`
+    `<p class="wann" data-lies="${esc(`${WOCHENTAGE[d.getDay()]}, ${datumJahr(t.datum)}${t.uhrzeit ? `, ${t.uhrzeit}` : ''}${t.unbestaetigt ? ' (nicht bestätigt)' : ''}`)}">${WOCHENTAGE[d.getDay()]}, ${datumJahr(t.datum)}${t.uhrzeit ? `, ${esc(t.uhrzeit)}` : ''}${t.unbestaetigt ? ' (nicht bestätigt)' : ''}${abstand(t.datum) >= 0 ? `<br>${inTagen(t.datum)}` : '<br>Schon vorbei'}</p>`
+    + (g => g ? box('Das hat sich geändert', `<dl><div class="war"><dt>Vorher</dt><dd>${esc(g.vorher)}</dd></div><div><dt>Jetzt</dt><dd>${esc(g.jetzt)}</dd></div></dl>${p(g.warum)}`) : '')((D.geaendert || []).find(g => g.ziel === id && -abstand(g.datum) <= 90))
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
@@ -416,7 +453,7 @@ function hintergrund(aus) { for (const t of TABS) $('v-' + t).inert = aus; }
 let anim = null;
 function oeffne(id, inhalt) {
   const d = $('detail'), war = offen; offen = id;
-  anim?.cancel(); anim = null;
+  anim?.cancel(); anim = null; rollt();
   d.innerHTML = `${band()}<button type="button" class="zurueck" id="zurueck">${breit() ? 'Schließen' : 'Zurück'}</button><h1 id="d-titel" tabindex="-1">${esc(inhalt[1])}</h1>${Extra.knopf}${inhalt[2]}`;
   Extra.stopp(); Extra.regler();
   document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen')); document.querySelector(`#v-${tab} a.karte[href="#${CSS.escape(id)}"]`)?.classList.add('offen');
@@ -434,7 +471,7 @@ function oeffne(id, inhalt) {
 }
 function zu() {
   if (!offen) return;
-  const d = $('detail'), id = offen; offen = null; hintergrund(false); Extra.stopp(); document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen'));
+  const d = $('detail'), id = offen; offen = null; rollt(); hintergrund(false); Extra.stopp(); document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen'));
   const ende = () => { if (!offen) { d.hidden = true; d.innerHTML = ''; } };
   document.querySelector(`#v-${tab} a[href="#${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
   if (still.matches) ende();
@@ -459,7 +496,7 @@ function zeige(neu) {
   document.querySelectorAll('#nav a').forEach((a, n) => n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (neu === tab && !$('v-' + neu).hidden) return;
   const richtung = i > TABS.indexOf(tab) ? 1 : -1;
-  merke[tab] = scrollY; tab = neu;
+  merke[tab] = scrollY; tab = neu; rollt();
   for (const t of TABS) $('v-' + t).hidden = t !== neu && !(breit() && t === 'heute');
   document.documentElement.dataset.tab = neu;
   scrollTo(0, merke[neu] || 0);
@@ -532,4 +569,11 @@ Promise.all([...['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '
   console.error(e); Intro.ende(true);
   $('heute-karte').innerHTML = '<div class="fehler"><h2>Gerade klappt es nicht.</h2><p>Bitte öffne die Seite gleich noch einmal.</p></div>';
 });
+}
+
+/* Quer gehaltenes Handy: Bild bis ganz an den Rand, auch neben der Kamera */
+{
+  const q = matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)'), v = document.querySelector('meta[name=viewport]');
+  const um = () => { v.content = 'width=device-width, initial-scale=1' + (q.matches ? ', viewport-fit=cover' : ''); if (q.matches) Extra.stopp(); };
+  q.addEventListener('change', um); um();
 }
