@@ -58,7 +58,7 @@ def schick(titel, text, ziel):
         try: webpush(s, daten, vapid_private_key=v, vapid_claims={'sub': 'mailto:IanOptimal007@users.noreply.github.com'}, ttl=43200, headers={'Urgency': 'normal'}, timeout=30); ok += 1
         except WebPushException as e:
             c = getattr(e.response, 'status_code', None); print('Fehler', c, (getattr(e.response, 'text', '') or '')[:160])
-            if c in (404, 410): weg.append(x['id'])       # Mitteilungen wurden ausgeschaltet
+            if c in (404, 410) or 'BadWebPushToken' in (getattr(e.response, 'text', '') or ''): weg.append(x['id'])       # Mitteilungen wurden ausgeschaltet
     if weg: schreib('geraete.json', [x for x in g if x['id'] not in weg])
     print(f'geschickt an {ok} von {len(g)}'); return ok
 def auswahl(d, st, heute):
