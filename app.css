@@ -332,3 +332,6 @@ dl{margin:10px 0 12px;display:grid;gap:4px}dl div{display:grid;grid-template-col
 #detail p,#detail li,#detail h1,#detail h2,.tafel p,.tafel h2,.tafel h3{transition:opacity .4s}
 #detail:has(.liest) :is(p,li>b,li>span,h2,dd,dt):not(.liest),.tafel:has(.liest) :is(p,h3):not(.liest,.art){opacity:.5}
 #detail:has(.liest) .liest,.tafel:has(.liest) .liest{opacity:1}
+/* ---------- Geöffnete Seite am Handy: die ganze Seite scrollt ---------- */
+.voll #main{display:none}
+.voll #detail{position:relative;inset:auto;margin:0;min-height:100vh;min-height:100dvh;overflow:visible}

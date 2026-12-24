@@ -109,7 +109,7 @@ const Leiste = {
   },
   farbe() {
     if (breit()) return this.oben;
-    const auf = offen ? $('detail').scrollTop : scrollY;
+    const auf = offen && !Voll.an ? $('detail').scrollTop : scrollY;
     if (!offen && tab === 'heute') return $('boden').getBoundingClientRect().top <= 6 ? '#ffffff' : this.zeile(Math.max(0, scrollY) * (still.matches ? 1 : .68) / Math.min(innerWidth, 480) * 100) || this.oben;
     const b = innerWidth > 480 ? 480 : innerWidth, y = Math.max(0, auf), z = this.zeile((b * .23 + y - Math.min(y, 230) * (still.matches ? 0 : .3)) / b * 100), q = y / 230;
     if (!z) return q > .5 ? '#ffffff' : this.oben;
@@ -346,7 +346,7 @@ function tiefe() {
   wartet = false; Leiste.setze();
   if (breit()) { Wetter.pruefe(); return; }
   const s = still.matches ? 0 : Math.max(0, scrollY);
-  if (offen) schiebe($('detail').querySelector('.band img'), still.matches ? 0 : Math.max(0, Math.min($('detail').scrollTop, 230)) * .3);
+  if (offen) schiebe($('detail').querySelector('.band img'), still.matches ? 0 : Math.max(0, Math.min(Voll.an ? scrollY : $('detail').scrollTop, 230)) * .3);
   else if (tab === 'heute') {
     const q = Math.min(s, $('hero').offsetHeight);
     schiebe($('tief'), q * .32);
@@ -449,6 +449,20 @@ function ausschnitt(id) {
   if (r.bottom < 0 || r.top > d.height) return 'inset(40% 6% 40% 6% round 26px)';
   return `inset(${g(r.top)} ${g(d.right - r.right)} ${g(d.bottom - r.bottom)} ${g(r.left - d.left)} round 26px)`;
 }
+/* Geöffnete Seiten scrollen am Handy als ganze Seite. Nur dann färbt das iPhone die Leiste hinter der Uhr mit */
+history.scrollRestoration = 'manual';
+const Voll = {
+  an: false, start: 0, pos: null,
+  ein(id) {
+    if (this.an || breit() || !offen || (id && offen !== id)) return;
+    const d = $('detail'), s = d.scrollTop; this.start = scrollY; this.an = true;
+    document.documentElement.classList.add('voll'); scrollTo(0, s); tiefe();
+  },
+  aus() {
+    if (!this.an) return; const s = this.pos ?? scrollY; this.an = false; this.pos = null;
+    document.documentElement.classList.remove('voll'); $('detail').scrollTop = s; scrollTo(0, this.start);
+  }
+};
 function hintergrund(aus) { for (const t of TABS) $('v-' + t).inert = aus; }
 let anim = null;
 function oeffne(id, inhalt) {
@@ -457,20 +471,22 @@ function oeffne(id, inhalt) {
   d.innerHTML = `${band()}<button type="button" class="zurueck" id="zurueck">${breit() ? 'Schließen' : 'Zurück'}</button><h1 id="d-titel" tabindex="-1">${esc(inhalt[1])}</h1>${Extra.knopf}${inhalt[2]}`;
   Extra.stopp(); Extra.regler();
   document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen')); document.querySelector(`#v-${tab} a.karte[href="#${CSS.escape(id)}"]`)?.classList.add('offen');
-  d.hidden = false; d.scrollTop = 0; if (!breit()) hintergrund(true);
+  d.hidden = false; d.scrollTop = 0; if (Voll.an) scrollTo(0, 0); if (!breit()) hintergrund(true);
   $('zurueck').onclick = schliessen;
   if (!still.matches && breit()) {
     if (!war) d.animate({ opacity: [0, 1], transform: ['translateX(40px) scale(.98)', 'none'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
     for (const [i, e] of [...d.children].slice(1).entries()) e.animate({ opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 360, delay: 60 + Math.min(i, 5) * 35, easing: 'ease-out', fill: 'backwards' });
   } else if (!still.matches && !war) {
-    d.animate({ clipPath: [ausschnitt(id), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    d.animate({ clipPath: [ausschnitt(id), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' }).onfinish = () => Voll.ein(id);
     for (const [i, e] of [...d.children].slice(1).entries()) e.animate({ opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 380, delay: 90 + Math.min(i, 5) * 35, easing: 'ease-out', fill: 'backwards' });
   }
+  if (still.matches || war) Voll.ein(id);
   $('d-titel').focus({ preventScroll: true });
   Wetter.pruefe();
 }
 function zu() {
   if (!offen) return;
+  Voll.aus();
   const d = $('detail'), id = offen; offen = null; rollt(); hintergrund(false); Extra.stopp(); document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen'));
   const ende = () => { if (!offen) { d.hidden = true; d.innerHTML = ''; } };
   document.querySelector(`#v-${tab} a[href="#${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
@@ -482,7 +498,7 @@ function zu() {
   Wetter.pruefe();
 }
 function schliessen() {
-  const vorher = location.hash;
+  const vorher = location.hash; if (Voll.an) Voll.pos = scrollY;
   if (breit()) { history.replaceState(null, '', '#' + tab); weg(); return; }
   if (!ausApp) { location.hash = tab; return; }
   history.back();
@@ -496,10 +512,10 @@ function zeige(neu) {
   document.querySelectorAll('#nav a').forEach((a, n) => n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (neu === tab && !$('v-' + neu).hidden) return;
   const richtung = i > TABS.indexOf(tab) ? 1 : -1;
-  merke[tab] = scrollY; tab = neu; rollt();
+  merke[tab] = Voll.an ? Voll.start : scrollY; tab = neu; rollt();
   for (const t of TABS) $('v-' + t).hidden = t !== neu && !(breit() && t === 'heute');
   document.documentElement.dataset.tab = neu;
-  scrollTo(0, merke[neu] || 0);
+  if (Voll.an) Voll.start = merke[neu] || 0; else scrollTo(0, merke[neu] || 0);
   if (!still.matches) (breit() && neu === 'heute' ? $('boden') : $('v-' + neu)).animate({ opacity: [0, 1], transform: [`translateX(${richtung * 22}px)`, 'none'] }, { duration: 360, easing: 'cubic-bezier(.22,.8,.24,1)' });
   if (!still.matches) [...$('v-' + neu).querySelectorAll('.karte')].slice(0, 8).forEach((k, n) => k.animate({ opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 420, delay: 60 + n * 45, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
   tiefe();
@@ -545,7 +561,7 @@ still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pr
 addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
 /* Fenster wird breit oder schmal: Bilder, Leinwände und Seiten neu ordnen */
 breitMq.addEventListener('change', () => {
-  klasseBreit(); if (!D) return; const o = offen;
+  Voll.aus(); klasseBreit(); if (!D) return; const o = offen;
   if (o) { offen = null; $('detail').hidden = true; $('detail').innerHTML = ''; hintergrund(false); }
   for (const t of TABS) $('v-' + t).hidden = t !== tab && !(breit() && t === 'heute');
   $('tief').style.transform = ''; Winter.stop(); schneeStop(true); Himmel.stop(); bild = ''; landschaft(); tiefe(); Wetter.pruefe();
