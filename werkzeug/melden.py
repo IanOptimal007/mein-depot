@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 W = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); M = os.path.join(W, 'mitteilungen')
-KANAL = 'https://ntfy.sh/meintal-post-7c19e2f4b8a6'; SEITE = 'https://ianoptimal007.github.io/mein-depot/'; ORDNUNG = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
+KANAELE = [x + '/meintal-post-7c19e2f4b8a6' for x in ('https://ntfy.adminforge.de', 'https://ntfy.hostux.net')]; SEITE = 'https://ianoptimal007.github.io/mein-depot/'; ORDNUNG = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551
 b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode()
 un = lambda s: base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
 kdf = lambda k, info: HKDF(hashes.SHA256(), 32, b'mein-tal', info).derive(k)
@@ -28,8 +28,12 @@ def schreib(n, d): json.dump(d, open(os.path.join(M, n), 'w', encoding='utf-8'),
 def sammeln():
     import requests
     g = lies('geraete.json', []); da = {x['id'] for x in g}; neu = 0
-    r = requests.get(KANAL + '/json?poll=1&since=12h', timeout=30); r.raise_for_status()
-    for z in r.text.splitlines():
+    zeilen, gut = [], 0
+    for kanal in KANAELE:
+        try: r = requests.get(kanal + '/json?poll=1&since=12h', timeout=30); r.raise_for_status(); zeilen += r.text.splitlines(); gut += 1
+        except requests.RequestException as e: print('Abgabestelle nicht erreichbar:', kanal.split('/')[2], type(e).__name__)
+    if not gut: sys.exit('Keine Abgabestelle erreichbar')
+    for z in zeilen:
         try: x = json.loads(json.loads(z).get('message') or '{}')
         except ValueError: continue
         if not (isinstance(x, dict) and re.fullmatch(r'[0-9a-f]{64}', str(x.get('id'))) and all(re.fullmatch(r'[\w-]{10,3000}', str(x.get(f))) for f in ('k', 'n', 'c'))): continue

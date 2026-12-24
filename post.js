@@ -1,6 +1,6 @@
 /* Mitteilungen: anmelden, abmelden, Anmeldung verschluesselt abgeben. Gesendet wird mit werkzeug/melden.py */
 const Post = (() => {
-  const VAPID = 'BHhPTCdvtyg0HCnvpQ1XuLcvYiurhAct3mkzgj_T-GwGpI2tmCeUCGuZI9e9KCab68ALidz5yqppyPrcqQSc7g8', BOX = 'BOUbTyil92886PycWol0ZkZqPEVCOqgFOWvVRWT4FKS2FxLrr6JI30RoHlly1xKxG6tdnS21REYHpcLqwhNc5tY', KANAL = 'https://ntfy.sh/meintal-post-7c19e2f4b8a6';
+  const VAPID = 'BHhPTCdvtyg0HCnvpQ1XuLcvYiurhAct3mkzgj_T-GwGpI2tmCeUCGuZI9e9KCab68ALidz5yqppyPrcqQSc7g8', BOX = 'BOUbTyil92886PycWol0ZkZqPEVCOqgFOWvVRWT4FKS2FxLrr6JI30RoHlly1xKxG6tdnS21REYHpcLqwhNc5tY', KANAELE = ['https://ntfy.adminforge.de', 'https://ntfy.hostux.net'].map(x => x + '/meintal-post-7c19e2f4b8a6');
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const alsApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -16,8 +16,9 @@ const Post = (() => {
     const roh = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({ name: 'ECDH', public: box }, ich.privateKey, 256), 'HKDF', false, ['deriveKey']);
     const aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: e.encode('mein-tal'), info: e.encode('geraet') }, roh, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
     const n = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: n }, aes, e.encode(text));
-    const r = await fetch(KANAL, { method: 'POST', body: JSON.stringify({ id, k: b64(await crypto.subtle.exportKey('raw', ich.publicKey)), n: b64(n), c: b64(c) }) });
-    if (!r.ok) throw new Error('Kanal ' + r.status);
+    const post = JSON.stringify({ id, k: b64(await crypto.subtle.exportKey('raw', ich.publicKey)), n: b64(n), c: b64(c) });
+    for (const kanal of KANAELE) try { if ((await fetch(kanal, { method: 'POST', body: post })).ok) return; } catch {}
+    throw new Error('Anmeldung nicht abgegeben');
   }
   async function ein() {
     if (await Notification.requestPermission() !== 'granted') return 'nein';       // muss direkt nach dem Antippen kommen
