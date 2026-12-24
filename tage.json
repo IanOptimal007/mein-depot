@@ -9,6 +9,14 @@
    "ueberschrift": "Alles Gute zum Geburtstag."
   },
   {
+   "id": "heiligabend",
+   "von": "12-24 15:30",
+   "bis": "12-25 03:00",
+   "gruss": "Frohe Weihnachten, Mama",
+   "ueberschrift": "Genieß die Feiertage.",
+   "schlitten": true
+  },
+  {
    "id": "weihnachten",
    "von": "12-24",
    "bis": "12-26",

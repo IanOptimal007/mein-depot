@@ -654,7 +654,7 @@
     ],
     "gruss": "Mit viel Liebe von Ian.",
     "handy": {
-      "titel": "So speicherst du „Mein Tal“ auf dem Handy",
+      "titel": "So speicherst du „Mein Tal“ auf deinen Geräten",
       "anleitungen": [
         {
           "frage": "Auf dem iPhone",
@@ -663,6 +663,15 @@
             "Tippe auf Teilen. Das ist das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, tippe erst auf die drei Punkte.",
             "Wähle „Zum Home-Bildschirm“.",
             "Schreib als Namen „Mein Tal“ und tippe auf „Hinzufügen“."
+          ]
+        },
+        {
+          "frage": "Auf dem MacBook",
+          "schritte": [
+            "Öffne „Mein Tal“ in Safari.",
+            "Klicke oben in der Menüleiste auf „Ablage“.",
+            "Wähle „Zum Dock hinzufügen“ und klicke auf „Hinzufügen“.",
+            "Fehlt der Punkt, ist dein Mac dafür zu alt. Dann speichere die Seite als Lesezeichen."
           ]
         },
         {
@@ -714,6 +723,18 @@
         "Und wenn du etwas nicht verstehst, frag mich."
       ],
       "gruss": "Dein Ian"
+    }
+  ],
+  "tagebuch": [
+    {
+      "datum": "2026-12-23",
+      "lage": "ruhig",
+      "satz": "Ein guter Tag vor dem Fest. Der DAX stieg um 1,4 Prozent, der S&P 500 um 0,8 Prozent."
+    },
+    {
+      "datum": "2026-12-22",
+      "lage": "ruhig",
+      "satz": "Nvidia fiel um 4,6 Prozent. Der DAX stieg trotzdem ein Stück."
     }
   ]
 }

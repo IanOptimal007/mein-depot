@@ -2,7 +2,7 @@
    Winter.start(canvas, {schnee, sturm, nacht, rauch:[x,y]}) / Winter.stop()
    Positionen in Anteilen des Bildes. Zeichnet nur, solange es läuft. */
 const Winter = (() => {
-  let c, x, b, h, o = {}, an = false, letzte = 0, T = 0, flocken = [], puffs = [], sprite, rauchBild;
+  let c, x, b, h, u, vor, o = {}, an = false, letzte = 0, T = 0, flocken = [], puffs = [], sprite, rauchBild;
   const R = Math.random;
   function bilder() {                                   // einmal vorzeichnen, danach nur noch stempeln
     const mach = (n, stufen) => { const k = document.createElement('canvas'); k.width = k.height = n; const g = k.getContext('2d'), v = g.createRadialGradient(n/2, n/2, 0, n/2, n/2, n/2); stufen.forEach(([p, a]) => v.addColorStop(p, `rgba(255,255,255,${a})`)); g.fillStyle = v; g.fillRect(0, 0, n, n); return k; };
@@ -14,30 +14,31 @@ const Winter = (() => {
   const zwischen = ([a, e]) => a + R() * (e - a);
   function neu() {
     flocken = [];
-    EBENEN.forEach((e, i) => { const n = Math.round(e.n * (o.sturm ? 1.5 : 1)); for (let k = 0; k < n; k++) flocken.push({ i, x: R() * 1.2 - .1, y: R(), r: zwischen(e.r), v: zwischen(e.v), s: R() * 6.28, f: .5 + R() * .9 }); });
+    EBENEN.forEach((e, i) => { const n = Math.round(e.n * (o.sturm ? 1.5 : 1) * (o.breit ? 2.1 : 1)); for (let k = 0; k < n; k++) flocken.push({ i, x: R() * 1.2 - .1, y: R(), r: zwischen(e.r), v: zwischen(e.v), s: R() * 6.28, f: .5 + R() * .9 }); });
     flocken.sort((p, q) => p.i - q.i);
     puffs = Array.from({ length: 11 }, (_, k) => ({ t: k / 11, s: R() * 6.28 }));
   }
-  function mass() { const p = Math.min(devicePixelRatio || 1, 2); b = c.clientWidth; h = c.clientHeight; if (c.width !== Math.round(b * p)) { c.width = Math.round(b * p); c.height = Math.round(h * p); } x = c.getContext('2d'); x.setTransform(p, 0, 0, p, 0, 0); }
+  function mass() { const p = Math.min(devicePixelRatio || 1, o.breit ? 1.5 : 2); b = c.clientWidth; h = c.clientHeight; u = o.breit ? b / 2.55 : b; vor = o.breit ? .8 * u : 0; if (c.width !== Math.round(b * p) || c.height !== Math.round(h * p)) { c.width = Math.round(b * p); c.height = Math.round(h * p); } x = c.getContext('2d'); x.setTransform(p, 0, 0, p, 0, 0); }
   function bild(t) {
     if (!an) return; requestAnimationFrame(bild);
     if (t - letzte < 15) return;
     const dt = letzte ? Math.min(t - letzte, 60) / 1000 : 0; letzte = t; T += dt;
     x.clearRect(0, 0, b, h);
     const boe = (o.sturm ? .055 : .012) + Math.sin(T * .31) * .012 + Math.sin(T * .83 + 1) * (o.sturm ? .02 : .006);   // Wind kommt in Böen
-    if (o.rauch) for (const p of puffs) {
-      p.t += dt / 9; if (p.t > 1) { p.t -= 1; p.s = R() * 6.28; }
-      const q = p.t, g = (7 + 40 * q) * b / 390;
-      x.globalAlpha = Math.min(1, q * 9) * (1 - q) ** 1.5 * (o.nacht ? .42 : .85);
-      x.drawImage(rauchBild, (o.rauch[0] + Math.sin(p.s + q * 4) * .012 * q + (boe * 2.6 + .03) * q * q) * b - g, (o.rauch[1] - .15 * q) * h - g, g * 2, g * 2);
-    }
+    const quellen = o.rauch ? [[o.rauch[0], o.rauch[1], 1], ...(o.breit && o.dorf ? o.dorf : [])] : [];
+    quellen.forEach(([qx, qy, gr], nr) => { for (const p of puffs) {
+      if (!nr) { p.t += dt / 9; if (p.t > 1) { p.t -= 1; p.s = R() * 6.28; } }
+      const q = (p.t + nr * .37) % 1, g = (7 + 40 * q) * u / 390 * gr;
+      x.globalAlpha = Math.min(1, q * 9) * (1 - q) ** 1.5 * (o.nacht ? .42 : .85) * (nr ? .7 : 1);
+      x.drawImage(rauchBild, vor + (qx + (Math.sin(p.s + q * 4) * .012 * q + (boe * 2.6 + .03) * q * q) * gr) * u - g, (qy - .15 * q * gr) * h - g, g * 2, g * 2);
+    } });
     if (o.schnee) for (const f of flocken) {
       const e = EBENEN[f.i];
       f.y += f.v * (o.sturm ? 1.25 : 1) * dt; f.x += boe * e.w * dt * 1.6;
       if (f.y > 1.03) { f.y = -.03; f.x = R() * 1.2 - .1; } if (f.x > 1.1) f.x -= 1.2; if (f.x < -.1) f.x += 1.2;
-      const oben = Math.min(1, Math.max(.22, (f.y - .10) * 5));             // hinter der Überschrift zarter
+      const oben = Math.min(1, Math.max(.22, (f.y - (o.breit ? .2 : .10)) * 5));             // hinter der Überschrift zarter
       x.globalAlpha = e.a * oben * (o.nacht ? .8 : 1);
-      const r = f.r * b / 390, px = (f.x + Math.sin(T * f.f + f.s) * .008 * e.w) * b;
+      const r = f.r * (o.breit ? 1.25 : b / 390), px = (f.x + Math.sin(T * f.f + f.s) * .008 * e.w) * b;
       x.drawImage(sprite[f.i], px - r, f.y * h - r, r * 2, r * 2);
     }
     x.globalAlpha = 1;

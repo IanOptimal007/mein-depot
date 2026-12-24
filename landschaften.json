@@ -1,9 +1,13 @@
 {
-  "hinweis": "Neue Jahreszeit fertigstellen: acht Bilder mit denselben Dateinamen in den Ordner legen, himmel nach dem Muster von winter ergaenzen und bereit auf true setzen. Solange bereit false ist, werden die Bilder des Standards gezeigt. stunden: ab wann die Tageszeit beginnt. rauch: Schornstein als Anteil von Breite und Hoehe des Bildes. flaechen: Stellen zum Antippen als Anteile des Bildes (links, oben, Breite, Hoehe). Fehlen sie, gibt es dort nichts zum Antippen.",
+  "hinweis": "Neue Jahreszeit fertigstellen: acht Bilder mit denselben Dateinamen in den Ordner legen, himmel nach dem Muster von winter ergaenzen und bereit auf true setzen. Solange bereit false ist, werden die Bilder des Standards gezeigt. stunden: ab wann die Tageszeit beginnt. rauch: Schornstein als Anteil von Breite und Hoehe des Bildes. flaechen: Stellen zum Antippen als Anteile des Bildes (links, oben, Breite, Hoehe). Fehlen sie, gibt es dort nichts zum Antippen. weit: Ordner mit den breiten Bildern fuer grosse Fenster (das Handybild liegt darin ab 0.8 von 2.55 Breiten). himmelmaske: deckt Berge und Baeume vor Polarlicht und Voegeln ab. dorf: Rauch im Dorf. dorflichter: gehen beim ersten Start zuerst an.",
   "standard": "winter",
   "jahreszeiten": {
     "winter": {
-      "monate": [12, 1, 2],
+      "monate": [
+        12,
+        1,
+        2
+      ],
       "stunden": {
         "morgen": 6,
         "mittag": 10,
@@ -13,7 +17,10 @@
       "schnee": true,
       "bereit": true,
       "ordner": "bilder/winter",
-      "rauch": [0.6085, 0.46],
+      "rauch": [
+        0.6085,
+        0.46
+      ],
       "himmel": {
         "morgen-ruhig": {
           "farbe": "#427cbe",
@@ -57,15 +64,78 @@
         }
       },
       "flaechen": {
-        "haus": [0.25, 0.5, 0.63, 0.26],
-        "schneemann": [0.772, 0.705, 0.125, 0.13],
-        "briefkasten": [0.36, 0.745, 0.16, 0.155]
+        "haus": [
+          0.25,
+          0.5,
+          0.63,
+          0.26
+        ],
+        "schneemann": [
+          0.772,
+          0.705,
+          0.125,
+          0.13
+        ],
+        "briefkasten": [
+          0.36,
+          0.745,
+          0.16,
+          0.155
+        ]
       },
       "dunkel": "nacht-aus.jpg",
-      "dach": "bilder/winter/dach"
+      "dach": "bilder/winter/dach",
+      "weit": "bilder/winter/weit",
+      "himmelmaske": "himmel.webp",
+      "dorf": [
+        [
+          -0.33,
+          0.44,
+          0.5
+        ],
+        [
+          -0.12,
+          0.45,
+          0.45
+        ]
+      ],
+      "dorflichter": [
+        [
+          0.15,
+          [
+            [
+              -23.5,
+              52,
+              7,
+              9
+            ]
+          ]
+        ],
+        [
+          0.25,
+          [
+            [
+              -37,
+              69,
+              16,
+              6
+            ],
+            [
+              -14,
+              69,
+              10,
+              6
+            ]
+          ]
+        ]
+      ]
     },
     "fruehling": {
-      "monate": [3, 4, 5],
+      "monate": [
+        3,
+        4,
+        5
+      ],
       "stunden": {
         "morgen": 6,
         "mittag": 10,
@@ -77,7 +147,11 @@
       "ordner": "bilder/fruehling"
     },
     "sommer": {
-      "monate": [6, 7, 8],
+      "monate": [
+        6,
+        7,
+        8
+      ],
       "stunden": {
         "morgen": 5,
         "mittag": 10,
@@ -89,7 +163,11 @@
       "ordner": "bilder/sommer"
     },
     "herbst": {
-      "monate": [9, 10, 11],
+      "monate": [
+        9,
+        10,
+        11
+      ],
       "stunden": {
         "morgen": 6,
         "mittag": 10,

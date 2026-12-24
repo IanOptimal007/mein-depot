@@ -208,3 +208,109 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 @keyframes an{to{opacity:1}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.scene div{transform:none}}
+
+/* ---------- Neue Inhalte: Wald, Jahre, Tagebuch, Vorlesen ---------- */
+#luft{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--maske,none) 0 0/100% 100% no-repeat;mask:var(--maske,none) 0 0/100% 100% no-repeat}
+#gleich{display:none}
+.wald svg{display:block;width:100%;height:auto;margin-top:18px;overflow:visible}
+.wald use{transition:opacity .3s;animation:wachsen .5s calc(var(--k)*9ms + .15s) var(--weich) backwards;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wachsen{from{opacity:0;transform:scale(.2)}}
+.legende{display:grid;margin-top:14px}
+.legende button,.legende.still span{display:flex;align-items:center;gap:12px;min-height:44px;line-height:1.3}
+.legende button+button{border-top:1px solid var(--linie)}
+.legende button span{flex:1}.legende button b{font-weight:600}
+.legende button[aria-pressed=true]{color:var(--petrol);font-weight:600}
+.legende i{flex:none;width:14px;height:14px;border-radius:5px}
+.legende.still{display:flex;gap:22px;margin-top:6px;color:var(--grau);font-size:1rem}.legende.still span{gap:8px;min-height:30px}
+.box h3{margin:22px 0 2px;font-size:1rem;font-weight:700;color:var(--petrol)}
+.box .firmen li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+.box .firmen span{grid-column:1;grid-row:2;font-size:1rem;line-height:1.35}
+.firmen em{grid-column:2;grid-row:1;font-style:normal;font-weight:600;color:var(--petrol)}
+.klein{margin-top:16px!important;font-size:.9375rem;line-height:1.45;color:var(--grau)}.klein a{color:var(--petrol)}
+.jahre svg{display:block;margin-top:10px;overflow:visible;touch-action:pan-y;cursor:pointer}
+.jahre line{stroke:#c4cbcf;stroke-width:1}
+.jahre .plus{fill:#2d7f86}.jahre .minus{fill:#c8694c}
+.jahre rect{animation:auf .5s calc(var(--k)*8ms) var(--weich) backwards;transition:opacity .2s}
+@keyframes auf{from{opacity:0}}
+.wahl rect{opacity:.35}.wahl rect.an{opacity:1}
+.jahre .lies{min-height:4.6em;margin-top:4px;color:var(--grau)}.lies b{color:var(--ink)}
+.achse{display:flex;justify-content:space-between;margin-top:6px;color:var(--grau);font-size:.9375rem}
+.riesig{display:block;margin-top:14px;font-size:2.4rem;line-height:1.1;letter-spacing:-.03em;font-weight:700;color:var(--petrol)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--petrol) calc(var(--w,.5)*100%),#d6dcdf 0)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#d6dcdf}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--petrol)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(20,35,45,.28),0 0 0 .5px rgba(20,35,45,.15)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(20,35,45,.28)}
+.punkte{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.punkte i{width:11px;height:11px;border-radius:50%;background:#2d7f86}.punkte .minus{background:#c8694c}
+.jahre .punkte{min-height:43px;align-content:flex-start}
+.ergebnis{margin-top:12px;font-weight:500}
+.tagebuch{margin-top:38px}.tagebuch>p{margin-top:4px;color:var(--grau)}
+.tagebuch ol{margin:10px 0 0;padding:0;list-style:none}
+.tagebuch li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--linie)}
+.tagebuch li svg{flex:none;width:30px;height:30px;margin-top:1px;fill:none;stroke:#c98d2b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tagebuch li.bewegt svg{stroke:#5b7a94}
+.tagebuch b,.tagebuch span{display:block}.tagebuch b{font-weight:600}.tagebuch span{color:var(--grau);line-height:1.42}
+.vorlesen{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px 0 13px;border-radius:99px;background:var(--flaeche);color:var(--petrol);font-size:1rem;font-weight:600}
+.vorlesen svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vorlesen.an{background:var(--petrol);color:#fff}
+.tafel .vorlesen{display:flex;justify-content:center;width:100%;min-height:50px;margin-top:20px}.papier .vorlesen{margin-top:0;background:#f1e9d6}.tafel .vorlesen.an{background:var(--petrol)}
+
+/* ---------- MacBook und andere breite Fenster ---------- */
+.breit,.breit body{height:100%;overflow:hidden}
+.breit body{font-size:1.0625rem}
+.breit{--pb:min(33vw,480px);--rand:clamp(20px,2.1vw,34px);--bw:max(49.6vw,84vh);--oben:calc(var(--rand) + 104px)}
+.breit #app{max-width:none;height:100vh;min-height:0;overflow:hidden;background:var(--himmel)}
+.breit .hero{position:fixed;inset:0;aspect-ratio:auto}
+.breit #tief{inset:auto;left:calc(42.5vw - var(--bw)/2);bottom:calc(var(--bw)*-.095);width:var(--bw);height:calc(var(--bw)*1.45)}
+/* Alles Breite reicht 0,8 Handybreiten nach links und 0,75 nach rechts über das Handybild hinaus */
+.breit .scene,.breit #luft,.breit #snow,.breit #leben,.breit #nachtbild{left:-80%;right:auto;width:255%}
+.breit .scene div::after{display:none}
+.breit .hero::after{content:"";position:absolute;inset:0 40% 55% 0;pointer-events:none;background:radial-gradient(90% 100% at 0 0,rgba(8,20,48,.38),transparent)}
+.breit .sky{z-index:1;inset:0 auto auto 0;padding:calc(var(--rand) + 12px) 0 0 calc(var(--rand) + 16px)}
+.breit .sky p{font-size:1.25rem}
+.breit .sky h1{max-width:9.5em;margin-top:6px;font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.04;text-shadow:0 2px 30px rgba(8,20,48,.25)}
+.breit #lampe{position:absolute;left:calc(var(--rand) + 16px);top:calc(100vh - var(--rand) - 56px);float:none;margin:0;width:56px;height:56px}
+.breit #gleich{display:block;position:absolute;left:calc(var(--rand) + 86px);top:calc(100vh - var(--rand) - 56px)}
+.breit #gleich a{display:grid;grid-template-columns:auto auto;gap:0 10px;align-content:center;height:56px;padding:0 24px;border-radius:99px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(20,35,45,.16);color:var(--ink);line-height:1.25;text-decoration:none;transition:background .3s}
+.breit #gleich a:hover{background:#fff}
+.breit #gleich small{grid-column:1/3;font-size:.8125rem;color:var(--grau)}
+.breit #gleich b{font-weight:600}.breit #gleich b,.breit #gleich span{font-size:1rem;white-space:nowrap}.breit #gleich span{color:var(--grau)}
+.breit #nav{left:auto;right:var(--rand);top:var(--rand);bottom:auto;width:var(--pb);transform:none}
+.breit #nav a{height:46px}.breit #nav a:not([aria-current]):hover{color:var(--petrol)}
+.breit .boden,.breit .page{position:fixed;z-index:2;right:var(--rand);top:var(--oben);bottom:var(--rand);width:var(--pb);margin:0}
+.breit .sheet,.breit .page,.breit #detail{border-radius:32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9d1d5 transparent}
+.breit .sheet{height:100%;padding:30px 28px 40px}
+.breit .page{padding:32px 28px 40px;background:#fff}
+.breit .page>h1{margin-bottom:22px;font-size:2rem}
+.breit .band{display:none}
+.breit[data-tab=termine] .boden,.breit[data-tab=anlagen] .boden,.breit[data-tab=wissen] .boden{display:none}
+.breit .boden,.breit .page,.breit #detail{filter:drop-shadow(0 16px 40px rgba(10,24,40,.20))}
+.breit #detail{left:auto;right:calc(var(--rand) + var(--pb) + 16px);top:var(--oben);bottom:var(--rand);width:var(--pb);max-width:none;margin:0;padding:22px 28px 40px}
+.breit .zurueck{min-height:42px;margin-bottom:16px;background:rgba(244,244,246,.9);box-shadow:none}
+.breit .zurueck::before{content:"×";width:auto;height:auto;border:0;transform:none;margin:0;font-size:1.5rem;font-weight:400;line-height:1}
+.breit #d-titel{font-size:2rem}
+.breit .karte{transition:transform .35s var(--weich),background .25s,box-shadow .25s}
+.breit .karte:not(.dunkel):hover{background:#ecedf0}.breit .dunkel:hover{background:#1d3d4a}
+.breit .karte.offen{box-shadow:0 0 0 2.5px var(--petrol)}.breit .dunkel.offen{box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--petrol)}
+.breit .hinweis:hover span,.breit .quellen a:hover{text-decoration:underline}
+.breit .frag:hover,.breit .vorlesen:not(.an):hover{background:#e9ebee}
+.breit #haus>button{cursor:pointer}
+.breit #blase{right:auto;left:70%;width:max-content;max-width:280px}.breit #blase::after{right:auto;left:42px}
+.breit #meldung{bottom:34px}
+.breit .tafel{max-width:480px}
+/* Erster Start am MacBook */
+.breit #nachtboden{display:none!important}
+.breit.start .boden{transform:translateX(calc(100% + 60px))}.breit.hoch .boden{transform:none}
+.breit.start #nav{transform:translateY(-200%)}.breit.hoch #nav{transform:none}
+.breit.start #snow{-webkit-mask-image:none;mask-image:none}
+.breit.start #luft{opacity:0}
+/* Sehr breite Fenster: Einzelseite darf mehr Platz haben */
+@media(min-width:1700px){.breit{--pb:520px}.breit body{font-size:1.125rem}}
+@media(max-width:1120px){.breit #detail{right:var(--rand)}.breit #gleich span{display:none}}
+.breit #gleich{transition:opacity .3s}.breit:has(#detail:not([hidden])) #gleich{opacity:0;pointer-events:none}
+.breit .zurueck{background:#f1f2f4;box-shadow:0 0 0 6px #fff}
+.legende small{display:block;font-size:.9375rem;font-weight:400;color:var(--grau)}.legende button{padding:6px 0}
+.box .firmen{margin-top:10px}
+/* clip statt hidden: sonst schiebt ein Klick auf Flächen am Rand die ganze Landschaft weg */
+.breit #app,.breit .hero,.breit body{overflow:clip}
+.breit #blase{left:auto;right:12%;max-width:230px}.breit #blase::after{left:auto;right:38px}

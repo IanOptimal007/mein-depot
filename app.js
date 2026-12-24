@@ -2,6 +2,11 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+/* Breites Fenster (MacBook): Landschaft über den ganzen Bildschirm, Inhalte als Karte rechts */
+const breitMq = matchMedia('(min-width:960px) and (min-height:540px)');
+const breit = () => breitMq.matches;
+const klasseBreit = () => document.documentElement.classList.toggle('breit', breit());
+klasseBreit();
 const TABS = ['heute', 'termine', 'anlagen', 'wissen'];
 const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WOCHENTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
@@ -50,14 +55,17 @@ const besonders = () => vorschauTag ? B.tage.find(t => t.id === vorschauTag) : B
 const GRUSS = { morgen: 'Guten Morgen, Mama', mittag: 'Hallo, Mama', abend: 'Guten Abend, Mama', nacht: 'Gute Nacht, Mama' };
 const alt = () => -abstand(D.stand) > 5; // Nach fünf Tagen ohne neue Nachrichten: neutrale Texte
 
+let Himmelszeit = null;
 let bild = '';                           // Pfad des aktuellen Bildes, auch für das Band der anderen Seiten
 function landschaft() {
   const j = jahreszeit(), b = bilder(j);
   const zeit = zeitJetzt(), lage = lageJetzt(), fest = besonders();
-  const name = `${zeit}-${lage}`, pfad = `${b.ordner}/${name}.jpg`, h = b.himmel[name];
+  const weit = breit() && b.weit, name = `${zeit}-${lage}`, pfad = `${weit || b.ordner}/${name}.jpg`, h = b.himmel[name];
   $('gruss').textContent = fest?.gruss || GRUSS[zeit];
   $('lage').textContent = fest?.ueberschrift ? fest.ueberschrift : alt() ? 'Schön, dass du da bist.' : D.heute.ueberschrift;
-  Wetter.opt = { schnee: !!j.schnee, sturm: lage === 'bewegt', nacht: zeit === 'nacht', rauch: b.rauch };
+  Wetter.opt = { schnee: !!j.schnee, sturm: lage === 'bewegt', nacht: zeit === 'nacht', rauch: b.rauch, breit: !!weit, dorf: b.dorf };
+  Himmelszeit = { zeit, klar: lage !== 'bewegt', breit: !!weit, schlitten: !!fest?.schlitten && (zeit === 'abend' || zeit === 'nacht') };
+  $('luft').style.setProperty('--maske', b.himmelmaske ? `url("${new URL((weit || b.ordner) + '/' + b.himmelmaske, document.baseURI)}")` : 'none');
   Wetter.feuer = !!fest?.feuerwerk && (zeit === 'abend' || zeit === 'nacht');
   if ($('schluss')) $('schluss').textContent = schluss();
   Wetter.dach = !!(j.schnee && b.dach);
@@ -87,9 +95,10 @@ const band = () => `<div class="band" aria-hidden="true"><img alt="" src="${esc(
 /* Schnee und Rauch (winter.js) laufen nur, solange die Landschaft zu sehen ist */
 const Wetter = {
   opt: null, uhr: 0, stand: '', feuer: false, dach: false,
-  sichtbar() { return this.opt && !still.matches && !document.hidden && tab === 'heute' && !offen && !blatt && scrollY < $('hero').offsetHeight - 34; },
+  sichtbar() { if (breit()) return !!this.opt && !still.matches && !document.hidden; return this.opt && !still.matches && !document.hidden && tab === 'heute' && !offen && !blatt && scrollY < $('hero').offsetHeight - 34; },
   pruefe() {
     this.feuer && this.sichtbar() ? Feuerwerk.start($('feuer')) : Feuerwerk.stop();
+    if (this.sichtbar() && !Intro.an) Himmel.start({ canvas: $('luft'), ...Himmelszeit }); else Himmel.stop();
     if (still.matches) { Winter.leer(); schneeStop(true); stehbild(); return; }
     if (!this.sichtbar()) { Winter.stop(); schneeStop(!this.dach); return; }
     const neu = JSON.stringify(this.opt);
@@ -117,7 +126,7 @@ function schneeStart() {
   if (!Wetter.dach) { schneeStop(true); stehbild(); return; }
   steht = '';
   Leben.brief(istBriefUngelesen());
-  Leben.start({ canvas: $('leben'), nacht: Wetter.opt.nacht, klar: !Wetter.opt.sturm, stimmung: `${zeitJetzt()}-${lageJetzt()}` });
+  Leben.start({ canvas: $('leben'), nacht: Wetter.opt.nacht, klar: !Wetter.opt.sturm, stimmung: `${zeitJetzt()}-${lageJetzt()}`, breit: Wetter.opt.breit, vorn: 'bilder/winter/vorn.webp' });
   SchneeHaus.start({ dach: $('dach'), kante: $('kante'), sturm: Wetter.opt.sturm, nacht: Wetter.opt.nacht, rand: 32, tiefe: 34, ruettel: v => { $('scene').style.transform = v ? `translateX(${v.toFixed(2)}px)` : ''; } });
 }
 function schneeStop(leer) {
@@ -133,12 +142,12 @@ function stehbild() {
   const laden = art => { const i = new Image(); i.src = `${bilder(jahreszeit()).ordner}/leben/${art}-${name}.webp`; return i.decode().catch(() => {}); };
   stehUhr = 1;
   Promise.all(['kasten', 'brief'].map(laden)).then(() => {
-    Leben.brief(post); Leben.start({ canvas: $('leben'), nacht: false, klar: false, stimmung: name });
+    Leben.brief(post); Leben.start({ canvas: $('leben'), nacht: false, klar: false, stimmung: name, breit: Wetter.opt.breit });
     stehUhr = setTimeout(() => { stehUhr = 0; Leben.stop(); steht = stand; Wetter.pruefe(); }, 250);
   });
 }
 $('h-haus').onclick = e => {
-  const r = $('hero').getBoundingClientRect(), t = $('tief').getBoundingClientRect();
+  const r = $('tief').getBoundingClientRect(), t = $('tief').getBoundingClientRect();
   if (!e.detail) { SchneeHaus.klopf(.6, .6); return; } // Tastatur
   if (Leben.fenster((e.clientX - r.left) / r.width, (e.clientY - t.top) / t.height)) return;
   SchneeHaus.klopf((e.clientX - r.left) / r.width, Math.min(.66, (e.clientY - t.top) / t.height));
@@ -185,9 +194,9 @@ function oeffneBlatt(art) {
   if (blatt) return;
   const { f } = faktHeute(), b = $('blatt'), brief = art === 'brief' && briefe()[0]; blatt = art;
   b.getAnimations({ subtree: true }).forEach(a => a.cancel());
-  b.innerHTML = brief ? `<div class="tafel papier"><p class="art">Ein Brief von ${esc(brief.von)}</p><h2 id="bl-titel" tabindex="-1">${esc(brief.titel)}</h2>${briefText(brief)}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`
+  b.innerHTML = brief ? `<div class="tafel papier"><p class="art">Ein Brief von ${esc(brief.von)}</p><h2 id="bl-titel" tabindex="-1">${esc(brief.titel)}</h2>${briefText(brief)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`
     : `<div class="tafel"><p class="art">Fakt des Tages</p><h2 id="bl-titel" tabindex="-1">${esc(f.titel)}</h2><p>${esc(f.text)}</p>
-    <div class="mit"><h3>Was du daraus mitnimmst</h3><p>${esc(f.mitnehmen)}</p></div>${quelle(f.quelle)}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`;
+    <div class="mit"><h3>Was du daraus mitnimmst</h3><p>${esc(f.mitnehmen)}</p></div>${quelle(f.quelle)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`;
   b.hidden = false; hintergrund(true); $('nav').inert = true;
   $('bl-zu').onclick = schliessen;
   if (!still.matches) {
@@ -202,7 +211,7 @@ function oeffneBlatt(art) {
 }
 function blattZu() {
   if (!blatt) return;
-  const b = $('blatt'), von = blatt === 'brief' ? 'h-post' : 'lampe'; blatt = false; hintergrund(false); $('nav').inert = false;
+  const b = $('blatt'), von = blatt === 'brief' ? 'h-post' : 'lampe'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
   const ende = () => { if (!blatt) { b.hidden = true; b.innerHTML = ''; } };
   if (still.matches) ende(); else b.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' }).onfinish = e => { ende(); e.target.cancel(); };
   $(von).focus({ preventScroll: true });
@@ -260,18 +269,19 @@ const Intro = {
     if (still.matches) { this.fertig(); return; }
     clearTimeout(this.uhr); this.zeige(); Wetter.pruefe();
     const lauf = this.lauf = {}, w = L.jahreszeiten.winter, n = $('nachtbild'), g = $('nachtboden');
-    const hell = `${w.ordner}/nacht-ruhig.jpg`, aus = `${w.ordner}/${w.dunkel}`;
+    const wo = breit() && w.weit || w.ordner, hell = `${wo}/nacht-ruhig.jpg`, aus = `${wo}/${w.dunkel}`, pano = wo !== w.ordner;
+    const px = pano ? v => (v + 80) / 2.55 : v => v, pb = pano ? v => v / 2.55 : v => v;
     n.innerHTML = g.innerHTML = '';
     const laden = s => new Promise((ok, nein) => { const i = new Image(); i.onload = () => i.decode().then(ok, ok); i.onerror = nein; i.src = s; });
     try { await Promise.race([Promise.all([hell, aus, bild].map(laden)), new Promise((_, nein) => setTimeout(nein, 6000))]); } catch { if (this.lauf === lauf) this.ende(true); return; }
     if (this.lauf !== lauf) return;
     const schicht = (ziel, src, t, stellen) => {
       const i = document.createElement('i'); i.style.backgroundImage = `url("${src}")`; i.style.setProperty('--b', `url("${new URL(src, document.baseURI)}")`); i.style.animationDelay = t + 's';
-      if (stellen) { const m = stellen.map(([x, y, b = 3.2, h = 2.4]) => `radial-gradient(${b}% ${h}% at ${x}% ${y}%,#000 45%,transparent)`).join(','); i.style.webkitMaskImage = m; i.style.maskImage = m; }
+      if (stellen) { const m = stellen.map(([x, y, b = 3.2, h = 2.4]) => `radial-gradient(${pb(b)}% ${h}% at ${px(x)}% ${y}%,#000 45%,transparent)`).join(','); i.style.webkitMaskImage = m; i.style.maskImage = m; }
       ziel.append(i);
     };
     schicht(n, aus, 0); schicht(g, aus, 0);
-    for (const [t, stellen] of this.lichter) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
+    for (const [t, stellen] of pano ? [...w.dorflichter, ...this.lichter] : this.lichter) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
     // Alles liegt fertig gemalt unter der dunklen Decke, erst dann geht sie auf: beide Bilder erscheinen im selben Moment
     await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
     if (this.lauf !== lauf) return;
@@ -301,6 +311,7 @@ let wartet = false;
 const schiebe = (e, y) => { if (e) e.style.transform = y ? `translate3d(0,${y.toFixed(1)}px,0)` : ''; };
 function tiefe() {
   wartet = false;
+  if (breit()) { Wetter.pruefe(); return; }
   const s = still.matches ? 0 : Math.max(0, scrollY);
   if (offen) schiebe($('detail').querySelector('.band img'), still.matches ? 0 : Math.max(0, Math.min($('detail').scrollTop, 230)) * .3);
   else if (tab === 'heute') {
@@ -335,7 +346,9 @@ function zeichne() {
   $('heute-karte').innerHTML = `<h2>${esc(titel)}</h2><p>${esc(text)}</p>
     ${h && abstand(h.bis) > 0 ? `<a class="hinweis" href="#${esc(h.ziel)}"><span>${esc(h.text)}</span></a>` : ''}
     <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
-    <p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
+    ${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
+  if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
+  $('gleich').innerHTML = k[0] ? `<a href="#${esc(k[0].id)}"><small>Als Nächstes</small><b>${datum(k[0].datum)}, ${inTagen(k[0].datum).replace(/^./, c => c.toLowerCase())}</b><span>${esc(k[0].titel)}</span></a>` : '';
 
   const gross = k[0], hinweis = t => t.unbestaetigt ? marke('Noch offen') : t.wichtig ? marke('Wichtig') : '';
   $('v-termine').innerHTML = `${band()}<h1>Was jetzt kommt.</h1><div class="liste">${gross ? `
@@ -346,7 +359,7 @@ function zeichne() {
   $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
 
   const w = D.wissen;
-  $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}</div>
+  $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}${Extra.jahreKarte() ? karte(Extra.jahreKarte()) : ''}</div>
     <div class="begriffe"><h2>Begriffe</h2>${w.begriffe.map((b, i) => `<div class="begriff"><button type="button" id="b${i}" aria-expanded="false" aria-controls="f${i}">${esc(b.frage)}</button><div class="falte" id="f${i}"><p>${esc(b.antwort)}</p></div></div>`).join('')}</div>
     <div class="begriffe" id="fakten"></div>
     ${briefe().length ? `<div class="begriffe" id="briefe"><h2>Deine Briefe</h2>${briefe().map((b, i) => `<div class="begriff"><button type="button" id="p${i}" aria-expanded="false" aria-controls="q${i}">${esc(b.titel)}</button><div class="falte" id="q${i}"><div>${briefText(b)}</div></div></div>`).join('')}</div>` : ''}
@@ -381,7 +394,8 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (id === 'w-jahre') return Extra.jahreSeite();
   if (id === s.id) return ['wissen', s.titel, `<div class="block">${p(s.einleitung)}</div>`
     + box('Unsere Regeln', `<ul>${s.regeln.map(r => `<li><b>${esc(r.titel)}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>`)
     + (s.fragen ? box('Drei Fragen, bevor du etwas tust', `<ol class="fragen">${s.fragen.map(f => `<li>${esc(f)}</li>`).join('')}</ol>`) : '') + `<div class="block">${p(s.schluss)}</div>`];
@@ -403,10 +417,15 @@ let anim = null;
 function oeffne(id, inhalt) {
   const d = $('detail'), war = offen; offen = id;
   anim?.cancel(); anim = null;
-  d.innerHTML = `${band()}<button type="button" class="zurueck" id="zurueck">Zurück</button><h1 id="d-titel" tabindex="-1">${esc(inhalt[1])}</h1>${inhalt[2]}`;
-  d.hidden = false; d.scrollTop = 0; hintergrund(true);
+  d.innerHTML = `${band()}<button type="button" class="zurueck" id="zurueck">${breit() ? 'Schließen' : 'Zurück'}</button><h1 id="d-titel" tabindex="-1">${esc(inhalt[1])}</h1>${Extra.knopf}${inhalt[2]}`;
+  Extra.stopp(); Extra.regler();
+  document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen')); document.querySelector(`#v-${tab} a.karte[href="#${CSS.escape(id)}"]`)?.classList.add('offen');
+  d.hidden = false; d.scrollTop = 0; if (!breit()) hintergrund(true);
   $('zurueck').onclick = schliessen;
-  if (!still.matches && !war) {
+  if (!still.matches && breit()) {
+    if (!war) d.animate({ opacity: [0, 1], transform: ['translateX(40px) scale(.98)', 'none'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    for (const [i, e] of [...d.children].slice(1).entries()) e.animate({ opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 360, delay: 60 + Math.min(i, 5) * 35, easing: 'ease-out', fill: 'backwards' });
+  } else if (!still.matches && !war) {
     d.animate({ clipPath: [ausschnitt(id), 'inset(0px 0px 0px 0px round 0px)'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
     for (const [i, e] of [...d.children].slice(1).entries()) e.animate({ opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 380, delay: 90 + Math.min(i, 5) * 35, easing: 'ease-out', fill: 'backwards' });
   }
@@ -415,18 +434,19 @@ function oeffne(id, inhalt) {
 }
 function zu() {
   if (!offen) return;
-  const d = $('detail'), id = offen; offen = null; hintergrund(false);
+  const d = $('detail'), id = offen; offen = null; hintergrund(false); Extra.stopp(); document.querySelectorAll('.karte.offen').forEach(k => k.classList.remove('offen'));
   const ende = () => { if (!offen) { d.hidden = true; d.innerHTML = ''; } };
   document.querySelector(`#v-${tab} a[href="#${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
   if (still.matches) ende();
   else {
-    anim = d.animate({ clipPath: ['inset(0px 0px 0px 0px round 0px)', ausschnitt(id)], opacity: [1, 1, 0] }, { duration: 360, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    anim = breit() ? d.animate({ opacity: [1, 0], transform: ['none', 'translateX(30px) scale(.985)'] }, { duration: 240, easing: 'ease-in', fill: 'forwards' }) : d.animate({ clipPath: ['inset(0px 0px 0px 0px round 0px)', ausschnitt(id)], opacity: [1, 1, 0] }, { duration: 360, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     anim.onfinish = () => { ende(); anim?.cancel(); anim = null; };
   }
   Wetter.pruefe();
 }
 function schliessen() {
   const vorher = location.hash;
+  if (breit()) { history.replaceState(null, '', '#' + tab); weg(); return; }
   if (!ausApp) { location.hash = tab; return; }
   history.back();
   setTimeout(() => { if (location.hash === vorher && (offen || blatt)) location.hash = tab; }, 250);
@@ -440,9 +460,10 @@ function zeige(neu) {
   if (neu === tab && !$('v-' + neu).hidden) return;
   const richtung = i > TABS.indexOf(tab) ? 1 : -1;
   merke[tab] = scrollY; tab = neu;
-  for (const t of TABS) $('v-' + t).hidden = t !== neu;
+  for (const t of TABS) $('v-' + t).hidden = t !== neu && !(breit() && t === 'heute');
+  document.documentElement.dataset.tab = neu;
   scrollTo(0, merke[neu] || 0);
-  if (!still.matches) $('v-' + neu).animate({ opacity: [0, 1], transform: [`translateX(${richtung * 22}px)`, 'none'] }, { duration: 360, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  if (!still.matches) (breit() && neu === 'heute' ? $('boden') : $('v-' + neu)).animate({ opacity: [0, 1], transform: [`translateX(${richtung * 22}px)`, 'none'] }, { duration: 360, easing: 'cubic-bezier(.22,.8,.24,1)' });
   if (!still.matches) [...$('v-' + neu).querySelectorAll('.karte')].slice(0, 8).forEach((k, n) => k.animate({ opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, { duration: 420, delay: 60 + n * 45, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
   tiefe();
 }
@@ -454,7 +475,7 @@ function weg() {
   if (h === 'brief' && briefe().length) { zu(); zeige('heute'); oeffneBlatt('brief'); return; }
   const fest = h.startsWith('tag-') && B.tage.find(t => 'tag-' + t.id === h);
   if (fest) { vorschauTag = fest.id; vorschau = fest.feuerwerk ? ['nacht', 'ruhig'] : vorschau; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // z. B. #tag-silvester
-  if (v) { vorschau = [v[1], v[2]]; zu(); zeige('heute'); landschaft(); return; } // Vorschau aller Bilder, z. B. #bild-abend-bewegt
+  if (v) { vorschau = [v[1], v[2]]; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // Vorschau aller Bilder, z. B. #bild-abend-bewegt
   const inhalt = seite(h);
   if (inhalt) {
     if (offen === h) return;
@@ -484,15 +505,28 @@ function auffrischen() {
 }
 document.addEventListener('visibilitychange', auffrischen);
 still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pruefe(); });
-addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); });
+addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
+/* Fenster wird breit oder schmal: Bilder, Leinwände und Seiten neu ordnen */
+breitMq.addEventListener('change', () => {
+  klasseBreit(); if (!D) return; const o = offen;
+  if (o) { offen = null; $('detail').hidden = true; $('detail').innerHTML = ''; hintergrund(false); }
+  for (const t of TABS) $('v-' + t).hidden = t !== tab && !(breit() && t === 'heute');
+  $('tief').style.transform = ''; Winter.stop(); schneeStop(true); Himmel.stop(); bild = ''; landschaft(); tiefe(); Wetter.pruefe();
+  if (o) { const i = seite(o); if (i) oeffne(o, i); }
+});
+/* Maus bewegt die Landschaft ganz leicht, Pfeiltasten wechseln den Bereich */
+let zx = 0, zy = 0, ax = 0, ay = 0, schwebt = false;
+function schwebe() { if (!breit()) { schwebt = false; return; } ax += (zx - ax) * .06; ay += (zy - ay) * .06; $('tief').style.transform = `translate3d(${ax.toFixed(2)}px,${ay.toFixed(2)}px,0)`; schwebt = Math.abs(zx - ax) + Math.abs(zy - ay) > .05; if (schwebt) requestAnimationFrame(schwebe); }
+addEventListener('pointermove', e => { if (!breit() || still.matches || e.pointerType !== 'mouse') return; zx = (.5 - e.clientX / innerWidth) * 16; zy = (.5 - e.clientY / innerHeight) * 9; if (!schwebt) { schwebt = true; requestAnimationFrame(schwebe); } });
+addEventListener('keydown', e => { if (!breit() || blatt || Intro.an || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('input')) return; const n = TABS.indexOf(tab) + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0); if (n !== TABS.indexOf(tab) && TABS[n]) location.hash = TABS[n]; });
 setInterval(auffrischen, 60000);
 
 const lade = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 // Beim allerersten Öffnen sofort dunkel, damit vorher nichts aufblitzt
 const erster = location.hash === '#willkommen' || (!Speicher.lies('willkommen') && ['', '#', '#heute'].includes(location.hash));
 if (erster && !still.matches) Intro.zeige(); else $('zoom').classList.add('heran');
-Promise.all(['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '.json'))).then(([d, l, f, b]) => {
-  D = d; L = l; F = f; B = b; auffrischen(); weg();
+Promise.all([...['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '.json')), ...['drin', 'jahre'].map(f => lade(f + '.json').catch(() => null))]).then(([d, l, f, b, drin, jahre]) => {
+  Extra.laden(drin, jahre); D = d; L = l; F = f; B = b; auffrischen(); weg();
   if (erster && location.hash !== '#willkommen') Intro.spiele();
 }).catch(e => {
   console.error(e); Intro.ende(true);
