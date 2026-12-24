@@ -1,11 +1,11 @@
 {
   "stand": "2026-12-24",
-  "standText": "24. Dezember 2026, kurz nach Mitternacht",
+  "standText": "24. Dezember 2026, früh am Morgen",
   "tageslage": "ruhig",
   "heute": {
     "ueberschrift": "Ruhig in die Feiertage.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Die USA und China verlängern ihren Handelsfrieden bis Juli. Das nimmt etwas Druck von deinen Anlagen.",
+    "text": "Die USA und China haben ihren Handelsfrieden bis Juli verlängert. Beim Streit um Computerchips war am 23. Dezember noch alles offen.",
     "hinweis": {
       "text": "Bis zum 4. Januar: kurz mit Ian auf deinen Freistellungsauftrag schauen.",
       "ziel": "t-steuer",
@@ -20,7 +20,7 @@
       "passiert": "Die USA und China verzichten weiter auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern. Das gab die US-Regierung am 23. Dezember bekannt. Die Pause sollte am 10. Januar enden. Jetzt gilt sie bis zum 10. Juli 2027.",
       "fuerDich": "Das ist eine gute Nachricht für fast alle deine Anlagen. Viele Firmen in deinen ETFs verkaufen in die ganze Welt und können jetzt besser planen.",
       "fest": "Das neue Enddatum ist der 10. Juli 2027. Auch China lockert weiter seine Ausfuhrregeln für seltene Erden. Das sind Rohstoffe, die viele Fabriken brauchen.",
-      "einschaetzung": "Der Streit ist damit aufgeschoben und nicht gelöst. Vor allem bei den Computerchips sind sich beide Länder weiter uneinig.",
+      "einschaetzung": "Der Streit ist damit aufgeschoben und nicht gelöst. Das neue Chip-Gesetz der USA könnte den Frieden wieder belasten.",
       "quellen": [
         {
           "name": "Joyn Newstime",
@@ -34,13 +34,21 @@
     },
     {
       "id": "n-chips",
-      "titel": "Chip-Gesetz: Trump zögert",
-      "zeile": "Bis zum 23. Dezember war nichts unterschrieben.",
-      "passiert": "Der US-Kongress, also das Parlament der USA, will leistungsstarke KI-Chips von China fernhalten. Beide Kammern haben am 20. und 21. Dezember ohne Gegenstimme zugestimmt. Trump sieht das Gesetz kritisch. Er warnt vor einem großen Handelsstreit mit China und lässt offen, ob er unterschreibt.",
+      "titel": "Chip-Gesetz: China droht",
+      "zeile": "Am 23. Dezember war noch nichts entschieden.",
+      "passiert": "Der US-Kongress, also das Parlament der USA, will leistungsstarke KI-Chips von China fernhalten. Trump lässt offen, ob er das Gesetz unterschreibt. China droht mit Gegenmaßnahmen. Laut einem Bericht vom 23. Dezember überlegt das Land, den Verkauf seltener Erden ins Ausland stark zu begrenzen oder ganz zu verbieten. Das sind Rohstoffe, die viele Fabriken brauchen.",
       "fuerDich": "Deine Nvidia-Aktie schwankt gerade stark. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen, deshalb merkst du es viel weniger.",
-      "fest": "Trump hat zehn Tage Zeit, Sonntage zählen nicht mit. Nach Berechnung mehrerer Medien endet die Frist am 1. Januar. Tut er nichts, wird das Gesetz normalerweise trotzdem gültig. Ob es in der Pause des Kongresses auch scheitern kann, ist umstritten.",
-      "einschaetzung": "Kommt das Gesetz, könnte Nvidia weniger nach China verkaufen. Trump selbst sagt, es könnte die Chip-Aktien stark drücken. Sicher ist das nicht.",
+      "fest": "Trump hat zehn Tage Zeit, Sonntage zählen nicht mit. Mehrere Medien rechnen mit dem 1. Januar als letztem Tag, eines nennt den 2. Januar. Tut er nichts, wird das Gesetz normalerweise trotzdem gültig. Ob es in der Pause des Kongresses auch scheitern kann, ist umstritten.",
+      "einschaetzung": "Ob China ernst macht, ist nicht bekannt. Der Bericht stützt sich auf Personen, die nicht genannt werden. Kommt das Gesetz, könnte Nvidia weniger nach China verkaufen. Trump selbst sagt, es könnte die Chip-Aktien stark drücken. Sicher ist das nicht.",
       "quellen": [
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
+        },
+        {
+          "name": "Berliner Zeitung",
+          "url": "https://www.berliner-zeitung.de/article/bericht-china-erwaegt-schaerfere-exportbeschraenkungen-fuer-seltene-erden-wegen-us-chipgesetzen-10730891"
+        },
         {
           "name": "Der Standard",
           "url": "https://www.derstandard.at/story/3000000355672/trump-zweifelt-an-us-exportkontrollgesetz-f252r-hochleistungschips?rank=1"
@@ -56,6 +64,10 @@
         {
           "name": "Radar Digital (Englisch)",
           "url": "https://www.radardigital.ai/en/articles/s6088-trump-deadline-january-1-pocket-veto/"
+        },
+        {
+          "name": "24/7 Wall St. (Englisch)",
+          "url": "https://247wallst.com/investing/2026/12/23/trump-says-the-china-chip-bill-could-send-chip-stocks-down-very-substantially/"
         }
       ]
     },
@@ -79,6 +91,14 @@
         {
           "name": "onvista",
           "url": "https://www.onvista.de/news/2026/12-23-s-p-senkt-bonitaetsnote-fuer-nvidia-sorgen-ueber-unternehmensfuehrung-0-20-26596247"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026"
+        },
+        {
+          "name": "Taipei Times (Englisch)",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/24/2003869991"
         }
       ]
     },
@@ -86,11 +106,15 @@
       "id": "n-dax",
       "titel": "Gute Tage an den Börsen",
       "zeile": "DAX und S&P 500 legen vor Weihnachten zu.",
-      "passiert": "Der DAX stieg am 23. Dezember um 1,4 Prozent. Es war der fünfte Gewinntag in Folge. Der S&P 500 gewann 0,8 Prozent und machte sein Minus vom 22. Dezember mehr als wett. Geholfen haben vor allem die Chip-Firmen. Auch Öl wurde billiger.",
+      "passiert": "Der DAX stieg am 23. Dezember um 1,4 Prozent. Es war der fünfte Gewinntag in Folge. Bis zu seinem Rekord von Mitte November fehlten weniger als 700 Punkte, also knapp 3 Prozent. Der S&P 500 gewann 0,8 Prozent nach einem schwächeren 22. Dezember. Geholfen haben vor allem die Chip-Firmen. Auch Öl wurde billiger.",
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
-      "fest": "Die Frankfurter Börse macht am 24. und 25. Dezember Pause. In den USA wird am 24. Dezember kürzer gehandelt und am 25. Dezember gar nicht. Am 28. Dezember geht es an beiden Börsen weiter.",
+      "fest": "Die Frankfurter Börse macht am 24. und 25. Dezember Pause. In den USA wird am 24. Dezember kürzer gehandelt und am 25. Dezember gar nicht. Am 28. Dezember geht es an beiden Börsen weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
       "quellen": [
+        {
+          "name": "ARIVA",
+          "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
+        },
         {
           "name": "finanzen.ch",
           "url": "https://www.finanzen.ch/nachrichten/aktien/aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-richtung-rekordhoch-1036852037"
@@ -145,9 +169,9 @@
       "titel": "Frist für das Chip-Gesetz",
       "zeile": "Trump kann auch früher entscheiden.",
       "heute": "Heute endet wohl die Frist für das Chip-Gesetz.",
-      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump kann das Gesetz unterschreiben oder ablehnen. Mehrere Medien berechnen den 1. Januar als letzten Tag. Die Börsen haben an diesem Tag geschlossen.",
+      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump kann das Gesetz unterschreiben oder ablehnen. Mehrere Medien berechnen den 1. Januar als letzten Tag, eines nennt den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
       "gut": "Es gibt bald Klarheit, und der Streit mit China wird nicht schärfer.",
-      "wenigerGut": "China antwortet mit Gegenmaßnahmen, oder es bleibt lange unklar. Dann können Chip-Aktien wie Nvidia stark schwanken.",
+      "wenigerGut": "China antwortet mit Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen, oder es bleibt lange unklar. Dann können Chip-Aktien wie Nvidia stark schwanken.",
       "betrifft": [
         "Nvidia",
         "S&P 500",
@@ -161,6 +185,14 @@
         {
           "name": "Washington Examiner (Englisch)",
           "url": "https://www.washingtonexaminer.com/news/white-house/4843536/trump-export-control-bill-veto-constitutional-quirk/"
+        },
+        {
+          "name": "24/7 Wall St. (Englisch)",
+          "url": "https://247wallst.com/investing/2026/12/23/trump-says-the-china-chip-bill-could-send-chip-stocks-down-very-substantially/"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
         }
       ]
     },
@@ -369,7 +401,7 @@
       "vielLos": true,
       "zeile": "Erst stark gefallen, dann fast ganz erholt.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
-      "achten": "Unterschreibt Trump das Chip-Gesetz? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
+      "achten": "Unterschreibt Trump das Chip-Gesetz, und wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
         {
           "name": "onvista",
@@ -386,13 +418,17 @@
         {
           "name": "Der Standard",
           "url": "https://www.derstandard.at/story/3000000355672/trump-zweifelt-an-us-exportkontrollgesetz-f252r-hochleistungschips?rank=1"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
         }
       ]
     },
     {
       "id": "a-world",
       "titel": "MSCI World",
-      "zeile": "Nichts Eigenes. Am 23. Dezember leicht im Plus.",
+      "zeile": "Nichts Eigenes. Die US-Börsen legten am 23. Dezember zu.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -403,6 +439,10 @@
         {
           "name": "Börse Frankfurt",
           "url": "https://live.deutsche-boerse.com/index/msci-world?mic=ARIVA"
+        },
+        {
+          "name": "ABC News (Englisch)",
+          "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854"
         }
       ]
     },
@@ -411,7 +451,7 @@
       "titel": "S&P 500",
       "zeile": "Am 23. Dezember 0,8 Prozent im Plus.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "Das kleine Minus vom 22. Dezember ist mehr als aufgeholt. Nvidia hat in beide Richtungen kräftig mitgewirkt. Wichtig sind jetzt die US-Zinsen im Januar.",
+      "achten": "Vom Wochenbeginn bis zum 23. Dezember steht ein Plus von 1,1 Prozent. Nvidia hat in beide Richtungen kräftig mitgewirkt. Wichtig sind jetzt die US-Zinsen im Januar.",
       "quellen": [
         {
           "name": "onvista",
@@ -428,7 +468,7 @@
       "titel": "DAX",
       "zeile": "Fünf Gewinntage in Folge vor Weihnachten.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
-      "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist.",
+      "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
       "quellen": [
         {
           "name": "finanzen.ch",
@@ -437,6 +477,10 @@
         {
           "name": "Joyn Newstime",
           "url": "https://newstime.joyn.de/themen/politik/trump-verlaengert-pause-im-handelsstreit-mit-china-um-sechs-monate-236965"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
         }
       ]
     },
