@@ -8,6 +8,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | --- | --- |
 | `inhalt.json` | Nachrichten, Termine, Anlagen, Briefe, Tagebuch. Wird abends automatisch erneuert. |
 | `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. |
+| `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen. `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
 | `fakten.json` | Fakt des Tages |
 | `tage.json` | Besondere Tage und die Sätze des Schneemanns |

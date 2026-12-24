@@ -1,0 +1,33 @@
+{
+  "themen": [
+    {
+      "id": "b-rechenzentren",
+      "titel": "Wer baut die Rechenzentren für KI?",
+      "zeile": "Fünf Firmen, die dabei helfen.",
+      "einleitung": "Künstliche Intelligenz braucht riesige Hallen voller Computer. Das sind Rechenzentren. Diese Firmen bauen sie, versorgen sie mit Strom, kühlen oder vermieten sie.",
+      "hinweis": "Nur zum Beobachten, keine Kaufempfehlung. Ein Teil davon steckt schon in deinen ETFs.",
+      "firmen": [
+        { "name": "Hochtief", "was": "Baut Rechenzentren.", "zahlen": "Neue Zahlen voraussichtlich Ende Februar 2027.", "bis": "2027-02-28" },
+        { "name": "Siemens Energy", "was": "Liefert Technik für den Strom. Der neue Name ist Omterra.", "zahlen": "Neue Zahlen am 11. Februar 2027.", "bis": "2027-02-11" },
+        { "name": "Schneider Electric", "was": "Macht Stromverteilung und Kühlung.", "zahlen": "Neue Zahlen am 18. Februar 2027.", "bis": "2027-02-18" },
+        { "name": "Vertiv", "was": "Macht Kühlung und Strom. Die Aktie schwankt stark.", "zahlen": "Neue Zahlen voraussichtlich im Februar 2027.", "bis": "2027-02-28" },
+        { "name": "Equinix", "was": "Vermietet Rechenzentren.", "zahlen": "Neue Zahlen voraussichtlich im Februar 2027.", "bis": "2027-02-28" }
+      ],
+      "boerse": [
+        { "name": "Nscale", "was": "Laut Berichten für 2027 geplant." },
+        { "name": "Lambda", "was": "Laut Berichten vielleicht 2027." },
+        { "name": "Crusoe", "was": "Noch kein Datum." }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        { "name": "Siemens Energy, Termine (Englisch)", "url": "https://www.omterra.com/global/en/home/investor-relations/financial-calendar-events.html" },
+        { "name": "Schneider Electric (Englisch)", "url": "https://www.se.com/ww/en/assets/pdf/release-Q3-revenues-2026" },
+        { "name": "finanzen.net, Hochtief", "url": "https://www.finanzen.net/termine/hochtief" },
+        { "name": "TIKR, Vertiv (Englisch)", "url": "https://www.tikr.com/blog/vertiv-lost-42-in-six-months-even-as-sales-jumped-61-february-is-the-real-test" },
+        { "name": "How Many Trading Days, Equinix (Englisch)", "url": "https://howmanytradingdays.com/earnings/eqix" },
+        { "name": "Dealroom, Nscale (Englisch)", "url": "https://dealroom.co/news/178758-nscale-pushes-its-ipo-into-2027-adding-pressure-to-fund-its-anthropic-da/" },
+        { "name": "Raison, Lambda und Crusoe (Englisch)", "url": "https://raison.app/news/portfolio-companies/crusoe-and-lambda-are-preparing-for-a-new-stage-of-growth" }
+      ]
+    }
+  ]
+}

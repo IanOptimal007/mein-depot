@@ -99,6 +99,21 @@ if os.path.exists(os.path.join(W, 'drin.json')):
 if os.path.exists(os.path.join(W, 'jahre.json')):
     x = lade(os.path.join(W, 'jahre.json'))
     if x and (x['von'] != 1970 or x['von'] + len(x['jahre']) > dt.date.today().year or any(abs(v) > 60 for v in x['jahre'])): fehler('jahre.json: Anzahl oder Werte passen nicht')
+if os.path.exists(os.path.join(W, 'beobachten.json')):
+    x = lade(os.path.join(W, 'beobachten.json')); da = set(ids) if d else set()
+    for t in (x or {}).get('themen', []):
+        n = f'beobachten.json/{t.get("id", "?")}'
+        for f in ('id', 'titel', 'zeile', 'einleitung', 'hinweis', 'firmen', 'stand', 'quellen'):
+            if not t.get(f): fehler(f'{n}: "{f}" fehlt oder ist leer')
+        if t.get('id') in da: fehler(f'{n}: id kommt doppelt vor')
+        da.add(t.get('id'))
+        for f in t.get('firmen', []) + (t.get('boerse') or []):
+            if not f.get('name') or not f.get('was'): fehler(f'{n}: Firma ohne name oder was')
+            if f.get('zahlen'): tag(f.get('bis', ''), f'{n}/{f.get("name")}: bis')
+        for q in t.get('quellen', []):
+            if not q['url'].startswith('https://'): fehler(f'{n}: Quelle ohne https')
+        for p, s_ in texte(t):
+            if re.search(r'€|\b\d[\d.]*\s?(Euro|EUR)\b', s_): hinweis(f'{n}.{p}: Betrag in Euro?')
 for t in F: print('FEHLER  ', t)
 for t in H: print('Hinweis ', t)
 print(f'{len(F)} Fehler, {len(H)} Hinweise'); sys.exit(1 if F else 0)

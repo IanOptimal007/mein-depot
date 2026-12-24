@@ -44,6 +44,10 @@ def texte():
     for r in s['regeln']: T += [r['titel'], r['text']]
     for b in d.get('briefe') or []: T += [b['titel'], datum(b['datum']), b['gruss']] + b['absaetze']
     for f in json.load(open(os.path.join(W, 'fakten.json'), encoding='utf-8'))['fakten']: T += [f['titel'], f['text'], f['mitnehmen']]
+    b = os.path.join(W, 'beobachten.json')
+    for t in json.load(open(b, encoding='utf-8'))['themen'] if os.path.exists(b) else []:
+        T += [t[k] for k in ('titel', 'einleitung', 'hinweis')]
+        for f in t['firmen'] + (t.get('boerse') or []): T += [f['name'], f['was'], f.get('zahlen')]
     return {summe(t): glatt(t) for t in T if t and glatt(t)}
 def main():
     T = texte(); os.makedirs(Z, exist_ok=True); da = {f[:-4] for f in os.listdir(Z) if f.endswith('.mp3')}

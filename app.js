@@ -10,7 +10,7 @@ klasseBreit();
 const TABS = ['heute', 'termine', 'anlagen', 'wissen'];
 const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WOCHENTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-let D, L, F, B, tab = 'heute', offen = null, blatt = false, ausApp = false, vorschau = null, vorschauTag = null;
+let D, L, F, B, Beob, tab = 'heute', offen = null, blatt = false, ausApp = false, vorschau = null, vorschauTag = null;
 const merke = {};                       // Scrollposition je Bereich
 
 /* ---------- Gemerktes: nur auf diesem Handy. Geht das nicht, gilt es bis zum Schließen ---------- */
@@ -371,6 +371,12 @@ function weg_(w) {
   return `<section class="weg" aria-label="${esc(w.titel)}"><h2>${esc(w.titel)}</h2>${w.prozent == null ? '' : `<p class="anteil">Etwa ${esc(w.prozent)} Prozent des geplanten Geldes sind schon angelegt.</p>`}<p>${esc(w.zeile)}</p><ol>${st.join('')}</ol></section>`;
 }
 
+/* Zum Beobachten: Themen aus beobachten.json. Eigene Datei, damit die abendliche Aktualisierung sie nicht anfasst */
+const themen = () => Array.isArray(Beob?.themen) ? Beob.themen : [];
+const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><div class="liste">${themen().map(t => karte(t)).join('')}</div></section>` : '';
+/* Ein Termin verschwindet von selbst, wenn sein Tag (bis) vorbei ist */
+const firmenListe = l => `<ul class="beob">${l.map(f => `<li><b>${esc(f.name)}</b><span>${esc(f.was)}</span>${f.zahlen && abstand(f.bis) >= 0 ? `<span class="zahlen">${esc(f.zahlen)}</span>` : ''}</li>`).join('')}</ul>`;
+
 function zeichne() {
   const k = kommende(), heuteDran = k.filter(t => abstand(t.datum) === 0), h = D.heute.hinweis;
   let titel = D.heute.titel, text = D.heute.text;
@@ -392,7 +398,7 @@ function zeichne() {
     ${anders}${k.filter(t => t !== gross).map(t => `<a class="karte" href="#${esc(t.id)}"><div class="kopf"><h3>${datumJahr(t.datum)}</h3>${hinweis(t)}</div><p>${esc(t.titel)}</p></a>`).join('')}`
     : '<p>Gerade steht nichts an.</p>'}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
 
-  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
+  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div>${beobachten()}<p class="stand">Stand: ${esc(D.standText)}</p>`;
 
   const w = D.wissen;
   $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}${Extra.jahreKarte() ? karte(Extra.jahreKarte()) : ''}</div>
@@ -448,6 +454,9 @@ function seite(id) {
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
   if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  const th = themen().find(x => x.id === id);
+  if (th) return ['anlagen', th.titel, `<div class="block">${p(th.einleitung)}</div><div class="block box">${p(th.hinweis)}</div>` + box('Diese Firmen', firmenListe(th.firmen))
+    + (th.boerse?.length ? box('Vielleicht bald an der Börse', firmenListe(th.boerse)) : '') + `<p class="klein">Stand: ${esc(th.stand)}</p>` + quellen(th.quellen) + frag(th.titel)];
   if (id === 'w-jahre') return Extra.jahreSeite();
   if (id === s.id) return ['wissen', s.titel, `<div class="block">${p(s.einleitung)}</div>`
     + box('Unsere Regeln', `<ul>${s.regeln.map(r => `<li><b>${esc(r.titel)}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>`)
@@ -594,8 +603,8 @@ const lade = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw n
 // Beim allerersten Öffnen sofort dunkel, damit vorher nichts aufblitzt
 const erster = location.hash === '#willkommen' || (!Speicher.lies('willkommen') && ['', '#', '#heute'].includes(location.hash));
 if (erster && !still.matches) Intro.zeige(); else $('zoom').classList.add('heran');
-Promise.all([...['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '.json')), ...['drin', 'jahre'].map(f => lade(f + '.json').catch(() => null))]).then(([d, l, f, b, drin, jahre]) => {
-  Extra.laden(drin, jahre); D = d; L = l; F = f; B = b; auffrischen(); weg(); Post.start(zeichne);
+Promise.all([...['inhalt', 'landschaften', 'fakten', 'tage'].map(f => lade(f + '.json')), ...['drin', 'jahre', 'beobachten'].map(f => lade(f + '.json').catch(() => null))]).then(([d, l, f, b, drin, jahre, beob]) => {
+  Extra.laden(drin, jahre); D = d; L = l; F = f; B = b; Beob = beob; auffrischen(); weg(); Post.start(zeichne);
   if (erster && location.hash !== '#willkommen') Intro.spiele();
 }).catch(e => {
   console.error(e); Intro.ende(true);
