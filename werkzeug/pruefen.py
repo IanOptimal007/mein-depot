@@ -21,6 +21,8 @@ def texte(x, pfad=''):
     elif isinstance(x, str): yield pfad.lstrip('.'), x
 if d:
     PFLICHT = {'nachrichten': ['id', 'titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung', 'quellen'],
+               'beobachtet': ['id', 'thema', 'datum', 'titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung', 'quellen'],
+               'wochenthemen': ['id', 'datum', 'titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich', 'quellen'],
                'termine': ['id', 'datum', 'titel', 'zeile', 'heute', 'worum', 'gut', 'wenigerGut', 'betrifft', 'quellen'],
                'anlagen': ['id', 'titel', 'zeile', 'was', 'achten', 'quellen'], 'briefe': ['id', 'von', 'datum', 'titel', 'absaetze', 'gruss'], 'tagebuch': ['datum', 'lage', 'satz']}
     for k in ['stand', 'standText', 'tageslage', 'heute', 'nachrichten', 'termine', 'anlagen', 'wissen', 'weg', 'briefe']:
@@ -47,6 +49,24 @@ if d:
         tag(h['hinweis'].get('bis', ''), 'heute.hinweis.bis')
     if not 2 <= len(d['nachrichten']) <= 5: fehler(f'{len(d["nachrichten"])} Nachrichten, erlaubt sind 2 bis 5')
     for t in d['termine']: tag(t['datum'], 'termine/' + t['id'])
+    bt = d.get('beobachtet') or []; bk = lade(os.path.join(W, 'beobachten.json')) or {}; themen = {t.get('id') for t in bk.get('themen', [])}
+    for n in bt:
+        x = tag(n.get('datum', ''), f'beobachtet/{n.get("id")}')
+        if x and x > dt.date.today(): fehler(f'beobachtet/{n["id"]}: Datum liegt in der Zukunft')
+        if n.get('thema') not in themen: fehler(f'beobachtet/{n.get("id")}: thema "{n.get("thema")}" gibt es in beobachten.json nicht')
+        for q in n.get('quellen') or []:
+            if not str(q.get('url', '')).startswith('https://'): fehler(f'beobachtet/{n["id"]}: Quelle ohne https')
+        if re.search(r'solltest du|lohnt sich|\b(jetzt|lieber) (ver)?kaufen|Kursziel', ' '.join(str(n.get(k, '')) for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')), re.I): fehler(f'beobachtet/{n["id"]}: klingt nach einer Empfehlung')
+    wt = d.get('wochenthemen') or []; wd = [w.get('datum', '') for w in wt]
+    if wd != sorted(wd, reverse=True) or len(set(wd)) != len(wd): fehler('wochenthemen: neuestes zuerst, je Sonntag nur eins')
+    for w in wt + [b for b in d['briefe'] if b.get('von') == 'Dein Tal']:
+        x = tag(w.get('datum', ''), w.get('id'))
+        if x and (x.weekday() != 6 or (x - dt.date.today()).days > 6): fehler(f'{w["id"]}: das Datum muss der naechste Sonntag sein')
+    for w in wt:
+        if not str(w.get('id', '')).startswith('w-woche-'): fehler(f'wochenthemen/{w.get("id")}: id beginnt mit w-woche-')
+        for q in w.get('quellen') or []:
+            if not str(q.get('url', '')).startswith('https://'): fehler(f'{w["id"]}: Quelle ohne https')
+    if len({n.get('thema') for n in bt}) != len(bt): fehler('beobachtet: je Thema nur eine Nachricht, die neue ersetzt die alte')
     if s:
         k = [t for t in d['termine'] if t['datum'] > str(s)]
         if len(k) < 5: fehler(f'nur {len(k)} kommende Termine, noetig sind 5')
@@ -73,13 +93,14 @@ if d:
         if re.search(r'[—–]', t): hinweis(f'{p}: Gedankenstrich')
         if 'Mein Depot' in t: fehler(f'{p}: die App heisst "Mein Tal"')
         if re.search(r'\bDE\d{2}\s?\d{4}|\bIBAN\b|Depotnummer|Kontonummer', t): fehler(f'{p}: Kontodaten')
-        if re.match(r'(nachrichten|anlagen|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
+        if re.match(r'(nachrichten|beobachtet|wochenthemen|anlagen|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
     if alt:
         def nach(x, g): return {e['id']: e for e in x.get(g, [])}
         if d['weg'] != alt['weg']: fehler('weg wurde veraendert')
         if nach(d, 'termine').get('t-kauf') != nach(alt, 'termine').get('t-kauf'): fehler('t-kauf wurde veraendert')
         for i, b in nach(alt, 'briefe').items():
             if b['von'] == 'Ian' and nach(d, 'briefe').get(i) != b: fehler(f'Brief von Ian ({i}) wurde veraendert')
+        if sum(nach(alt, 'beobachtet').get(i) != n for i, n in nach(d, 'beobachtet').items()) > 1: fehler('beobachtet: hoechstens eine neue Nachricht am Tag')
         for i in nach(alt, 'anlagen'):
             if i not in nach(d, 'anlagen'): fehler(f'Anlage {i} fehlt')
         neu = {e['datum']: e for e in tb}
@@ -103,12 +124,15 @@ if os.path.exists(os.path.join(W, 'beobachten.json')):
     x = lade(os.path.join(W, 'beobachten.json')); da = set(ids) if d else set()
     for t in (x or {}).get('themen', []):
         n = f'beobachten.json/{t.get("id", "?")}'
-        for f in ('id', 'titel', 'zeile', 'einleitung', 'hinweis', 'firmen', 'stand', 'quellen'):
+        for f in ('id', 'titel', 'zeile', 'einleitung', 'hinweis', 'stand', 'quellen'):
             if not t.get(f): fehler(f'{n}: "{f}" fehlt oder ist leer')
+        if not t.get('firmen') and not t.get('abschnitte'): fehler(f'{n}: firmen oder abschnitte fehlt')
+        for a in t.get('abschnitte') or []:
+            if not a.get('titel') or not (a.get('text') or a.get('punkte')): fehler(f'{n}: Abschnitt ohne titel oder Inhalt')
         if t.get('id') in da: fehler(f'{n}: id kommt doppelt vor')
         da.add(t.get('id'))
-        for f in t.get('firmen', []) + (t.get('boerse') or []):
-            if not f.get('name') or not f.get('was'): fehler(f'{n}: Firma ohne name oder was')
+        for f in (t.get('firmen') or []) + (t.get('boerse') or []) + [x for a in t.get('abschnitte') or [] for x in a.get('punkte') or []]:
+            if not f.get('name') or not f.get('was'): fehler(f'{n}: Eintrag ohne name oder was')
             if f.get('zahlen'): tag(f.get('bis', ''), f'{n}/{f.get("name")}: bis')
         for q in t.get('quellen', []):
             if not q['url'].startswith('https://'): fehler(f'{n}: Quelle ohne https')

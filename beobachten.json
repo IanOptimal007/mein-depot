@@ -28,6 +28,228 @@
         { "name": "Dealroom, Nscale (Englisch)", "url": "https://dealroom.co/news/178758-nscale-pushes-its-ipo-into-2027-adding-pressure-to-fund-its-anthropic-da/" },
         { "name": "Raison, Lambda und Crusoe (Englisch)", "url": "https://raison.app/news/portfolio-companies/crusoe-and-lambda-are-preparing-for-a-new-stage-of-growth" }
       ]
+    },
+    {
+      "id": "b-gold",
+      "titel": "Gold",
+      "zeile": "Was es ist und warum der Preis schwankt.",
+      "einleitung": "Gold ist ein seltenes Metall, das nicht rostet. Daraus macht man vor allem Schmuck, Münzen und Barren. Ein wenig steckt auch in Handys und Computern. Viele Länder lagern Gold als Reserve.",
+      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Gold gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
+      "abschnitte": [
+        {
+          "titel": "Was ist anders als bei einer Aktie?",
+          "text": "Eine Firma kann Gewinn machen und davon etwas auszahlen. Gold bringt keine Zinsen und keine Dividende. Es ist immer so viel wert, wie andere gerade dafür bezahlen."
+        },
+        {
+          "titel": "Warum schwankt der Preis?",
+          "text": "Der Goldpreis schwankt oft stark. Vier Dinge bewegen ihn besonders.",
+          "punkte": [
+            {
+              "name": "Zinsen",
+              "was": "Gold bringt keine Zinsen. Steigen die Zinsen, sind andere Anlagen im Vergleich attraktiver. Dann gibt der Goldpreis oft nach."
+            },
+            {
+              "name": "Der Dollar",
+              "was": "Gold wird in Dollar gehandelt. Wird der Dollar stärker, kostet Gold in anderen Ländern mehr. Das bremst oft die Käufer."
+            },
+            {
+              "name": "Krisen",
+              "was": "In unsicheren Zeiten kaufen manche Menschen Gold. Dann kann der Preis steigen. Darauf verlassen kann man sich nicht."
+            },
+            {
+              "name": "Notenbanken",
+              "was": "Sie kaufen Gold für ihre Reserven. Von Juli bis September 2026 waren es unter dem Strich 321 Tonnen."
+            }
+          ]
+        }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        {
+          "name": "Verbraucherzentrale, Gold",
+          "url": "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/in-gold-investieren-ist-gold-eine-sinnvolle-geldanlage-5904"
+        },
+        {
+          "name": "World Gold Council (Englisch)",
+          "url": "https://www.gold.org/news-and-events/press-releases/central-bank-buying-and-etf-inflows-support-gold-demand-q3/"
+        },
+        {
+          "name": "Schwäbische",
+          "url": "https://www.schwaebische.de/regional/baden-wuerttemberg/goldpreis-schwankt-stark-was-den-kurs-2027-bewegt-5104102"
+        },
+        {
+          "name": "Amundi, Multi-Asset (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/Amundi_Verm%C3%B6gensaufbau_Multi-Asset_Portfolio_UCITS_ETF_September_2026.pdf"
+        },
+        {
+          "name": "Amundi, Rohstoffe (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/download/c4b86618-5848-4bc9-8185-39a6ba6c838c/MonthlyFactsheet_4574171_CL94590_DEU_DEU_ETF_INSTITUTIONNEL_20260731.pdf"
+        }
+      ]
+    },
+    {
+      "id": "b-silber",
+      "titel": "Silber",
+      "zeile": "Schmuck, Technik und ein Preis, der stark schwankt.",
+      "einleitung": "Silber ist ein Edelmetall wie Gold, aber viel billiger. Es steckt in Schmuck und Besteck. Mehr als die Hälfte braucht die Industrie, zum Beispiel für Solarzellen.",
+      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Silber gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
+      "abschnitte": [
+        {
+          "titel": "Warum schwankt der Preis?",
+          "text": "Silber schwankt meistens noch stärker als Gold.",
+          "punkte": [
+            {
+              "name": "Industrie",
+              "was": "Bauen Fabriken weniger oder sparen sie Silber ein, wird weniger davon gebraucht. Dann gibt der Preis oft nach."
+            },
+            {
+              "name": "Zinsen",
+              "was": "Silber bringt keine Zinsen. Steigen die Zinsen, sind andere Anlagen im Vergleich attraktiver."
+            },
+            {
+              "name": "Spekulation",
+              "was": "Manche Käufer setzen auf schnelle Gewinne, auch mit geliehenem Geld. Müssen viele zugleich verkaufen, fällt der Preis sehr schnell."
+            }
+          ]
+        }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        {
+          "name": "aktiencheck, Silber und Gold",
+          "url": "https://aktiencheck.de/artikel/silberpreis-euro-warum-silber-haerter-faellt-als-gold"
+        },
+        {
+          "name": "Amundi, Multi-Asset (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/Amundi_Verm%C3%B6gensaufbau_Multi-Asset_Portfolio_UCITS_ETF_September_2026.pdf"
+        },
+        {
+          "name": "Amundi, Rohstoffe (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/download/c4b86618-5848-4bc9-8185-39a6ba6c838c/MonthlyFactsheet_4574171_CL94590_DEU_DEU_ETF_INSTITUTIONNEL_20260731.pdf"
+        }
+      ]
+    },
+    {
+      "id": "b-oel",
+      "titel": "Öl",
+      "zeile": "Warum es Benzin, Heizung und Preise bewegt.",
+      "einleitung": "Aus Öl macht man Benzin, Diesel, Heizöl und viele Kunststoffe. Gemessen wird es in Fässern mit 159 Litern. Die bekannteste Sorte in Europa heißt Brent.",
+      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Öl gekauft. In deinem Multi-Asset steckt ein kleiner Anteil, ungefähr drei Teile von hundert.",
+      "abschnitte": [
+        {
+          "titel": "Warum schwankt der Preis?",
+          "punkte": [
+            {
+              "name": "Kriege und Krisen",
+              "was": "Viel Öl kommt aus dem Nahen Osten. Gibt es dort Kämpfe, wächst die Sorge, dass Öl knapp wird. Dann steigt der Preis."
+            },
+            {
+              "name": "Die Fördermenge",
+              "was": "Holen die Ölländer mehr aus dem Boden, wird Öl eher billiger. Holen sie weniger heraus, wird es eher teurer."
+            },
+            {
+              "name": "Die Wirtschaft",
+              "was": "Läuft sie gut, wird mehr gefahren, geflogen und gebaut. Dann wird mehr Öl gebraucht."
+            }
+          ]
+        },
+        {
+          "titel": "Wo merkst du das?",
+          "text": "Zuerst an der Tankstelle und beim Heizöl. Später oft auch bei anderen Dingen, weil fast alles transportiert werden muss."
+        }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        {
+          "name": "aktiencheck, Öl",
+          "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
+        },
+        {
+          "name": "Wikipedia, Folgen des Iran-Kriegs (Englisch)",
+          "url": "https://en.wikipedia.org/wiki/Economic_impact_of_the_2026_Iran_war"
+        },
+        {
+          "name": "Amundi, Multi-Asset (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/Amundi_Verm%C3%B6gensaufbau_Multi-Asset_Portfolio_UCITS_ETF_September_2026.pdf"
+        },
+        {
+          "name": "Amundi, Rohstoffe (PDF)",
+          "url": "https://www.amundietf.de/pdfDocuments/download/c4b86618-5848-4bc9-8185-39a6ba6c838c/MonthlyFactsheet_4574171_CL94590_DEU_DEU_ETF_INSTITUTIONNEL_20260731.pdf"
+        }
+      ]
+    },
+    {
+      "id": "b-zinsen",
+      "titel": "Zinsen",
+      "zeile": "Der Preis für geliehenes Geld.",
+      "einleitung": "Wer sich Geld leiht, zahlt dafür Zinsen. Wer Geld spart, bekommt oft welche. Wichtige Zinsen legen die Notenbanken fest. In Europa ist das die EZB, in den USA die Fed.",
+      "hinweis": "Zinsen kann man nicht kaufen. Sie wirken aber auf fast alle deine Anlagen. Deshalb lohnt es sich, sie zu verstehen.",
+      "abschnitte": [
+        {
+          "titel": "Warum ändern sie sich?",
+          "text": "Steigen die Preise zu schnell, erhöhen Notenbanken oft die Zinsen. Kredite werden teurer, und es wird weniger gekauft. Das soll die Preise bremsen. Läuft die Wirtschaft schlecht, senken sie die Zinsen oft wieder."
+        },
+        {
+          "titel": "Was machen höhere Zinsen?",
+          "punkte": [
+            {
+              "name": "Overnight Return",
+              "was": "Er bringt mehr, weil er einem sehr kurzen Zins folgt."
+            },
+            {
+              "name": "Anleihen",
+              "was": "Ältere Anleihen verlieren oft an Wert, weil neue mehr Zinsen bringen. Das spürst du im Multi-Asset."
+            },
+            {
+              "name": "Aktien",
+              "was": "Kredite werden für Firmen teurer. Das bremst oft die Kurse."
+            },
+            {
+              "name": "Dein Sparkonto",
+              "was": "Die Bank entscheidet selbst, wie viel sie davon weitergibt."
+            }
+          ]
+        }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        {
+          "name": "Cash.",
+          "url": "https://www.cash-online.de/a/ezb-erhoeht-leitzins-zum-dritten-mal-einlagenzins-steigt-auf-275-prozent-733832/"
+        },
+        {
+          "name": "Finanztip, Geldmarktfonds",
+          "url": "https://www.finanztip.de/investmentfonds/geldmarktfonds/"
+        }
+      ]
+    },
+    {
+      "id": "b-preise",
+      "titel": "Preise im Alltag",
+      "zeile": "Was Inflation im Supermarkt bedeutet.",
+      "einleitung": "Inflation heißt: Das Leben wird im Durchschnitt teurer. Für dasselbe Geld bekommst du dann weniger. Ein wenig Inflation ist normal. Die EZB möchte ungefähr 2 Prozent im Jahr.",
+      "hinweis": "Das ist keine Anlage, sondern Hintergrund. Die Preise sind ein wichtiger Grund, warum sich Zinsen ändern.",
+      "abschnitte": [
+        {
+          "titel": "Wie wird das gemessen?",
+          "text": "Das Statistische Bundesamt vergleicht jeden Monat die Preise von sehr vielen Dingen. Dazu gehören Essen, Miete, Strom und Benzin. Daraus wird ein Durchschnitt berechnet."
+        },
+        {
+          "titel": "Warum fühlt es sich oft anders an?",
+          "text": "Du kaufst andere Dinge als der Durchschnitt. Was du jede Woche bezahlst, fällt dir besonders auf. Manches wird teurer, anderes sogar billiger."
+        }
+      ],
+      "stand": "25. Dezember 2026",
+      "quellen": [
+        {
+          "name": "Statistisches Bundesamt über DATEV",
+          "url": "https://www.datev.de/web/de/berufsgruppenuebergreifend/nachrichten/ndsr/wirtschaft/StatistischesBundesamt-Inflationsrate-im-November-2026"
+        },
+        {
+          "name": "Cash.",
+          "url": "https://www.cash-online.de/a/ezb-erhoeht-leitzins-zum-dritten-mal-einlagenzins-steigt-auf-275-prozent-733832/"
+        }
+      ]
     }
   ]
 }

@@ -169,6 +169,161 @@
       ]
     }
   ],
+  "beobachtet": [
+    {
+      "id": "n-gold",
+      "thema": "b-gold",
+      "datum": "2026-12-24",
+      "titel": "Gold ist dieses Jahr gefallen",
+      "zeile": "Der Preis liegt etwa 16 Prozent niedriger als zu Beginn des Jahres.",
+      "passiert": "Eine Feinunze Gold, das sind rund 31 Gramm, kostete am 24. Dezember etwa 3.640 Dollar. Das sind etwa 16 Prozent weniger als zu Beginn des Jahres 2026. Ende Januar war Gold noch so teuer wie nie zuvor, mit fast 5.600 Dollar. Seitdem ist der Preis um rund 35 Prozent gefallen.",
+      "fuerDich": "Für dich ändert sich fast nichts, denn du hast kein Gold gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil.",
+      "fest": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht, auf 4 bis 4,25 Prozent. Auch der Dollar war zuletzt stark. Beides drückt oft auf den Goldpreis. Am 27. Januar entscheidet die Notenbank wieder.",
+      "einschaetzung": "Viele an der Börse rechnen im Januar mit einer weiteren Zinserhöhung. Wie es mit dem Goldpreis weitergeht, weiß niemand.",
+      "quellen": [
+        {
+          "name": "aktiencheck, 24. Dezember",
+          "url": "https://aktiencheck.de/artikel/goldpreis-heiligabend-jahresbilanz-minus-16-prozent-fed-januar-24-12-2026-22-uhr"
+        },
+        {
+          "name": "Trading Economics (Englisch)",
+          "url": "https://tradingeconomics.com/commodity/gold"
+        },
+        {
+          "name": "USAGOLD (Englisch)",
+          "url": "https://www.usagold.com/daily-precious-metals-market-report-december-24-2026/"
+        },
+        {
+          "name": "finanzen.at, Rekord im Januar (Englisch)",
+          "url": "https://www.finanzen.at/nachrichten/aktien/gold-extends-record-rally-on-dollar-weakness-1035760326"
+        }
+      ]
+    },
+    {
+      "id": "n-oel",
+      "thema": "b-oel",
+      "datum": "2026-12-23",
+      "titel": "Öl wurde etwas billiger",
+      "zeile": "Der Preis fiel am 23. Dezember um mehr als 3 Prozent.",
+      "passiert": "Am 23. Dezember fiel der Ölpreis um mehr als 3 Prozent. Trump hatte einen sofortigen Angriff auf den Iran ausgeschlossen. Ein Fass Brent kostete am 24. Dezember rund 90 Dollar. Das ist trotzdem fast die Hälfte mehr als zu Beginn des Jahres.",
+      "fuerDich": "An deinen Anlagen merkst du davon wenig. Im Alltag spürst du den Ölpreis eher beim Tanken und Heizen.",
+      "fest": "Seit Ende Februar gibt es Krieg im Iran. Ende März kostete ein Fass Öl zeitweise rund 120 Dollar. Durch die Meerenge von Hormus fährt normalerweise etwa ein Fünftel des Öls der Welt.",
+      "einschaetzung": "Angriffe auf Tanker sorgen weiter für Unruhe. Einige Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Das würde den Preis eher drücken. Sicher ist das nicht.",
+      "quellen": [
+        {
+          "name": "aktiencheck, Öl",
+          "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
+        },
+        {
+          "name": "Wikipedia, Folgen des Iran-Kriegs (Englisch)",
+          "url": "https://en.wikipedia.org/wiki/Economic_impact_of_the_2026_Iran_war"
+        }
+      ]
+    },
+    {
+      "id": "n-silber",
+      "thema": "b-silber",
+      "datum": "2026-12-24",
+      "titel": "Silber ist stark gefallen",
+      "zeile": "Der Preis liegt weit unter dem Rekord vom Januar.",
+      "passiert": "Eine Feinunze Silber, das sind rund 31 Gramm, kostete am 24. Dezember etwa 42,50 Dollar. Am 26. Januar waren es zeitweise über 121 Dollar, so viel wie nie zuvor. Seitdem ist der Preis um etwa 65 Prozent gefallen.",
+      "fuerDich": "Für dich ändert sich fast nichts, denn du hast kein Silber gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil.",
+      "fest": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht, und der Dollar ist stark. Beides drückt oft auf den Preis. Außerdem brauchen die Hersteller von Solarzellen weniger Silber je Zelle.",
+      "einschaetzung": "Silber schwankt stark, in beide Richtungen. Wie es weitergeht, weiß niemand.",
+      "quellen": [
+        {
+          "name": "aktiencheck, 24. Dezember",
+          "url": "https://aktiencheck.de/artikel/silberpreis-shanghai-aufschlag-comex-abfluss-24-12-2026"
+        },
+        {
+          "name": "aktiencheck, Silber und Gold",
+          "url": "https://aktiencheck.de/artikel/silberpreis-euro-warum-silber-haerter-faellt-als-gold"
+        }
+      ]
+    },
+    {
+      "id": "n-zinsen",
+      "thema": "b-zinsen",
+      "datum": "2026-12-17",
+      "titel": "Höhere Zinsen in Europa",
+      "zeile": "Die EZB hat am 17. Dezember erhöht, auf 2,75 Prozent.",
+      "passiert": "Die EZB hat am 17. Dezember ihren wichtigsten Zins von 2,5 auf 2,75 Prozent erhöht. Das gilt seit dem 23. Dezember. Es war die dritte Erhöhung im Jahr 2026.",
+      "fuerDich": "Dein Overnight Return bringt dadurch etwas mehr. Für Aktien und Anleihen sind höhere Zinsen eher eine Bremse.",
+      "fest": "Im Euroraum waren die Preise im November 3,7 Prozent höher als ein Jahr davor. Das Ziel der EZB sind 2 Prozent. Am 4. Februar entscheidet sie wieder.",
+      "einschaetzung": "Fachleute sind sich nicht einig, ob die Zinsen noch weiter steigen.",
+      "quellen": [
+        {
+          "name": "Cash.",
+          "url": "https://www.cash-online.de/a/ezb-erhoeht-leitzins-zum-dritten-mal-einlagenzins-steigt-auf-275-prozent-733832/"
+        },
+        {
+          "name": "LBBW",
+          "url": "https://www.lbbw.de/artikel/maerkte-verstehen/ezb-zinsentscheid-leitzins-prognosen_ait4bfmrfe_d.html"
+        }
+      ]
+    },
+    {
+      "id": "n-preise",
+      "thema": "b-preise",
+      "datum": "2026-12-10",
+      "titel": "Preise steigen langsamer",
+      "zeile": "In Deutschland waren es im November 2,6 Prozent.",
+      "passiert": "In Deutschland waren die Preise im November 2,6 Prozent höher als ein Jahr davor. Im Oktober waren es 2,8 Prozent, im September 3,3 Prozent. Das Statistische Bundesamt hat die Zahlen am 10. Dezember bestätigt.",
+      "fuerDich": "Lebensmittel kosteten im Schnitt nur 0,8 Prozent mehr. Eier waren aber 15,5 Prozent teurer. Butter und Milchprodukte waren zusammen 5,6 Prozent billiger.",
+      "fest": "Am stärksten stiegen die Preise für Energie, um 9,6 Prozent. Sprit kostete fast 20 Prozent mehr als ein Jahr davor. Strom war dagegen 3,9 Prozent billiger.",
+      "einschaetzung": "Wie es weitergeht, hängt viel an Öl und Gas. Das kann niemand sicher vorhersagen.",
+      "quellen": [
+        {
+          "name": "Statistisches Bundesamt über DATEV",
+          "url": "https://www.datev.de/web/de/berufsgruppenuebergreifend/nachrichten/ndsr/wirtschaft/StatistischesBundesamt-Inflationsrate-im-November-2026"
+        }
+      ]
+    }
+  ],
+  "wochenthemen": [
+    {
+      "id": "w-woche-2026-12-27",
+      "datum": "2026-12-27",
+      "titel": "Warum streiten alle über Computerchips?",
+      "zeile": "Ein neues Gesetz in den USA und eine Drohung aus China.",
+      "passiert": "Die USA wollen verhindern, dass China ihre stärksten Computerchips bekommt. Dafür hat das Parlament ein Gesetz beschlossen, im Abgeordnetenhaus mit 331 zu 0 Stimmen. So viel Einigkeit ist dort selten. Trump sagte am 24. Dezember, dass er unterschreiben will. Er findet aber selbst, dass das Gesetz viele Probleme machen kann.",
+      "warum": "Mit diesen Chips lernt künstliche Intelligenz. Wer die besten hat, kommt schneller voran, auch beim Militär. Die stärksten Chips kommen von Nvidia. Laut Berichten sind trotz Verbot welche nach China gelangt. Deshalb sollen Firmen künftig nachverfolgen, wo ihre Chips landen.",
+      "folgen": "Bestimmte starke Chips von Nvidia bleiben für China mindestens 18 Monate gesperrt. China droht mit Gegenmaßnahmen. Laut Reuters überlegt das Land, weniger seltene Erden zu liefern. Die braucht man zum Beispiel für Motoren und Handys. Gleichzeitig reden beide weiter: Ihre Pause bei den hohen Zöllen gilt jetzt bis zum 10. Juli 2027.",
+      "fuerDich": "Nvidia ist deine einzige einzelne Aktie und steckt auch in deinen ETFs. In dieser Woche fiel sie erst um 4,6 Prozent und holte das danach wieder auf. Solche Sprünge gehören bei einer einzelnen Aktie dazu. Du musst nichts tun.",
+      "begriffe": [
+        {
+          "name": "Computerchip",
+          "was": "Ein kleines Bauteil, das rechnet. Es steckt in Handys, Autos und Computern."
+        },
+        {
+          "name": "Seltene Erden",
+          "was": "Besondere Metalle für Magnete, Motoren und Bildschirme. Die meisten kommen aus China."
+        },
+        {
+          "name": "Exportkontrolle",
+          "was": "Ein Land bestimmt, was seine Firmen ins Ausland verkaufen dürfen."
+        }
+      ],
+      "quellen": [
+        {
+          "name": "Al Jazeera (Englisch)",
+          "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill"
+        },
+        {
+          "name": "Handelsblatt",
+          "url": "https://www.handelsblatt.com/politik/international/handelsstreit-trump-will-gesetz-zu-ki-chips-unterzeichnen-china-droht-mit-gegenmassnahmen/100280168.html"
+        },
+        {
+          "name": "Joyn Newstime",
+          "url": "https://newstime.joyn.de/themen/politik/trump-verlaengert-pause-im-handelsstreit-mit-china-um-sechs-monate-236965"
+        },
+        {
+          "name": "Kalkine (Englisch)",
+          "url": "https://kalkine.com/news/general-news/ai-stocks-rise-on-christmas-eve-anthropic-nasdaqant-and-nvidia-nasdaqnvda-close-higher"
+        }
+      ]
+    }
+  ],
   "termine": [
     {
       "id": "t-chips",

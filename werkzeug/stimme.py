@@ -19,7 +19,7 @@ def sprich(t):
     from num2words import num2words
     z = lambda n, **k: num2words(n, lang='de', **k)
     jahr = lambda n: z(n) if n >= 2000 else z(n, to='year')
-    t = glatt(t).replace('S&P 500', 'S und P fünfhundert').replace('S&P', 'S und P').replace('&', ' und ')
+    t = re.sub('[„“”‚‘"]', '', glatt(t)).replace('S&P 500', 'S und P fünfhundert').replace('S&P', 'S und P').replace('&', ' und ')
     for a, b in (('MSCI', 'M S C I'), ('ETFs', 'E T Effs'), ('ETF', 'E T F'), ('EZB', 'E Zett Be'), ('US-', 'U S '), ('USA', 'U S A'), ('World', 'Wörld'), ('DAX', 'Dax'), ('Nvidia', 'Enwidia'), ('z. B.', 'zum Beispiel'), ('%', ' Prozent')): t = re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![a-z])' if a[-1].isalpha() else re.escape(a), b, t)
     def dat(m):
         v = (m.group(1) or '').strip().lower(); n = z(int(m.group(2)), to='ordinal'); return f'{m.group(1) or ""}{n}{"" if v in ("der", "das", "die") else ("r" if not v else "n")} {m.group(3)}'
@@ -33,7 +33,8 @@ def sprich(t):
     return t if re.search(r'[.!?:]$', t) else t + '.'
 def texte():
     d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); T = json.load(open(os.path.join(W, 'werkzeug', 'fest.json'), encoding='utf-8'))
-    for n in d['nachrichten']: T += [n[k] for k in ('titel', 'passiert', 'fuerDich', 'fest', 'einschaetzung')]
+    for n in d['nachrichten'] + (d.get('beobachtet') or []): T += [n[k] for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')]
+    for w in d.get('wochenthemen') or []: T += [w[k] for k in ('titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich')] + [x for b in w.get('begriffe') or [] for x in (b['name'], b['was'])]
     for t in d['termine']:
         import datetime as dt
         T += [t[k] for k in ('titel', 'worum', 'gut', 'wenigerGut')] + ([t['tun']] if t.get('tun') else [])
@@ -47,7 +48,8 @@ def texte():
     b = os.path.join(W, 'beobachten.json')
     for t in json.load(open(b, encoding='utf-8'))['themen'] if os.path.exists(b) else []:
         T += [t[k] for k in ('titel', 'einleitung', 'hinweis')]
-        for f in t['firmen'] + (t.get('boerse') or []): T += [f['name'], f['was'], f.get('zahlen')]
+        for a in t.get('abschnitte') or []: T += [a['titel'], a.get('text')] + [x for f in a.get('punkte') or [] for x in (f['name'], f['was'])]
+        for f in (t.get('firmen') or []) + (t.get('boerse') or []): T += [f['name'], f['was'], f.get('zahlen')]
     return {summe(t): glatt(t) for t in T if t and glatt(t)}
 def main():
     T = texte(); os.makedirs(Z, exist_ok=True); da = {f[:-4] for f in os.listdir(Z) if f.endswith('.mp3')}
