@@ -10,6 +10,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. |
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
+| `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
 | `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag unter Wissen und in der Lampe. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
@@ -21,7 +22,7 @@ Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
 ## Lampe
 
-Die Glühbirne leuchtet hell und pulsiert, solange es Nachrichten gibt, die auf diesem Gerät noch nicht gesehen wurden (`#neu`). Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Nach dem Lesen wird sie ruhig und zeigt wieder den Fakt des Tages (`#fakt`). Beim Feuerwerk bleibt sie ruhig, bei reduzierter Bewegung leuchtet sie ohne Puls.
+Die Glühbirne hat einen dezenten goldenen Schein, solange es Nachrichten gibt, die auf diesem Gerät noch nicht gesehen wurden (`#neu`). Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Nach dem Lesen wird sie ruhig und zeigt wieder den Fakt des Tages (`#fakt`). Beim Feuerwerk bleibt sie ruhig, bei reduzierter Bewegung steht der Schein still.
 
 ## Stimme
 

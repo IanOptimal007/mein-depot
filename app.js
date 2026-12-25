@@ -151,7 +151,7 @@ function haus(b) {
   }
   if (f.schneemann) $('blase').style.bottom = ((1 - f.schneemann[1]) * 100).toFixed(2) + '%';
 }
-/* Glühbirne: "neu" leuchtet hell und pulsiert, "an" glimmt für den Fakt. Beim Feuerwerk und nach dem Lesen bleibt sie ruhig */
+/* Glühbirne: "neu" hat einen dezenten goldenen Schein, "an" glimmt für den Fakt. Beim Feuerwerk und nach dem Lesen bleibt sie ruhig */
 function leuchten() {
   const l = $('lampe'), neu = neues().length > 0;
   l.classList.toggle('neu', neu && !Wetter.feuer);
@@ -414,6 +414,9 @@ function weg_(w) {
 /* Zum Beobachten: Themen aus beobachten.json. Eigene Datei, damit die abendliche Aktualisierung sie nicht anfasst */
 const themen = () => Array.isArray(Beob?.themen) ? Beob.themen : [];
 const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><p>Nur zum Anschauen. Das sind nicht deine eigenen Anlagen.</p><div class="liste">${themen().map(t => karte(t)).join('')}</div></section>` : '';
+/* Einschätzung je Thema aus inhalt.json, von der abendlichen Aktualisierung gepflegt. Der Hinweis darunter steht immer da */
+const einschaetzung = id => (D.einschaetzungen || []).find(x => x.thema === id);
+const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was heißt das für dich?</h2><span class="art">${esc(e.lage)}</span><p>${esc(e.fazit)}</p>${firmenListe([{ name: hintergrund ? 'Die gute Seite' : 'Das spricht dafür', was: e.dafuer }, { name: hintergrund ? 'Die schwierige Seite' : 'Das spricht dagegen', was: e.dagegen }, { name: 'Das könnte es ändern', was: e.wende }])}<p class="vorbehalt">Das ist eine Analyse und keine Kaufempfehlung. Es kann auch anders kommen. Sprich vor jedem Kauf mit Ian.</p><p class="klein">Stand: ${datumJahr(e.datum)}</p></div>` : '';
 /* Ein Termin verschwindet von selbst, wenn sein Tag (bis) vorbei ist */
 const firmenListe = l => `<ul class="beob">${l.map(f => `<li><b>${esc(f.name)}</b><span>${esc(f.was)}</span>${f.zahlen && abstand(f.bis) >= 0 ? `<span class="zahlen">${esc(f.zahlen)}</span>` : ''}</li>`).join('')}</ul>`;
 
@@ -501,11 +504,12 @@ function seite(id) {
   if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
-  if (th) return ['anlagen', th.titel, `<div class="block">${p(th.einleitung)}</div><div class="block box">${p(th.hinweis)}</div>`
+  const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);
+  if (th) return ['anlagen', th.titel, `<div class="block">${p(th.einleitung)}</div><div class="block box">${p(th.hinweis)}</div>` + einschaetzungBox(es_, th.hintergrund)
     + (th.abschnitte || []).map(a => box(esc(a.titel), (a.text ? p(a.text) : '') + (a.punkte ? firmenListe(a.punkte) : ''))).join('')
     + (neueste ? box('Was war zuletzt los?', `<span class="art">${datumJahr(neueste.datum)}</span>${p(neueste.passiert)}<a class="hinweis" href="#${esc(neueste.id)}"><span>Ganze Nachricht lesen</span></a>`) : '')
     + (th.firmen?.length ? box('Diese Firmen', firmenListe(th.firmen)) : '')
-    + (th.boerse?.length ? box('Vielleicht bald an der Börse', firmenListe(th.boerse)) : '') + `<p class="klein">Stand: ${esc(th.stand)}</p>` + quellen(th.quellen) + frag(th.titel)];
+    + (th.boerse?.length ? box('Vielleicht bald an der Börse', firmenListe(th.boerse)) : '') + `<p class="klein">Stand: ${esc(th.stand)}</p>` + quellen(alleQuellen) + frag(th.titel)];
   if (id === 'w-jahre') return Extra.jahreSeite();
   if (id === s.id) return ['wissen', s.titel, `<div class="block">${p(s.einleitung)}</div>`
     + box('Unsere Regeln', `<ul>${s.regeln.map(r => `<li><b>${esc(r.titel)}</b><span>${esc(r.text)}</span></li>`).join('')}</ul>`)

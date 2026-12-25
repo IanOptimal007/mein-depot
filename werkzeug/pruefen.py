@@ -57,6 +57,18 @@ if d:
         for q in n.get('quellen') or []:
             if not str(q.get('url', '')).startswith('https://'): fehler(f'beobachtet/{n["id"]}: Quelle ohne https')
         if re.search(r'solltest du|lohnt sich|\b(jetzt|lieber) (ver)?kaufen|Kursziel', ' '.join(str(n.get(k, '')) for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')), re.I): fehler(f'beobachtet/{n["id"]}: klingt nach einer Empfehlung')
+    ez = d.get('einschaetzungen') or []
+    if len({e.get('thema') for e in ez}) != len(ez) or {e.get('thema') for e in ez} != themen: fehler('einschaetzungen: genau eine je Thema aus beobachten.json')
+    for e in ez:
+        n = f'einschaetzungen/{e.get("thema")}'; x = tag(e.get('datum', ''), n)
+        for f in ('lage', 'fazit', 'dafuer', 'dagegen', 'wende', 'quellen'):
+            if not e.get(f): fehler(f'{n}: "{f}" fehlt')
+        if x and x > dt.date.today(): fehler(f'{n}: Datum liegt in der Zukunft')
+        if x and (dt.date.today() - x).days > 10: hinweis(f'{n}: seit ueber 10 Tagen nicht geprueft')
+        if e.get('lage') not in ('Eher günstig', 'Noch unklar', 'Eher ungünstig', 'Gemischt'): fehler(f'{n}: lage unbekannt')
+        if e.get('lage') != 'Eher günstig' and re.search(r'\bgünstig', e.get('fazit', ''), re.I): fehler(f'{n}: "günstig" passt nicht zur Lage "{e.get("lage")}"')
+        if len(e.get('quellen') or []) < 2 or any(not str(q.get('url', '')).startswith('https://') for q in e.get('quellen') or []): fehler(f'{n}: mindestens zwei Quellen mit https')
+        if re.search(r'garantiert|todsicher|(kauf|verkauf)e? jetzt|jetzt (ver)?kaufen|musst du kaufen', ' '.join(str(e.get(k, '')) for k in ('fazit', 'dafuer', 'dagegen', 'wende')), re.I): fehler(f'{n}: klingt nach einer Aufforderung')
     wt = d.get('wochenthemen') or []; wd = [w.get('datum', '') for w in wt]
     if wd != sorted(wd, reverse=True) or len(set(wd)) != len(wd): fehler('wochenthemen: neuestes zuerst, je Sonntag nur eins')
     for w in wt + [b for b in d['briefe'] if b.get('von') == 'Dein Tal']:
@@ -93,7 +105,7 @@ if d:
         if re.search(r'[—–]', t): hinweis(f'{p}: Gedankenstrich')
         if 'Mein Depot' in t: fehler(f'{p}: die App heisst "Mein Tal"')
         if re.search(r'\bDE\d{2}\s?\d{4}|\bIBAN\b|Depotnummer|Kontonummer', t): fehler(f'{p}: Kontodaten')
-        if re.match(r'(nachrichten|beobachtet|wochenthemen|anlagen|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
+        if re.match(r'(nachrichten|beobachtet|einschaetzungen|wochenthemen|anlagen|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
     if alt:
         def nach(x, g): return {e['id']: e for e in x.get(g, [])}
         if d['weg'] != alt['weg']: fehler('weg wurde veraendert')

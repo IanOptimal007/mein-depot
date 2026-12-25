@@ -34,7 +34,7 @@
       "titel": "Gold",
       "zeile": "Was es ist und warum der Preis schwankt.",
       "einleitung": "Gold ist ein seltenes Metall, das nicht rostet. Daraus macht man vor allem Schmuck, Münzen und Barren. Ein wenig steckt auch in Handys und Computern. Viele Länder lagern Gold als Reserve.",
-      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Gold gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
+      "hinweis": "Du hast kein Gold gekauft, du beobachtest es nur. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
       "abschnitte": [
         {
           "titel": "Was ist anders als bei einer Aktie?",
@@ -92,7 +92,7 @@
       "titel": "Silber",
       "zeile": "Schmuck, Technik und ein Preis, der stark schwankt.",
       "einleitung": "Silber ist ein Edelmetall wie Gold, aber viel billiger. Es steckt in Schmuck und Besteck. Mehr als die Hälfte braucht die Industrie, zum Beispiel für Solarzellen.",
-      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Silber gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
+      "hinweis": "Du hast kein Silber gekauft, du beobachtest es nur. Nur in deinem Multi-Asset steckt ein winziger Anteil, ungefähr ein Teil von hundert.",
       "abschnitte": [
         {
           "titel": "Warum schwankt der Preis?",
@@ -134,7 +134,7 @@
       "titel": "Öl",
       "zeile": "Warum es Benzin, Heizung und Preise bewegt.",
       "einleitung": "Aus Öl macht man Benzin, Diesel, Heizöl und viele Kunststoffe. Gemessen wird es in Fässern mit 159 Litern. Die bekannteste Sorte in Europa heißt Brent.",
-      "hinweis": "Nur zum Beobachten, keine Empfehlung. Du hast kein Öl gekauft. In deinem Multi-Asset steckt ein kleiner Anteil, ungefähr drei Teile von hundert.",
+      "hinweis": "Du hast kein Öl gekauft, du beobachtest es nur. In deinem Multi-Asset steckt ein kleiner Anteil, ungefähr drei Teile von hundert.",
       "abschnitte": [
         {
           "titel": "Warum schwankt der Preis?",
@@ -180,6 +180,7 @@
     },
     {
       "id": "b-zinsen",
+      "hintergrund": true,
       "titel": "Zinsen",
       "zeile": "Der Preis für geliehenes Geld.",
       "einleitung": "Wer sich Geld leiht, zahlt dafür Zinsen. Wer Geld spart, bekommt oft welche. Wichtige Zinsen legen die Notenbanken fest. In Europa ist das die EZB, in den USA die Fed.",
@@ -225,6 +226,7 @@
     },
     {
       "id": "b-preise",
+      "hintergrund": true,
       "titel": "Preise im Alltag",
       "zeile": "Was Inflation im Supermarkt bedeutet.",
       "einleitung": "Inflation heißt: Das Leben wird im Durchschnitt teurer. Für dasselbe Geld bekommst du dann weniger. Ein wenig Inflation ist normal. Die EZB möchte ungefähr 2 Prozent im Jahr.",

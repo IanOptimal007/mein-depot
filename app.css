@@ -124,12 +124,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 #lampe::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,226,160,.3);box-shadow:0 0 20px 5px rgba(255,220,150,.6);opacity:0;transition:opacity .8s}
 #lampe.an{color:#fff3d6}
 #lampe.an::before{opacity:1;animation:atmen 4s ease-in-out infinite}
-/* Etwas Neues: die Birne brennt richtig, mit weichem Schein. Bei reduzierter Bewegung leuchtet sie ohne Puls */
-#lampe.neu{color:#7a4604;background:radial-gradient(circle at 50% 40%,#fffbe9 0,#ffe7a6 46%,#ffc861 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -5px 10px rgba(214,128,20,.32),0 3px 10px rgba(60,30,0,.25);animation:puls 3.2s ease-in-out infinite}
-#lampe.neu svg{position:relative}
-#lampe.neu::before{background:none;box-shadow:0 0 18px 6px rgba(255,226,150,.85),0 0 46px 18px rgba(255,196,96,.5);opacity:1;animation:schein 3.2s ease-in-out infinite}
-@keyframes puls{50%{transform:scale(1.07)}}
-@keyframes schein{0%,100%{opacity:.55}50%{opacity:1}}
+/* Etwas Neues: ein dezenter goldener Schein rund um die Birne, der langsam atmet. Bei reduzierter Bewegung steht er still */
+#lampe.neu{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,217,138,.75)}
+#lampe.neu::before{background:none;box-shadow:0 0 10px 1px rgba(255,205,110,.55),0 0 30px 9px rgba(246,184,76,.38);opacity:1;animation:schein 4.8s ease-in-out infinite}
+@keyframes schein{0%,100%{opacity:.5}50%{opacity:1}}
 .tafel a.fertig{display:grid;place-items:center;text-decoration:none}.tafel .zweit{background:none;color:var(--petrol)}
 .tafel .liste{margin-top:18px}.tafel .karte{padding:18px 20px}.tafel .liste+.leise{margin-top:14px}
 #blatt{position:fixed;z-index:20;inset:0;display:grid;padding:24px 18px;overflow-y:auto;overscroll-behavior:contain;background:rgba(12,24,34,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -357,3 +355,5 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .beobachten{margin-top:36px}.beobachten h2{margin-bottom:12px;font-size:1.4rem;letter-spacing:-.015em}
 .beobachten h2+p{margin:-6px 0 16px;color:var(--grau)}
 .box p+.beob{margin-top:12px}.beob li span{display:block}.beob .zahlen{margin-top:2px;color:var(--petrol)}
+
+.box .vorbehalt{margin-top:16px;padding:14px 16px;border-radius:16px;background:#fff;font-weight:500;color:var(--petrol)}.box .klein{margin-top:12px}

@@ -175,8 +175,8 @@
       "thema": "b-gold",
       "datum": "2026-12-24",
       "titel": "Gold ist dieses Jahr gefallen",
-      "zeile": "Der Preis liegt etwa 16 Prozent niedriger als zu Beginn des Jahres.",
-      "passiert": "Eine Feinunze Gold, das sind rund 31 Gramm, kostete am 24. Dezember etwa 3.640 Dollar. Das sind etwa 16 Prozent weniger als zu Beginn des Jahres 2026. Ende Januar war Gold noch so teuer wie nie zuvor, mit fast 5.600 Dollar. Seitdem ist der Preis um rund 35 Prozent gefallen.",
+      "zeile": "In Dollar sind es rund 16 Prozent weniger, in Euro rund 8 Prozent.",
+      "passiert": "Eine Feinunze Gold, das sind rund 31 Gramm, kostete am 24. Dezember etwa 3.640 Dollar. Das sind etwa 16 Prozent weniger als zu Beginn des Jahres 2026. In Euro sind es nur rund 8 Prozent, weil der Dollar stärker geworden ist. Ende Januar war Gold noch so teuer wie nie zuvor, mit fast 5.600 Dollar. Seitdem ist der Preis in Dollar um rund 35 Prozent gefallen. Davor war er aber zwei Jahre lang stark gestiegen.",
       "fuerDich": "Für dich ändert sich fast nichts, denn du hast kein Gold gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil.",
       "fest": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht, auf 4 bis 4,25 Prozent. Auch der Dollar war zuletzt stark. Beides drückt oft auf den Goldpreis. Am 27. Januar entscheidet die Notenbank wieder.",
       "einschaetzung": "Viele an der Börse rechnen im Januar mit einer weiteren Zinserhöhung. Wie es mit dem Goldpreis weitergeht, weiß niemand.",
@@ -192,6 +192,10 @@
         {
           "name": "USAGOLD (Englisch)",
           "url": "https://www.usagold.com/daily-precious-metals-market-report-december-24-2026/"
+        },
+        {
+          "name": "aktiencheck, Gold in Euro",
+          "url": "https://aktiencheck.de/artikel/gold-einstieg-2027"
         },
         {
           "name": "finanzen.at, Rekord im Januar (Englisch)",
@@ -276,6 +280,126 @@
         {
           "name": "Statistisches Bundesamt über DATEV",
           "url": "https://www.datev.de/web/de/berufsgruppenuebergreifend/nachrichten/ndsr/wirtschaft/StatistischesBundesamt-Inflationsrate-im-November-2026"
+        }
+      ]
+    }
+  ],
+  "einschaetzungen": [
+    {
+      "thema": "b-gold",
+      "datum": "2026-12-25",
+      "lage": "Noch unklar",
+      "fazit": "Die Lage ist noch unklar. Die großen Banken erwarten, dass Gold bis Ende 2027 wieder steigt. Sie haben ihre Vorhersagen zuletzt aber mehrmals gesenkt. Dass der Preis gefallen ist, reicht als Grund für einen Kauf nicht aus. Es spricht nichts für Eile.",
+      "dafuer": "Notenbanken kaufen weiter viel Gold. Große Banken nennen für Ende 2027 meist 4.100 bis 5.200 Dollar. Am 24. Dezember 2026 waren es etwa 3.640 Dollar.",
+      "dagegen": "Die US-Notenbank hält für 2027 zwei weitere Zinserhöhungen für möglich. Das bremst Gold oft. Und so billig ist es nicht: In Euro kostet es rund ein Drittel mehr als vor zwei Jahren.",
+      "wende": "Wenn die Zinsen in den USA nicht mehr steigen, würde das Gold eher helfen.",
+      "quellen": [
+        {
+          "name": "aktiencheck, Gold-Prognosen",
+          "url": "https://aktiencheck.de/artikel/gold-banken-prognosen-2027-spannweite"
+        },
+        {
+          "name": "Cash., Gold 2027",
+          "url": "https://www.cash-online.de/a/warum-grossbanken-trotz-kurssturz-eine-gold-erholung-fuer-2027-erwarten-734162/"
+        },
+        {
+          "name": "aktiencheck, Gold in Euro",
+          "url": "https://aktiencheck.de/artikel/gold-einstieg-2027"
+        }
+      ]
+    },
+    {
+      "thema": "b-silber",
+      "datum": "2026-12-25",
+      "lage": "Noch unklar",
+      "fazit": "Die Lage ist unklar und das Risiko ist hoch. Banken rechnen für Ende 2027 mit höheren Preisen, liegen aber weit auseinander. Silber schwankt viel stärker als deine ETFs. Solche Sprünge muss man aushalten können.",
+      "dafuer": "Mehrere Banken nennen für Ende 2027 zwischen 50 und 90 Dollar. Am 24. Dezember 2026 waren es etwa 42,50 Dollar. Fällt der Dollar, könnte das helfen.",
+      "dagegen": "Hersteller von Solarzellen brauchen weniger Silber. Einige Fachleute erwarten 2027 mehr Silber, als gebraucht wird. Dazu kommen die hohen Zinsen in den USA.",
+      "wende": "Sinkende Zinsen oder mehr Bedarf in den Fabriken würden eher helfen.",
+      "quellen": [
+        {
+          "name": "aktiencheck, Silber-Prognosen",
+          "url": "https://aktiencheck.de/artikel/silberpreis-prognose-2027"
+        },
+        {
+          "name": "aktiencheck, Silber 2027",
+          "url": "https://aktiencheck.de/artikel/silberpreis-defizit-oder-ueberschuss-das-silver-institute-sieht-35-millionen"
+        }
+      ]
+    },
+    {
+      "thema": "b-oel",
+      "datum": "2026-12-25",
+      "lage": "Eher ungünstig",
+      "fazit": "Im Moment spricht mehr dagegen als dafür. Der Preis ist nach dem Krieg im Iran schon hoch. Viele Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Dann würde der Preis eher fallen.",
+      "dafuer": "Wird es im Nahen Osten wieder schlimmer, kann der Preis schnell steigen. Vorhersehen kann das niemand.",
+      "dagegen": "Die Bank Goldman Sachs rechnet damit, dass ein Fass Ende 2027 etwa 78 Dollar kostet. Am 24. Dezember 2026 waren es rund 90 Dollar.",
+      "wende": "Neue Kämpfe oder weniger Öl aus den Ölländern würden den Preis eher steigen lassen.",
+      "quellen": [
+        {
+          "name": "aktiencheck, Öl",
+          "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
+        },
+        {
+          "name": "Euronews, Ölbedarf 2027",
+          "url": "https://de.euronews.com/2026/12/11/iea-prognose-weltweite-olnachfrage-bleibt-2027-klar-unter-2025"
+        }
+      ]
+    },
+    {
+      "thema": "b-zinsen",
+      "datum": "2026-12-25",
+      "lage": "Gemischt",
+      "fazit": "Für dich ist das gemischt. Dein Overnight Return bekommt mehr Zinsen. Aktien und Anleihen haben es dagegen schwerer. Dein Plan passt trotzdem, weil er auf viele Jahre angelegt ist.",
+      "dafuer": "Höhere Zinsen helfen allem, was du kurz parkst. Auch neue Anleihen bringen mehr.",
+      "dagegen": "Steigen die Zinsen weiter, kann das die Kurse deiner ETFs bremsen. In den USA sind 2027 zwei weitere Schritte möglich. In Europa sind sich Fachleute nicht einig.",
+      "wende": "Steigen die Preise langsamer, können auch die Zinsen eher wieder sinken.",
+      "quellen": [
+        {
+          "name": "LBBW",
+          "url": "https://www.lbbw.de/artikel/maerkte-verstehen/ezb-zinsentscheid-leitzins-prognosen_ait4bfmrfe_d.html"
+        },
+        {
+          "name": "Cash., Gold 2027",
+          "url": "https://www.cash-online.de/a/warum-grossbanken-trotz-kurssturz-eine-gold-erholung-fuer-2027-erwarten-734162/"
+        }
+      ]
+    },
+    {
+      "thema": "b-preise",
+      "datum": "2026-12-25",
+      "lage": "Eher ungünstig",
+      "fazit": "Die Preise dürften 2027 weiter spürbar steigen. Die Bundesbank rechnet in Deutschland mit 3,2 Prozent. Geld, das ohne Zinsen herumliegt, wird dadurch jedes Jahr etwas weniger wert.",
+      "dafuer": "Lebensmittel wurden zuletzt im Schnitt kaum teurer. Für 2028 erwartet die Bundesbank 2,6 Prozent und für 2029 noch 2,1 Prozent.",
+      "dagegen": "Energie ist deutlich teurer als vor einem Jahr. Das kann nach und nach auch andere Dinge teurer machen.",
+      "wende": "Wird Öl billiger, entlastet das auch den Alltag.",
+      "quellen": [
+        {
+          "name": "Cash., Bundesbank",
+          "url": "https://www.cash-online.de/a/bundesbank-prognose-wachstum-zieht-an-inflation-2027-bei-32-prozent-733957/"
+        },
+        {
+          "name": "Newsquawk, Bundesbank (Englisch)",
+          "url": "https://www.newsquawk.com/headlines/bundesbank-expects-german-inflation-to-rise-to-32-in-2027-prev-27-in-2026-26-in-2028-and-21-in-2029"
+        }
+      ]
+    },
+    {
+      "thema": "b-rechenzentren",
+      "datum": "2026-12-25",
+      "lage": "Noch unklar",
+      "fazit": "Die Lage ist unklar. Es wird sehr viel gebaut, aber vieles davon auf Kredit. Einzelne Firmen schwanken stark. Über Nvidia und deine ETFs bist du bei künstlicher Intelligenz schon gut dabei.",
+      "dafuer": "Die Bank Barclays erwartet, dass 2027 weltweit mehr als 1,5 Billionen Dollar in Rechner und Chips fließen. Das wäre etwa dreimal so viel wie 2025.",
+      "dagegen": "Hohe Zinsen machen die Kredite teurer. Wird weniger gebaut, trifft es diese Firmen zuerst. Vertiv lag am 23. Dezember etwa halb so hoch wie bei seinem Rekord im Mai.",
+      "wende": "Verdienen die Kunden mit künstlicher Intelligenz gutes Geld, wäre das ein gutes Zeichen. Die Zahlen im Februar zeigen mehr.",
+      "quellen": [
+        {
+          "name": "finanzen.net, Barclays",
+          "url": "https://www.finanzen.net/nachricht/aktien/ki-boom-auf-pump-ki-aktien-im-barclays-ausblick-nicht-die-technik-wackelt-sondern-das-geld-00-16099896"
+        },
+        {
+          "name": "aktiencheck, Rechenzentren",
+          "url": "https://aktiencheck.de/artikel/energie-infrastruktur-aktien-ki-rechenzentren-2027"
         }
       ]
     }
