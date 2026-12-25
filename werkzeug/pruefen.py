@@ -84,6 +84,16 @@ if d:
         if len(k) < 5: fehler(f'nur {len(k)} kommende Termine, noetig sind 5')
         for t in d['termine']:
             if t['datum'] < str(s) and t['id'] != 't-kauf': fehler(f'termine/{t["id"]} liegt in der Vergangenheit')
+    rb = d.get('rueckblick') or []; an = {a['id'] for a in d['anlagen']}
+    if [e.get('datum', '') for e in rb] != sorted((e.get('datum', '') for e in rb), reverse=True): fehler('rueckblick: neueste zuerst')
+    if len(rb) > 60: fehler('rueckblick: hoechstens 60 Eintraege, die aeltesten unten entfernen')
+    for e in rb:
+        n = f'rueckblick/{e.get("datum", "?")}'; x = tag(e.get('datum', ''), n); t = str(e.get('satz', '')); q = e.get('quelle') or {}
+        if x and x > dt.date.today(): fehler(f'{n}: Datum liegt in der Zukunft')
+        if not t or len(t) > 140: fehler(f'{n}: satz fehlt oder ist zu lang ({len(t)}, erlaubt sind 140)')
+        if not isinstance(e.get('fuer'), list) or not e['fuer'] or set(e['fuer']) - an: fehler(f'{n}: fuer braucht ids aus anlagen')
+        if not q.get('name') or not str(q.get('url', '')).startswith('https://'): fehler(f'{n}: Quelle mit name und https-Adresse fehlt')
+        if re.search(r'solltest du|lohnt sich|\b(jetzt|lieber) (ver)?kaufen|Kursziel', t, re.I): fehler(f'{n}: klingt nach einer Empfehlung')
     tb = d.get('tagebuch') or []; td = [e.get('datum', '') for e in tb]
     if td != sorted(td, reverse=True) or len(set(td)) != len(td): fehler('tagebuch: neueste zuerst, jedes Datum nur einmal')
     for e in tb:
@@ -105,7 +115,7 @@ if d:
         if re.search(r'[—–]', t): hinweis(f'{p}: Gedankenstrich')
         if 'Mein Depot' in t: fehler(f'{p}: die App heisst "Mein Tal"')
         if re.search(r'\bDE\d{2}\s?\d{4}|\bIBAN\b|Depotnummer|Kontonummer', t): fehler(f'{p}: Kontodaten')
-        if re.match(r'(nachrichten|beobachtet|einschaetzungen|wochenthemen|anlagen|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
+        if re.match(r'(nachrichten|beobachtet|einschaetzungen|wochenthemen|anlagen|rueckblick|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
     if alt:
         def nach(x, g): return {e['id']: e for e in x.get(g, [])}
         if d['weg'] != alt['weg']: fehler('weg wurde veraendert')
@@ -115,6 +125,7 @@ if d:
         if sum(nach(alt, 'beobachtet').get(i) != n for i, n in nach(d, 'beobachtet').items()) > 1: fehler('beobachtet: hoechstens eine neue Nachricht am Tag')
         for i in nach(alt, 'anlagen'):
             if i not in nach(d, 'anlagen'): fehler(f'Anlage {i} fehlt')
+        if alt.get('rueckblick') and sum(e not in alt['rueckblick'] for e in rb) > 2: fehler('rueckblick: hoechstens zwei neue Eintraege am Tag')
         neu = {e['datum']: e for e in tb}
         for e in (alt.get('tagebuch') or [])[:250]:
             if neu.get(e['datum']) != e: fehler(f'tagebuch {e["datum"]} wurde veraendert')

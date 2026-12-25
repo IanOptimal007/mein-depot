@@ -853,6 +853,194 @@
       ]
     }
   ],
+  "rueckblick": [
+    {
+      "datum": "2026-12-24",
+      "satz": "Trump will ein Gesetz unterschreiben, das starke Computerchips von China fernhält.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "CBS News (Englisch)",
+        "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+      }
+    },
+    {
+      "datum": "2026-12-23",
+      "satz": "Der DAX stieg fünf Tage in Folge, zusammen um rund 6 Prozent. Davor war er deutlich gefallen.",
+      "fuer": [
+        "a-dax"
+      ],
+      "quelle": {
+        "name": "ARIVA",
+        "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
+      }
+    },
+    {
+      "datum": "2026-12-23",
+      "satz": "Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle.",
+      "fuer": [
+        "a-world",
+        "a-sp500",
+        "a-dax",
+        "a-multi",
+        "a-dividende"
+      ],
+      "quelle": {
+        "name": "Spectrum News (Englisch)",
+        "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/23/us-china-trade-truce-july-2027"
+      }
+    },
+    {
+      "datum": "2026-12-22",
+      "satz": "Die Prüffirma S&P hat die Kreditnote von Nvidia um eine Stufe gesenkt, auf AA-. Das ist weiter eine sehr gute Note.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "onvista",
+        "url": "https://www.onvista.de/news/2026/12-23-s-p-senkt-bonitaetsnote-fuer-nvidia-sorgen-ueber-unternehmensfuehrung-0-20-26596247"
+      }
+    },
+    {
+      "datum": "2026-12-21",
+      "satz": "Zwei Firmen kamen neu in den S&P 500, zwei andere fielen heraus. Dein ETF macht solche Wechsel von selbst mit.",
+      "fuer": [
+        "a-sp500"
+      ],
+      "quelle": {
+        "name": "S&P (Englisch)",
+        "url": "https://press.spglobal.com/2026-12-04-cheniere-energy-and-roivant-sciences-set-to-join-s-p-500-others-to-join-s-p-midcap-400-and-s-p-smallcap-600"
+      }
+    },
+    {
+      "datum": "2026-12-17",
+      "satz": "Die EZB, die Notenbank für den Euro, hat ihren Zins von 2,5 auf 2,75 Prozent erhöht. Er gilt seit dem 23. Dezember.",
+      "fuer": [
+        "a-dax",
+        "a-multi",
+        "a-overnight"
+      ],
+      "quelle": {
+        "name": "Bundesbank",
+        "url": "https://www.bundesbank.de/de/aufgaben/themen/ezb-rat-hebt-leitzinsen-an-1019400"
+      }
+    },
+    {
+      "datum": "2026-12-17",
+      "satz": "Nach schwachen Wochen erholten sich die US-Börsen. Der S&P 500 stieg an diesem Tag um 3,2 Prozent.",
+      "fuer": [
+        "a-world",
+        "a-sp500"
+      ],
+      "quelle": {
+        "name": "ARIVA",
+        "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-stimmung-fuer-techwerte-12245584"
+      }
+    },
+    {
+      "datum": "2026-12-17",
+      "satz": "Die Aktie stieg an einem Tag um knapp 12 Prozent. In den zweieinhalb Monaten davor hatte sie etwa die Hälfte verloren.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "ARIVA",
+        "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-stimmung-fuer-techwerte-12245584"
+      }
+    },
+    {
+      "datum": "2026-12-15",
+      "satz": "Nvidia liefert laut einem Bericht mehrere Chips vorerst nicht mehr nach China. Die Gründe sind nicht bekannt.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "CNBC (Englisch)",
+        "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+      }
+    },
+    {
+      "datum": "2026-12-09",
+      "satz": "Der ETF hat seine Dividende ausgezahlt. Das macht er alle drei Monate.",
+      "fuer": [
+        "a-dividende"
+      ],
+      "quelle": {
+        "name": "Stock-World",
+        "url": "https://www.stock-world.de/vaneck-dividend-leaders-etf-ex-tag-heute-zahlung-am-9-dezember/"
+      }
+    },
+    {
+      "datum": "2026-12-09",
+      "satz": "Die US-Notenbank hat ihren Zins leicht erhöht, zum zweiten Mal im Jahr 2026.",
+      "fuer": [
+        "a-world",
+        "a-sp500",
+        "a-multi"
+      ],
+      "quelle": {
+        "name": "Virginia Business (Englisch)",
+        "url": "https://virginiabusiness.com/sp-500-finishes-about-flat-after-fed-raises-rates-flags-more-hikes/"
+      }
+    },
+    {
+      "datum": "2026-12-03",
+      "satz": "Im DAX bleiben dieselben 40 Firmen. Das ergab die Prüfung im Dezember.",
+      "fuer": [
+        "a-dax"
+      ],
+      "quelle": {
+        "name": "MS Aktuell",
+        "url": "https://ms-aktuell.de/welt/dax-lufthansa-aufstieg-04-12-2026/"
+      }
+    },
+    {
+      "datum": "2026-11-30",
+      "satz": "Der DAX verlor im November rund 1,8 Prozent. Mitte des Monats hatte er noch einen Rekord erreicht.",
+      "fuer": [
+        "a-dax"
+      ],
+      "quelle": {
+        "name": "MS Aktuell",
+        "url": "https://ms-aktuell.de/welt/dax-november-30-11-2026/"
+      }
+    },
+    {
+      "datum": "2026-11-30",
+      "satz": "Der MSCI World wurde überprüft. Neu dabei sind zum Beispiel Moderna aus den USA und Aritzia aus Kanada.",
+      "fuer": [
+        "a-world"
+      ],
+      "quelle": {
+        "name": "MSCI bei Morningstar (Englisch)",
+        "url": "https://www.morningstar.com/news/business-wire/20261111852068/msci-equity-indexes-november-2026-index-review"
+      }
+    },
+    {
+      "datum": "2026-11-23",
+      "satz": "Jensen Huang ist wieder Chef von Nvidia. Am 12. November war er zurückgetreten.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "Nvidia (Englisch)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+      }
+    },
+    {
+      "datum": "2026-11-20",
+      "satz": "Die US-Börsen fielen an diesem Tag stark, der S&P 500 um 3,7 Prozent. Vor allem Technikfirmen verloren.",
+      "fuer": [
+        "a-world",
+        "a-sp500"
+      ],
+      "quelle": {
+        "name": "trend",
+        "url": "https://www.trend.at/news/us-borsen-schliessen-tiefrot-nasdaq-100-an-techborse"
+      }
+    }
+  ],
   "wissen": {
     "sturm": {
       "id": "w-sturm",

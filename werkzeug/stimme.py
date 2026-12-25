@@ -42,6 +42,7 @@ def texte():
         T.append(f"{TAGE[dt.date.fromisoformat(t['datum']).weekday()]}, {datum(t['datum'])}" + (f", {t['uhrzeit']}" if t.get('uhrzeit') else '') + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
     for g in d.get('geaendert') or []: T += [g['vorher'], g['jetzt'], g['warum']]
     for a in d['anlagen']: T += [a[k] for k in ('titel', 'zeile', 'was', 'achten')]
+    for e in d.get('rueckblick') or []: T += [e['satz'], datum(e['datum'])]
     s, o = d['wissen']['sturm'], d['wissen']['ausblick']; T += [s['titel'], s['einleitung'], s['schluss'], o['titel'], o['einleitung'], o['fuerDich']] + o['dafuer'] + o['dagegen'] + (s.get('fragen') or [])
     for r in s['regeln']: T += [r['titel'], r['text']]
     for b in d.get('briefe') or []: T += [b['titel'], datum(b['datum']), b['gruss']] + b['absaetze']

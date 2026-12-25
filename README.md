@@ -13,6 +13,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
 | `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag unter Wissen und in der Lampe. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
+| `rueckblick` in `inhalt.json` | „Was war in den letzten Wochen?“ bei jeder Anlage. Je Eintrag `datum`, `satz`, `fuer` (ids der Anlagen) und `quelle`, neueste zuerst. Die App zeigt je Anlage die fünf neuesten, nichts älter als 60 Tage. Abends kommt höchstens dazu, was in ein paar Wochen noch wichtig ist. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
 | `fakten.json` | Fakt des Tages |
 | `tage.json` | Besondere Tage und die Sätze des Schneemanns |

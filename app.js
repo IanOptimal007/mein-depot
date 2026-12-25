@@ -482,6 +482,11 @@ const box = (t, x) => `<div class="block box"><h2>${t}</h2>${x}</div>`;
 const p = x => `<p>${esc(x)}</p>`;
 const quellen = q => q?.length ? `<div class="quellen">${q.length > 1 ? 'Quellen' : 'Quelle'}${q.map(x => /^https:\/\//.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>` : '').join('')}</div>` : '';
 
+/* Rückblick je Anlage aus inhalt.json: die fünf neuesten Einträge, nichts älter als 60 Tage. Gibt es keinen, fehlt der Kasten */
+function rueckblick(id) {
+  const l = (Array.isArray(D.rueckblick) ? D.rueckblick : []).filter(e => e.fuer.includes(id) && tag(D.stand) - tag(e.datum) < 61 * 864e5).sort((x, y) => tag(y.datum) - tag(x.datum)).slice(0, 5);
+  return l.length ? box('Was war in den letzten Wochen?', `<ul class="rueck">${l.map(e => `<li><b data-lies="${datum(e.datum)} ${tag(e.datum).getFullYear()}">${datumJahr(e.datum)}</b><span>${esc(e.satz)}</span><a href="${esc(e.quelle.url)}" target="_blank" rel="noopener noreferrer">Quelle: ${esc(e.quelle.name)}</a></li>`).join('')}</ul>`) : '';
+}
 const frag = x => `<button type="button" class="frag" data-thema="${esc(x)}">Frag Ian</button>`;
 
 function seite(id) {
@@ -501,7 +506,7 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
   const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);
