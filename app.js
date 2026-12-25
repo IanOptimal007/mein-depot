@@ -252,8 +252,8 @@ function gesehen(liste) {
 let zuletztNeu = [];                     // damit das Blatt beim Zurückgehen noch da ist
 function neuBlatt(l) {
   const art = n => sorte(n) ? `<p class="art">${sorte(n)}</p>` : '', knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>';
-  if (l.length === 1) return `<div class="tafel"><p class="art">${sorte(l[0]) || 'Neu für dich'}</p><h2 id="bl-titel" tabindex="-1">${esc(l[0].titel)}</h2><p>${esc(l[0].zeile)}</p>${Extra.knopf}<a class="fertig" href="#${esc(l[0].id)}">Ganze Nachricht lesen</a>${knoepfe}</div>`;
-  return `<div class="tafel"><p class="art">Neu für dich</p><h2 id="bl-titel" tabindex="-1">Das ist neu.</h2><div class="liste">${l.slice(0, 3).map(n => `<a class="karte" href="#${esc(n.id)}">${art(n)}<h3>${esc(n.titel)}</h3><p>${esc(n.zeile)}</p></a>`).join('')}</div>${l.length > 3 ? '<p class="leise">Alles Weitere steht auf der Startseite.</p>' : ''}${Extra.knopf}${knoepfe}</div>`;
+  if (l.length === 1) return `<div class="tafel"><p class="art">${sorte(l[0]) || 'Neu für dich'}</p><h2 id="bl-titel" tabindex="-1">${esc(l[0].titel)}</h2><p>${esc(l[0].zeile)}</p>${wirkung(l[0], 'p')}${Extra.knopf}<a class="fertig" href="#${esc(l[0].id)}">Ganze Nachricht lesen</a>${knoepfe}</div>`;
+  return `<div class="tafel"><p class="art">Neu für dich</p><h2 id="bl-titel" tabindex="-1">Das ist neu.</h2><div class="liste">${l.slice(0, 3).map(n => `<a class="karte" href="#${esc(n.id)}">${art(n)}<h3>${esc(n.titel)}</h3><p>${esc(n.zeile)}</p>${wirkung(n)}</a>`).join('')}</div>${l.length > 3 ? '<p class="leise">Alles Weitere steht auf der Startseite.</p>' : ''}${Extra.knopf}${knoepfe}</div>`;
 }
 /* Vom Blatt direkt zur Nachricht. Zurück führt dann auf die Startseite und nicht noch einmal auf das Blatt */
 $('blatt').addEventListener('click', e => {
@@ -400,7 +400,17 @@ addEventListener('scroll', rollt, { passive: true });
 $('detail').addEventListener('scroll', rollt, { passive: true });
 
 /* ---------- Bereiche ---------- */
-const karte = (e, extra = '') => `<a class="karte" href="#${esc(e.id)}"><div class="kopf"><h3>${esc(e.titel)}</h3>${extra}</div><p>${esc(e.zeile)}</p></a>`;
+/* Gut oder schlecht für ihre Anlage: steht bei jeder Nachricht zu ihren Anlagen auf der Karte und ganz oben auf der Seite */
+const WIRKUNG = {
+  gut: ['Eher gut', '<path d="M4 12.5l5 5L20 6.5"/>'],
+  schlecht: ['Eher schlecht', '<path d="M12 5v14M5.5 12.5L12 19l6.5-6.5"/>'],
+  gemischt: ['Gut und schlecht', '<path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/>'],
+  unklar: ['Noch unklar', '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.6v.1"/>']
+};
+const wirkungText = w => `${WIRKUNG[w.lage][0]} für ${w.fuer}`;
+const wirkung = (n, art = 'span') => WIRKUNG[n.wirkung?.lage] ? `<${art} class="wirkung ${n.wirkung.lage}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${WIRKUNG[n.wirkung.lage][1]}</svg></i>${esc(wirkungText(n.wirkung))}</${art}>` : '';
+const wirkungBox = n => WIRKUNG[n.wirkung?.lage] ? `<div class="block box deutung ${n.wirkung.lage}">${wirkung(n, 'h2')}<p>${esc(n.wirkung.satz)}</p><p class="klein">Das ist eine Einschätzung. Der Kurs kann sich trotzdem anders bewegen.</p></div>` : '';
+const karte = (e, extra = '') => `<a class="karte" href="#${esc(e.id)}"><div class="kopf"><h3>${esc(e.titel)}</h3>${extra}</div>${e.name ? `<p class="name">${esc(e.name)}</p>` : ''}<p>${esc(e.zeile)}</p>${wirkung(e)}</a>`;
 /* Prozente meinen immer den Markt, nie ihr eigenes Ergebnis. Einmal ausführlich unter Anlagen, kurz bei jeder Anlage mit Prozentzahl */
 const VERGLEICH = 'Das ist der Markt allgemein, nicht dein eigenes Plus oder Minus.';
 const soLiestDu = `<div class="vergleich"><h2>So liest du die Zahlen</h2><p>Die Prozente zeigen, was sich am Markt seit dem Handelstag davor geändert hat. Gilt ein anderer Zeitraum, steht er dabei.</p><p><b>Das ist nicht dein eigenes Plus oder Minus.</b> Das siehst du in deinem Depot. Dort zählt der Preis, zu dem du gekauft hast.</p></div>`;
@@ -416,7 +426,7 @@ function weg_(w) {
 
 /* Zum Beobachten: Themen aus beobachten.json. Eigene Datei, damit die abendliche Aktualisierung sie nicht anfasst */
 const themen = () => Array.isArray(Beob?.themen) ? Beob.themen : [];
-const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><p>Nur zum Anschauen. Das sind nicht deine eigenen Anlagen.</p><div class="liste">${themen().map(t => karte(t)).join('')}</div></section>` : '';
+const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><p>Nur zum Anschauen. Nichts davon hast du gekauft.</p><div class="liste">${themen().map(t => karte(t, marke(t.hintergrund ? 'Nur zum Wissen' : 'Gehört dir nicht'))).join('')}</div></section>` : '';
 /* Einschätzung je Thema aus inhalt.json, von der abendlichen Aktualisierung gepflegt. Der Hinweis darunter steht immer da */
 const einschaetzung = id => (D.einschaetzungen || []).find(x => x.thema === id);
 const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was heißt das für dich?</h2><span class="art">${esc(e.lage)}</span><p>${esc(e.fazit)}</p>${firmenListe([{ name: hintergrund ? 'Die gute Seite' : 'Das spricht dafür', was: e.dafuer }, { name: hintergrund ? 'Die schwierige Seite' : 'Das spricht dagegen', was: e.dagegen }, { name: 'Das könnte es ändern', was: e.wende }])}<p class="vorbehalt">Das ist eine Analyse und keine Kaufempfehlung. Es kann auch anders kommen. Sprich vor jedem Kauf mit Ian.</p><p class="klein">Stand: ${datumJahr(e.datum)}</p></div>` : '';
@@ -444,7 +454,7 @@ function zeichne() {
     ${anders}${k.filter(t => t !== gross).map(t => `<a class="karte" href="#${esc(t.id)}"><div class="kopf"><h3>${datumJahr(t.datum)}</h3>${hinweis(t)}</div><p>${esc(t.titel)}</p></a>`).join('')}`
     : '<p>Gerade steht nichts an.</p>'}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
 
-  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}${soLiestDu}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div>${beobachten()}<p class="stand">Stand: ${esc(D.standText)}</p>`;
+  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<section class="eigene" aria-label="Das gehört dir"><h2>Das gehört dir</h2><div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div></section>${soLiestDu}${beobachten()}<p class="stand">Stand: ${esc(D.standText)}</p>`;
 
   const w = D.wissen;
   $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}${Extra.jahreKarte() ? karte(Extra.jahreKarte()) : ''}</div>
@@ -499,7 +509,7 @@ function seite(id) {
   if (wt) return ['wissen', wt.titel, `<p class="wann" data-lies="Thema der Woche">Thema der Woche, ${datumJahr(wt.datum)}</p>` + block('Was war los?', wt.passiert) + box('Warum ist das wichtig?', p(wt.warum)) + box('Was kann daraus werden?', p(wt.folgen))
     + box('Was heißt das für dich?', p(wt.fuerDich)) + (wt.begriffe?.length ? box('Kurz erklärt', firmenListe(wt.begriffe)) : '') + quellen(wt.quellen) + frag(wt.titel)];
   const zumThema = n?.thema && themen().find(x => x.id === n.thema);
-  if (n) return [n.thema ? 'anlagen' : 'heute', n.titel, (n.thema ? `<p class="wann" data-lies="Zum Beobachten">Zum Beobachten, ${datumJahr(n.datum)}</p>` : '') + block('Was ist passiert?', n.passiert)
+  if (n) return [n.thema ? 'anlagen' : 'heute', n.titel, (n.thema ? `<p class="wann" data-lies="Zum Beobachten">Zum Beobachten, ${datumJahr(n.datum)}</p>` : '') + wirkungBox(n) + block('Was ist passiert?', n.passiert)
     + box('Was heißt das für dich?', p(n.fuerDich))
     + box('Wie geht es weiter?', `<span class="art">Steht fest</span>${p(n.fest)}<span class="art">Einschätzung</span>${p(n.einschaetzung)}`)
     + (zumThema ? `<a class="hinweis" href="#${esc(zumThema.id)}"><span>Mehr über ${esc(zumThema.titel)}</span></a>` : '') + quellen(n.quellen) + frag(n.titel)];
@@ -509,7 +519,7 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was) + (a.imDepot ? `<div class="imdepot"><b>So heißt das in deinem Depot</b><span>${esc(a.imDepot)}</span></div>` : '')) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
   const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);

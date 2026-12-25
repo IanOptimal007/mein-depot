@@ -34,6 +34,8 @@ def sprich(t):
 def texte():
     d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); T = json.load(open(os.path.join(W, 'werkzeug', 'fest.json'), encoding='utf-8'))
     for n in d['nachrichten'] + (d.get('beobachtet') or []): T += [n[k] for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')]
+    for w in (n.get('wirkung') for n in d['nachrichten']):
+        if w: T += [f"{ {'gut': 'Eher gut', 'schlecht': 'Eher schlecht', 'gemischt': 'Gut und schlecht', 'unklar': 'Noch unklar'}[w['lage']]} für {w['fuer']}", w['satz']]
     for e in d.get('einschaetzungen') or []: T += [e[k] for k in ('fazit', 'dafuer', 'dagegen', 'wende')]
     for w in d.get('wochenthemen') or []: T += [w[k] for k in ('titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich')] + [x for b in w.get('begriffe') or [] for x in (b['name'], b['was'])]
     for t in d['termine']:

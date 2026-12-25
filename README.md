@@ -21,6 +21,16 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 
 Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
+## Gut oder schlecht
+
+Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, unklar), `fuer` (welche ihrer Anlagen, passend nach „Eher gut für“) und `satz` (warum, höchstens 180 Zeichen). Sie steht auf der Karte, in der Lampe und ganz oben auf der Seite.
+
+- Sie soll ohne Vorwissen sofort verstehen, ob die Nachricht gut für ihre Anlage ist. Den Weg ganz ausschreiben: SpaceX kauft viele Chips, Nvidia nimmt viel Geld ein, ihr gehört ein Stück von Nvidia.
+- Die eigentliche Nachricht gehört in den `titel`, nicht erst in den Text.
+- Ehrlich bleiben: Ist es offen, `unklar`. Spricht viel auf beiden Seiten, `gemischt`. Nie einen steigenden Kurs versprechen, nie zum Kaufen oder Verkaufen raten.
+
+`name` und `imDepot` bei `anlagen` sind die Bezeichnungen aus ihrem Depot. Sie ändern sich nur, wenn Ian eine neue Anlage nennt.
+
 ## Prozentzahlen
 
 Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als am Vortag“. Gilt ein anderer Zeitraum, steht er dabei. Die Zahlen meinen immer den Markt, nie das eigene Plus oder Minus im Depot. Die Erklärung dazu steht fest in `app.js` (`soLiestDu`, `VERGLEICH`), `pruefen.py` meldet fehlende Vergleiche.

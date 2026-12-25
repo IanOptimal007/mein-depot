@@ -34,6 +34,12 @@ if d:
             if 'id' in felder: ids.append(e.get('id'))
             for f in felder:
                 if e.get(f) in (None, '', []) and not (f == 'quellen' and e.get('id') == 't-kauf'): fehler(f'{g}/{n}: "{f}" fehlt oder ist leer')
+    for n in d['nachrichten']:
+        w = n.get('wirkung') or {}; t = str(w.get('satz', ''))
+        if w.get('lage') not in ('gut', 'schlecht', 'gemischt', 'unklar') or not w.get('fuer') or not t or len(t) > 180 or len(w.get('fuer', '')) > 40: fehler(f'nachrichten/{n.get("id")}: wirkung fehlt oder passt nicht. Aufbau nach zeile: {{"lage": gut, schlecht, gemischt oder unklar, "fuer": "deine Nvidia-Aktie" oder "deine ETFs" (steht in der App nach "Eher gut für"), "satz": hoechstens 180 Zeichen, warum das fuer ihre Anlage gut oder schlecht ist, so einfach, dass sie es sofort versteht}}. Regeln stehen in README.md unter "Gut oder schlecht"')
+        if re.search(r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du', t, re.I): fehler(f'nachrichten/{n.get("id")}: wirkung.satz klingt nach Vorhersage oder Empfehlung')
+    for a in d['anlagen']:
+        if not a.get('name'): fehler(f'anlagen/{a.get("id")}: "name" fehlt, der Name aus ihrem Depot. Nie aendern')
     ids += [d['wissen'][x]['id'] for x in ('sturm', 'ausblick')]
     for i in {i for i in ids if ids.count(i) > 1}: fehler(f'id "{i}" kommt doppelt vor')
     if d['tageslage'] not in ('ruhig', 'bewegt'): fehler('tageslage muss ruhig oder bewegt sein')
@@ -129,6 +135,9 @@ if d:
         if sum(nach(alt, 'beobachtet').get(i) != n for i, n in nach(d, 'beobachtet').items()) > 1: fehler('beobachtet: hoechstens eine neue Nachricht am Tag')
         for i in nach(alt, 'anlagen'):
             if i not in nach(d, 'anlagen'): fehler(f'Anlage {i} fehlt')
+        for i, a in nach(d, 'anlagen').items():
+            if i not in nach(alt, 'anlagen'): fehler(f'Anlage {i} ist neu. Ihre Anlagen aendert nur Ian')
+            elif any(nach(alt, 'anlagen')[i].get(f, a.get(f)) != a.get(f) for f in ('titel', 'name', 'imDepot')): fehler(f'Anlage {i}: titel, name oder imDepot wurde veraendert')
         if alt.get('rueckblick') and sum(e not in alt['rueckblick'] for e in rb) > 2: fehler('rueckblick: hoechstens zwei neue Eintraege am Tag')
         neu = {e['datum']: e for e in tb}
         for e in (alt.get('tagebuch') or [])[:250]:

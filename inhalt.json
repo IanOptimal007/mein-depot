@@ -10,9 +10,54 @@
   },
   "nachrichten": [
     {
+      "id": "n-note",
+      "titel": "SpaceX will sehr viele Nvidia-Chips kaufen",
+      "zeile": "Es geht um rund 250 Milliarden Dollar. Bestätigt ist es noch nicht.",
+      "wirkung": {
+        "lage": "gut",
+        "fuer": "deine Nvidia-Aktie",
+        "satz": "Kauft SpaceX so viele Chips, nimmt Nvidia sehr viel Geld ein. Dir gehört ein kleines Stück von Nvidia. Verdient die Firma mehr, ist das gut für dich."
+      },
+      "passiert": "SpaceX ist die Raketenfirma von Elon Musk. Laut der New York Times will sie im Jahr 2027 für rund 250 Milliarden Dollar Chips bei Nvidia kaufen. Das wäre ungefähr ein Drittel von allem, was Nvidia in dem Jahr voraussichtlich verkauft. SpaceX braucht die Chips für künstliche Intelligenz.",
+      "fuerDich": "Du besitzt Nvidia-Aktien. Deshalb ist es gut für dich, wenn Nvidia viel verkauft. Die Aktie schloss am 23. Dezember, dem Tag des Berichts, 4,4 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Du musst nichts tun.",
+      "fest": "Weder Nvidia noch SpaceX haben die Summe bestätigt. Am 22. Dezember hat die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Note sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann. AA- ist weiter eine sehr gute Note. Der Ausblick ist aber negativ, sie könnte also noch einmal sinken.",
+      "einschaetzung": "Es gibt auch einen Haken: Nvidia würde stark von einem einzigen Kunden abhängen. Laut dem Bericht bekommt SpaceX außerdem hohe Rabatte. Kauft SpaceX am Ende weniger, würde Nvidia das deutlich merken.",
+      "quellen": [
+        {
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-reportedly-plans-buy-250-022911923.html"
+        },
+        {
+          "name": "onvista",
+          "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
+        },
+        {
+          "name": "The Next Web (Englisch)",
+          "url": "https://thenextweb.com/news/nvidia-spacex-rebates-discounts-musk-huang-nyt"
+        },
+        {
+          "name": "onvista",
+          "url": "https://www.onvista.de/news/2026/12-23-s-p-senkt-bonitaetsnote-fuer-nvidia-sorgen-ueber-unternehmensfuehrung-0-20-26596247"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026"
+        },
+        {
+          "name": "Stock Analysis, Rekord im Oktober (Englisch)",
+          "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/"
+        }
+      ]
+    },
+    {
       "id": "n-chips",
       "titel": "Trump will unterschreiben",
       "zeile": "Es geht um das Chip-Gesetz. China droht mit einer Antwort.",
+      "wirkung": {
+        "lage": "schlecht",
+        "fuer": "deine Nvidia-Aktie",
+        "satz": "Mit dem Gesetz könnte Nvidia weniger Chips nach China verkaufen. Weniger Verkäufe sind schlecht für die Firma, an der du beteiligt bist."
+      },
       "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. China droht mit Gegenmaßnahmen, hat aber keine genannt.",
       "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem 0,7 Prozent höher als am Vortag. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Am Abend des 24. Dezember war noch keine Unterschrift gemeldet. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berechnungen der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
@@ -52,6 +97,11 @@
       "id": "n-china",
       "titel": "Handelsfrieden verlängert",
       "zeile": "Die USA und China gewinnen ein halbes Jahr.",
+      "wirkung": {
+        "lage": "gut",
+        "fuer": "fast alle deine Anlagen",
+        "satz": "Ohne hohe Zölle können Firmen leichter in andere Länder verkaufen. Das hilft Nvidia und den Firmen in deinen ETFs."
+      },
       "passiert": "Die USA und China verzichten weiter auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern. Das gab die US-Regierung am 23. Dezember bekannt. Die Pause sollte am 10. Januar enden. Jetzt gilt sie bis zum 10. Juli 2027.",
       "fuerDich": "Das ist eine gute Nachricht für fast alle deine Anlagen. Viele Firmen in deinen ETFs verkaufen in die ganze Welt und können jetzt besser planen.",
       "fest": "Das neue Enddatum ist der 10. Juli 2027. Auch China lockert weiter seine Ausfuhrregeln für seltene Erden. Das sind Rohstoffe, die viele Fabriken brauchen.",
@@ -75,6 +125,11 @@
       "id": "n-dax",
       "titel": "Die Woche endet im Plus",
       "zeile": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
+      "wirkung": {
+        "lage": "gut",
+        "fuer": "deine ETFs",
+        "satz": "Die Kurse der Firmen in deinen ETFs sind gestiegen. Dann steigen auch deine ETFs."
+      },
       "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
       "fest": "Am 25. Dezember bleiben beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
@@ -103,58 +158,16 @@
       ]
     },
     {
-      "id": "n-note",
-      "titel": "Nvidia nach dem Auf und Ab",
-      "zeile": "Nur der Rückgang vom 22. Dezember ist aufgeholt.",
-      "passiert": "Am 22. Dezember schloss Nvidia 4,6 Prozent tiefer als am Vortag. Am 23. Dezember waren es 4,4 Prozent mehr als am Vortag und am 24. Dezember noch einmal 0,7 Prozent mehr. Laut einem Zeitungsbericht will die Firma SpaceX im Jahr 2027 sehr viele Chips bei Nvidia kaufen. Es geht um rund 250 Milliarden Dollar. Am 22. Dezember hatte die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Kreditnote sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann.",
-      "fuerDich": "Aufgeholt ist nur der Rückgang vom 22. Dezember. Die Aktie steht noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober und rund ein Viertel tiefer als zu Beginn des Jahres. Du siehst daran, wie stark eine einzelne Aktie schwanken kann. AA- ist weiterhin eine sehr gute Note.",
-      "fest": "Die Prüfer bemängeln die Führung und die internen Kontrollen. Behörden untersuchen, ob Nvidia die Exportregeln eingehalten hat. Bisher wurde laut Bericht kein Verstoß festgestellt. Der Ausblick der Prüfer ist negativ, eine weitere Senkung ist also möglich.",
-      "einschaetzung": "Der Auftrag von SpaceX ist nicht offiziell bestätigt. Er wäre ungefähr ein Drittel vom erwarteten Umsatz, also den gesamten Verkäufen. Das wäre viel Geschäft, aber auch viel Abhängigkeit von einem Kunden.",
-      "quellen": [
-        {
-          "name": "Kalkine (Englisch)",
-          "url": "https://kalkine.com/news/general-news/ai-stocks-rise-on-christmas-eve-anthropic-nasdaqant-and-nvidia-nasdaqnvda-close-higher"
-        },
-        {
-          "name": "AIStockWire (Englisch)",
-          "url": "https://aistockwire.com/blog/when-does-chip-export-bill-take-effect-nvidia-nvda-asml-december-2026"
-        },
-        {
-          "name": "onvista",
-          "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
-        },
-        {
-          "name": "The Next Web (Englisch)",
-          "url": "https://thenextweb.com/news/nvidia-spacex-rebates-discounts-musk-huang-nyt"
-        },
-        {
-          "name": "onvista",
-          "url": "https://www.onvista.de/news/2026/12-23-s-p-senkt-bonitaetsnote-fuer-nvidia-sorgen-ueber-unternehmensfuehrung-0-20-26596247"
-        },
-        {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026"
-        },
-        {
-          "name": "Taipei Times (Englisch)",
-          "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/24/2003869991"
-        },
-        {
-          "name": "Stock Analysis, Rekord im Oktober (Englisch)",
-          "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/"
-        },
-        {
-          "name": "aktiencheck, Nvidia seit Jahresbeginn",
-          "url": "https://aktiencheck.de/artikel/nvidia-aktie-wochenbilanz"
-        }
-      ]
-    },
-    {
       "id": "n-usa",
       "titel": "Preise in den USA",
       "zeile": "Sie steigen noch zu schnell.",
+      "wirkung": {
+        "lage": "schlecht",
+        "fuer": "deine Aktien und Anleihen",
+        "satz": "Steigen die Preise zu schnell, bleiben die Zinsen hoch. Das bremst oft die Kurse."
+      },
       "passiert": "In den USA waren die Preise im November 3,7 Prozent höher als ein Jahr davor. Ein zweites Maß, auf das die US-Notenbank besonders schaut, kam am 23. Dezember heraus: 3,8 Prozent. Ihr Ziel sind 2 Prozent. Deshalb hat sie am 9. Dezember die Zinsen erhöht, auf 4 bis 4,25 Prozent.",
-      "fuerDich": "Höhere Zinsen bremsen oft die Kurse von Aktien und Anleihen. Das kann alle deine ETFs betreffen. Für einen langen Plan ist so eine Phase normal.",
+      "fuerDich": "Höhere Zinsen bremsen oft die Kurse von Aktien und Anleihen. Das kann fast alle deine Anlagen betreffen. Für einen langen Plan ist so eine Phase normal.",
       "fest": "Am 13. Januar kommen neue Zahlen. Am 27. Januar entscheidet die Notenbank wieder.",
       "einschaetzung": "Viele an der Börse rechnen im Januar mit einer weiteren Erhöhung. Die Notenbanker selbst halten 2027 im Mittel zwei weitere Schritte für passend.",
       "quellen": [
@@ -711,10 +724,11 @@
     {
       "id": "a-nvidia",
       "titel": "Nvidia",
+      "name": "Einzelne Aktie",
       "vielLos": true,
       "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag. Der Rückgang vom 22. Dezember ist aufgeholt.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
-      "achten": "Trump will das Chip-Gesetz unterschreiben. Wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
+      "achten": "Kommt der große Auftrag von SpaceX wirklich? Trump will das Chip-Gesetz unterschreiben. Wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
         {
           "name": "Kalkine (Englisch)",
@@ -749,6 +763,8 @@
     {
       "id": "a-world",
       "titel": "MSCI World",
+      "name": "iShares Core MSCI World",
+      "imDepot": "ISHSIII-CORE MSCI WLD DLA",
       "zeile": "Nichts Eigenes. Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
@@ -770,6 +786,8 @@
     {
       "id": "a-sp500",
       "titel": "S&P 500",
+      "name": "iShares Core S&P 500",
+      "imDepot": "ISHSVII-CORE S+P500 DLACC",
       "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
       "achten": "Am 24. Dezember stand er 1,8 Prozent höher als am Ende der Vorwoche. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
@@ -787,6 +805,8 @@
     {
       "id": "a-dax",
       "titel": "DAX",
+      "name": "Xtrackers DAX",
+      "imDepot": "XTR.DAX 1C",
       "zeile": "Am 23. Dezember 1,4 Prozent höher als am Vortag. Nach der Weihnachtspause geht es am 28. Dezember weiter.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
       "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
@@ -812,6 +832,8 @@
     {
       "id": "a-multi",
       "titel": "Multi-Asset",
+      "name": "Amundi Multi-Asset Portfolio",
+      "imDepot": "AMU.MU.AS.PTF U.ETF DIST",
       "zeile": "Nichts Eigenes gefunden. Höhere Zinsen bremsen eher die Anleihen.",
       "was": "Eine fertige Mischung: vor allem Aktien aus aller Welt, dazu Anleihen und einige Rohstoffe. Eine Anleihe ist Geld, das man einem Staat oder einer Firma leiht. Einmal im Jahr wird die Mischung wieder geradegerückt.",
       "achten": "Steigen die Zinsen, fallen meist die Kurse der Anleihen. Dafür bringen neue Anleihen später mehr Zinsen.",
@@ -825,6 +847,8 @@
     {
       "id": "a-dividende",
       "titel": "Dividenden-ETF",
+      "name": "VanEck Dividend Leaders",
+      "imDepot": "VANECK MSTR.DM DIV.UC.ETF",
       "zeile": "Nichts Neues. Zuletzt zahlte er Anfang Dezember aus.",
       "was": "Ein ETF von VanEck mit 100 Firmen aus Industrieländern, die viel Dividende zahlen. Dividende ist der Teil vom Gewinn, den eine Firma an ihre Besitzer auszahlt. Der ETF zahlt vier Mal im Jahr aus, zuletzt Anfang Dezember.",
       "achten": "Banken, Energie und Versicherungen haben hier viel Gewicht. Geht es ihnen schlecht, merkst du es hier stärker.",
@@ -842,6 +866,8 @@
     {
       "id": "a-overnight",
       "titel": "Overnight Return",
+      "name": "Amundi Smart Overnight Return",
+      "imDepot": "MUL-AM.SM.OVERN.RET.UEACC",
       "zeile": "Der höhere Zins in Europa gilt seit dem 23. Dezember.",
       "was": "Ein Parkplatz für Geld. Er folgt einem sehr kurzen Zins, zu dem sich Banken über Nacht Geld leihen. Er schwankt kaum.",
       "achten": "Er bringt nur so viel, wie die Zinsen hergeben. Der höhere Zins der EZB hilft ihm. Am 4. Februar entscheidet sie wieder. Er ist kein Bankkonto und hat keine Einlagensicherung.",
@@ -871,6 +897,17 @@
       "quelle": {
         "name": "CBS News (Englisch)",
         "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+      }
+    },
+    {
+      "datum": "2026-12-23",
+      "satz": "Laut New York Times will SpaceX 2027 für rund 250 Milliarden Dollar Chips bei Nvidia kaufen. Bestätigt ist das nicht.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "Yahoo Finance (Englisch)",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-reportedly-plans-buy-250-022911923.html"
       }
     },
     {
