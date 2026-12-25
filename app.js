@@ -401,6 +401,9 @@ $('detail').addEventListener('scroll', rollt, { passive: true });
 
 /* ---------- Bereiche ---------- */
 const karte = (e, extra = '') => `<a class="karte" href="#${esc(e.id)}"><div class="kopf"><h3>${esc(e.titel)}</h3>${extra}</div><p>${esc(e.zeile)}</p></a>`;
+/* Prozente meinen immer den Markt, nie ihr eigenes Ergebnis. Einmal ausführlich unter Anlagen, kurz bei jeder Anlage mit Prozentzahl */
+const VERGLEICH = 'Das ist der Markt allgemein, nicht dein eigenes Plus oder Minus.';
+const soLiestDu = `<div class="vergleich"><h2>So liest du die Zahlen</h2><p>Die Prozente zeigen, was sich am Markt seit dem Handelstag davor geändert hat. Gilt ein anderer Zeitraum, steht er dabei.</p><p><b>Das ist nicht dein eigenes Plus oder Minus.</b> Das siehst du in deinem Depot. Dort zählt der Preis, zu dem du gekauft hast.</p></div>`;
 const marke = t => `<span class="marke">${t}</span>`;
 
 /* Dein Weg: Stationen und Prozentwert stehen in inhalt.json. Ohne bestätigten Wert (null) erscheint keine Zahl */
@@ -441,7 +444,7 @@ function zeichne() {
     ${anders}${k.filter(t => t !== gross).map(t => `<a class="karte" href="#${esc(t.id)}"><div class="kopf"><h3>${datumJahr(t.datum)}</h3>${hinweis(t)}</div><p>${esc(t.titel)}</p></a>`).join('')}`
     : '<p>Gerade steht nichts an.</p>'}</div><p class="stand">Stand: ${esc(D.standText)}</p>`;
 
-  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div>${beobachten()}<p class="stand">Stand: ${esc(D.standText)}</p>`;
+  $('v-anlagen').innerHTML = `${band()}<h1>Deine Anlagen.</h1>${weg_(D.weg)}${soLiestDu}<div class="liste">${D.anlagen.map(a => karte(a, a.vielLos && !alt() ? marke('Viel los') : '')).join('')}</div>${beobachten()}<p class="stand">Stand: ${esc(D.standText)}</p>`;
 
   const w = D.wissen;
   $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}${Extra.jahreKarte() ? karte(Extra.jahreKarte()) : ''}</div>
@@ -506,7 +509,7 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was)) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
   const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);

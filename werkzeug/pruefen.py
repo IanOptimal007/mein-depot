@@ -116,6 +116,10 @@ if d:
         if 'Mein Depot' in t: fehler(f'{p}: die App heisst "Mein Tal"')
         if re.search(r'\bDE\d{2}\s?\d{4}|\bIBAN\b|Depotnummer|Kontonummer', t): fehler(f'{p}: Kontodaten')
         if re.match(r'(nachrichten|beobachtet|einschaetzungen|wochenthemen|anlagen|rueckblick|tagebuch|briefe)', p) and re.search(r'\b(gestern|vorgestern|heute früh|am (Montag|Dienstag|Mittwoch|Donnerstag|Freitag))\b', t, re.I): hinweis(f'{p}: lieber ein genaues Datum: "{t[:70]}"')
+    # Jede Kursbewegung nennt ihren Vergleich, sonst haelt sie die Zahl fuer ihr eigenes Plus oder Minus
+    kurz = [('heute.text', h.get('text', ''))] + [(f'{g}/{e.get("id") or e.get("datum")}.{f}', e.get(f, '')) for g, felder in (('nachrichten', ('zeile', 'passiert', 'fuerDich')), ('beobachtet', ('zeile', 'passiert')), ('anlagen', ('zeile', 'achten'))) for e in d.get(g) or [] for f in felder] + [(f'tagebuch/{e.get("datum")}', e.get('satz', '')) for e in tb[:1]]
+    for p, t in kurz:
+        if re.search(r'Prozent im (Plus|Minus)|(Plus|Minus) von [\d,]+ Prozent|\b(stieg|stiegen|gestiegen|fiel|fielen|gefallen|gewann|gewannen|verlor|verloren)\b[^.]*\d Prozent|\d Prozent (gestiegen|gefallen|gewonnen|verloren)', t) and not re.search(r'Vortag|Vorwoche|Handelstag davor|\b(als|seit|seitdem|zu Beginn|im Jahr|im (Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))\b', t, re.I): fehler(f'{p}: womit wird verglichen? Zum Beispiel "0,7 Prozent höher als am Vortag": "{t[:70]}"')
     if alt:
         def nach(x, g): return {e['id']: e for e in x.get(g, [])}
         if d['weg'] != alt['weg']: fehler('weg wurde veraendert')

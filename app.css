@@ -359,3 +359,5 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .box p+.beob{margin-top:12px}.beob li span{display:block}.beob .zahlen{margin-top:2px;color:var(--petrol)}
 
 .box .vorbehalt{margin-top:16px;padding:14px 16px;border-radius:16px;background:#fff;font-weight:500;color:var(--petrol)}.box .klein{margin-top:12px}
+.vergleich{margin:0 0 14px;padding:20px 22px;border-radius:26px;background:linear-gradient(180deg,#fff,#f7f9fa);box-shadow:inset 0 0 0 1px var(--linie),0 10px 24px -16px rgba(23,50,61,.35)}.vergleich h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.012em;font-weight:600}.vergleich p{margin-top:6px}.vergleich b{font-weight:600;color:var(--petrol)}
+.vergleich.kurz{margin:16px 0 0;padding:14px 16px;border-radius:16px;font-weight:500;color:var(--petrol)}.vergleich.kurz+.box{margin-top:18px}

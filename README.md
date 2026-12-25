@@ -21,6 +21,10 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 
 Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
+## Prozentzahlen
+
+Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als am Vortag“. Gilt ein anderer Zeitraum, steht er dabei. Die Zahlen meinen immer den Markt, nie das eigene Plus oder Minus im Depot. Die Erklärung dazu steht fest in `app.js` (`soLiestDu`, `VERGLEICH`), `pruefen.py` meldet fehlende Vergleiche.
+
 ## Lampe
 
 Die Glühbirne hat einen dezenten goldenen Schein, solange es Nachrichten gibt, die auf diesem Gerät noch nicht gesehen wurden (`#neu`). Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Nach dem Lesen wird sie ruhig und zeigt wieder den Fakt des Tages (`#fakt`). Beim Feuerwerk bleibt sie ruhig, bei reduzierter Bewegung steht der Schein still.

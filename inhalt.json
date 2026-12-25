@@ -5,7 +5,7 @@
   "heute": {
     "ueberschrift": "Ruhige Weihnachten.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 24. Dezember sind die US-Börsen noch einmal gestiegen. Trump will das neue Chip-Gesetz unterschreiben, und China droht mit einer Antwort.",
+    "text": "Am 24. Dezember schloss der S&P 500 in den USA 0,7 Prozent höher als am Vortag. Trump will das neue Chip-Gesetz unterschreiben, und China droht mit einer Antwort.",
     "hinweis": null
   },
   "nachrichten": [
@@ -14,7 +14,7 @@
       "titel": "Trump will unterschreiben",
       "zeile": "Es geht um das Chip-Gesetz. China droht mit einer Antwort.",
       "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. China droht mit Gegenmaßnahmen, hat aber keine genannt.",
-      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem leicht im Plus. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
+      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem 0,7 Prozent höher als am Vortag. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Am Abend des 24. Dezember war noch keine Unterschrift gemeldet. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berechnungen der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
       "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Trump selbst sagt, das Gesetz könne viele Probleme machen. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
       "quellen": [
@@ -74,8 +74,8 @@
     {
       "id": "n-dax",
       "titel": "Die Woche endet im Plus",
-      "zeile": "Der S&P 500 stieg am 24. Dezember um 0,7 Prozent.",
-      "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 gewann dabei 0,7 Prozent. In der ganzen Woche waren es 1,8 Prozent. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX war am 23. Dezember um 1,4 Prozent gestiegen, das war sein fünfter Gewinntag in Folge.",
+      "zeile": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
+      "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
       "fest": "Am 25. Dezember bleiben beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
@@ -104,10 +104,10 @@
     },
     {
       "id": "n-note",
-      "titel": "Nvidia hat aufgeholt",
-      "zeile": "Der Rückgang vom 22. Dezember ist wettgemacht.",
-      "passiert": "Am 22. Dezember fiel Nvidia um 4,6 Prozent. Am 23. Dezember stieg es um 4,4 Prozent und am 24. Dezember noch einmal um 0,7 Prozent. Laut einem Zeitungsbericht will die Firma SpaceX im Jahr 2027 sehr viele Chips bei Nvidia kaufen. Es geht um rund 250 Milliarden Dollar. Am 22. Dezember hatte die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Kreditnote sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann.",
-      "fuerDich": "Der Rückgang ist aufgeholt. Du siehst daran, wie stark eine einzelne Aktie in wenigen Tagen schwanken kann. AA- ist weiterhin eine sehr gute Note.",
+      "titel": "Nvidia nach dem Auf und Ab",
+      "zeile": "Nur der Rückgang vom 22. Dezember ist aufgeholt.",
+      "passiert": "Am 22. Dezember schloss Nvidia 4,6 Prozent tiefer als am Vortag. Am 23. Dezember waren es 4,4 Prozent mehr als am Vortag und am 24. Dezember noch einmal 0,7 Prozent mehr. Laut einem Zeitungsbericht will die Firma SpaceX im Jahr 2027 sehr viele Chips bei Nvidia kaufen. Es geht um rund 250 Milliarden Dollar. Am 22. Dezember hatte die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Kreditnote sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann.",
+      "fuerDich": "Aufgeholt ist nur der Rückgang vom 22. Dezember. Die Aktie steht noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober und rund ein Viertel tiefer als zu Beginn des Jahres. Du siehst daran, wie stark eine einzelne Aktie schwanken kann. AA- ist weiterhin eine sehr gute Note.",
       "fest": "Die Prüfer bemängeln die Führung und die internen Kontrollen. Behörden untersuchen, ob Nvidia die Exportregeln eingehalten hat. Bisher wurde laut Bericht kein Verstoß festgestellt. Der Ausblick der Prüfer ist negativ, eine weitere Senkung ist also möglich.",
       "einschaetzung": "Der Auftrag von SpaceX ist nicht offiziell bestätigt. Er wäre ungefähr ein Drittel vom erwarteten Umsatz, also den gesamten Verkäufen. Das wäre viel Geschäft, aber auch viel Abhängigkeit von einem Kunden.",
       "quellen": [
@@ -138,6 +138,14 @@
         {
           "name": "Taipei Times (Englisch)",
           "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/24/2003869991"
+        },
+        {
+          "name": "Stock Analysis, Rekord im Oktober (Englisch)",
+          "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/"
+        },
+        {
+          "name": "aktiencheck, Nvidia seit Jahresbeginn",
+          "url": "https://aktiencheck.de/artikel/nvidia-aktie-wochenbilanz"
         }
       ]
     },
@@ -175,7 +183,7 @@
       "thema": "b-gold",
       "datum": "2026-12-24",
       "titel": "Gold ist dieses Jahr gefallen",
-      "zeile": "In Dollar sind es rund 16 Prozent weniger, in Euro rund 8 Prozent.",
+      "zeile": "Rund 16 Prozent weniger als zu Beginn des Jahres, in Euro rund 8 Prozent.",
       "passiert": "Eine Feinunze Gold, das sind rund 31 Gramm, kostete am 24. Dezember etwa 3.640 Dollar. Das sind etwa 16 Prozent weniger als zu Beginn des Jahres 2026. In Euro sind es nur rund 8 Prozent, weil der Dollar stärker geworden ist. Ende Januar war Gold noch so teuer wie nie zuvor, mit fast 5.600 Dollar. Seitdem ist der Preis in Dollar um rund 35 Prozent gefallen. Davor war er aber zwei Jahre lang stark gestiegen.",
       "fuerDich": "Für dich ändert sich fast nichts, denn du hast kein Gold gekauft. Nur in deinem Multi-Asset steckt ein winziger Anteil.",
       "fest": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht, auf 4 bis 4,25 Prozent. Auch der Dollar war zuletzt stark. Beides drückt oft auf den Goldpreis. Am 27. Januar entscheidet die Notenbank wieder.",
@@ -208,8 +216,8 @@
       "thema": "b-oel",
       "datum": "2026-12-23",
       "titel": "Öl wurde etwas billiger",
-      "zeile": "Der Preis fiel am 23. Dezember um mehr als 3 Prozent.",
-      "passiert": "Am 23. Dezember fiel der Ölpreis um mehr als 3 Prozent. Trump hatte einen sofortigen Angriff auf den Iran ausgeschlossen. Ein Fass Brent kostete am 24. Dezember rund 90 Dollar. Das ist trotzdem fast die Hälfte mehr als zu Beginn des Jahres.",
+      "zeile": "Am 23. Dezember kostete es 3,5 Prozent weniger als am Vortag.",
+      "passiert": "Am 23. Dezember kostete Öl 3,5 Prozent weniger als am Vortag. Trump hatte einen sofortigen Angriff auf den Iran ausgeschlossen. Ein Fass Brent kostete am 24. Dezember rund 90 Dollar. Das ist trotzdem fast die Hälfte mehr als zu Beginn des Jahres.",
       "fuerDich": "An deinen Anlagen merkst du davon wenig. Im Alltag spürst du den Ölpreis eher beim Tanken und Heizen.",
       "fest": "Seit Ende Februar gibt es Krieg im Iran. Ende März kostete ein Fass Öl zeitweise rund 120 Dollar. Durch die Meerenge von Hormus fährt normalerweise etwa ein Fünftel des Öls der Welt.",
       "einschaetzung": "Angriffe auf Tanker sorgen weiter für Unruhe. Einige Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Das würde den Preis eher drücken. Sicher ist das nicht.",
@@ -271,9 +279,9 @@
       "thema": "b-preise",
       "datum": "2026-12-10",
       "titel": "Preise steigen langsamer",
-      "zeile": "In Deutschland waren es im November 2,6 Prozent.",
+      "zeile": "Im November waren sie 2,6 Prozent höher als ein Jahr davor.",
       "passiert": "In Deutschland waren die Preise im November 2,6 Prozent höher als ein Jahr davor. Im Oktober waren es 2,8 Prozent, im September 3,3 Prozent. Das Statistische Bundesamt hat die Zahlen am 10. Dezember bestätigt.",
-      "fuerDich": "Lebensmittel kosteten im Schnitt nur 0,8 Prozent mehr. Eier waren aber 15,5 Prozent teurer. Butter und Milchprodukte waren zusammen 5,6 Prozent billiger.",
+      "fuerDich": "Lebensmittel kosteten im Schnitt nur 0,8 Prozent mehr als ein Jahr davor. Eier waren aber 15,5 Prozent teurer. Butter und Milchprodukte waren zusammen 5,6 Prozent billiger.",
       "fest": "Am stärksten stiegen die Preise für Energie, um 9,6 Prozent. Sprit kostete fast 20 Prozent mehr als ein Jahr davor. Strom war dagegen 3,9 Prozent billiger.",
       "einschaetzung": "Wie es weitergeht, hängt viel an Öl und Gas. Das kann niemand sicher vorhersagen.",
       "quellen": [
@@ -413,7 +421,7 @@
       "passiert": "Die USA wollen verhindern, dass China ihre stärksten Computerchips bekommt. Dafür hat das Parlament ein Gesetz beschlossen, im Abgeordnetenhaus mit 331 zu 0 Stimmen. So viel Einigkeit ist dort selten. Trump sagte am 24. Dezember, dass er unterschreiben will. Er findet aber selbst, dass das Gesetz viele Probleme machen kann.",
       "warum": "Mit diesen Chips lernt künstliche Intelligenz. Wer die besten hat, kommt schneller voran, auch beim Militär. Die stärksten Chips kommen von Nvidia. Laut Berichten sind trotz Verbot welche nach China gelangt. Deshalb sollen Firmen künftig nachverfolgen, wo ihre Chips landen.",
       "folgen": "Bestimmte starke Chips von Nvidia bleiben für China mindestens 18 Monate gesperrt. China droht mit Gegenmaßnahmen. Laut Reuters überlegt das Land, weniger seltene Erden zu liefern. Die braucht man zum Beispiel für Motoren und Handys. Gleichzeitig reden beide weiter: Ihre Pause bei den hohen Zöllen gilt jetzt bis zum 10. Juli 2027.",
-      "fuerDich": "Nvidia ist deine einzige einzelne Aktie und steckt auch in deinen ETFs. In dieser Woche fiel sie erst um 4,6 Prozent und holte das danach wieder auf. Solche Sprünge gehören bei einer einzelnen Aktie dazu. Du musst nichts tun.",
+      "fuerDich": "Nvidia ist deine einzige einzelne Aktie und steckt auch in deinen ETFs. Am 22. Dezember schloss sie 4,6 Prozent tiefer als am Vortag. Bis zum 24. Dezember hat sie das wieder aufgeholt. Solche Sprünge gehören bei einer einzelnen Aktie dazu. Du musst nichts tun.",
       "begriffe": [
         {
           "name": "Computerchip",
@@ -704,7 +712,7 @@
       "id": "a-nvidia",
       "titel": "Nvidia",
       "vielLos": true,
-      "zeile": "Am 24. Dezember 0,7 Prozent im Plus. Der Rückgang ist aufgeholt.",
+      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag. Der Rückgang vom 22. Dezember ist aufgeholt.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
       "achten": "Trump will das Chip-Gesetz unterschreiben. Wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
@@ -741,7 +749,7 @@
     {
       "id": "a-world",
       "titel": "MSCI World",
-      "zeile": "Nichts Eigenes. Die US-Börsen legten am 24. Dezember zu.",
+      "zeile": "Nichts Eigenes. Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -762,9 +770,9 @@
     {
       "id": "a-sp500",
       "titel": "S&P 500",
-      "zeile": "Am 24. Dezember 0,7 Prozent im Plus.",
+      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "In der Woche bis zum 24. Dezember steht ein Plus von 1,8 Prozent. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
+      "achten": "Am 24. Dezember stand er 1,8 Prozent höher als am Ende der Vorwoche. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
       "quellen": [
         {
           "name": "The Company Chronicle (Englisch)",
@@ -779,7 +787,7 @@
     {
       "id": "a-dax",
       "titel": "DAX",
-      "zeile": "Weihnachtspause. Am 28. Dezember geht es weiter.",
+      "zeile": "Am 23. Dezember 1,4 Prozent höher als am Vortag. Nach der Weihnachtspause geht es am 28. Dezember weiter.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
       "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
       "quellen": [
@@ -928,7 +936,7 @@
     },
     {
       "datum": "2026-12-17",
-      "satz": "Nach schwachen Wochen erholten sich die US-Börsen. Der S&P 500 stieg an diesem Tag um 3,2 Prozent.",
+      "satz": "Nach schwachen Wochen erholten sich die US-Börsen. Der S&P 500 schloss 3,2 Prozent höher als am Vortag.",
       "fuer": [
         "a-world",
         "a-sp500"
@@ -940,7 +948,7 @@
     },
     {
       "datum": "2026-12-17",
-      "satz": "Die Aktie stieg an einem Tag um knapp 12 Prozent. In den zweieinhalb Monaten davor hatte sie etwa die Hälfte verloren.",
+      "satz": "Die Aktie schloss knapp 12 Prozent höher als am Vortag. In den zweieinhalb Monaten davor hatte sie etwa die Hälfte verloren.",
       "fuer": [
         "a-nvidia"
       ],
@@ -1030,7 +1038,7 @@
     },
     {
       "datum": "2026-11-20",
-      "satz": "Die US-Börsen fielen an diesem Tag stark, der S&P 500 um 3,7 Prozent. Vor allem Technikfirmen verloren.",
+      "satz": "Die US-Börsen fielen stark. Der S&P 500 schloss 3,7 Prozent tiefer als am Vortag. Vor allem Technikfirmen verloren.",
       "fuer": [
         "a-world",
         "a-sp500"
@@ -1112,6 +1120,10 @@
       ]
     },
     "begriffe": [
+      {
+        "frage": "Warum zeigt mein Depot andere Zahlen?",
+        "antwort": "Dein Depot vergleicht mit dem Preis, zu dem du gekauft hast. Die App vergleicht mit dem Handelstag davor oder mit dem Zeitraum, der dabeisteht. Ein Beispiel: Du kaufst bei 100, jetzt steht der Kurs bei 95. Dann bist du 5 Prozent im Minus, auch wenn er seit dem Vortag gestiegen ist. Außerdem gelten Zahlen aus den USA meist in Dollar, dein Depot rechnet in Euro."
+      },
       {
         "frage": "Was ist ein ETF?",
         "antwort": "Ein Korb mit vielen Aktien oder Anleihen. Du kaufst einen Anteil am ganzen Korb. So hängst du nicht an einer einzigen Firma."
@@ -1234,17 +1246,17 @@
     {
       "datum": "2026-12-24",
       "lage": "ruhig",
-      "satz": "Kurzer Handel in den USA: Der S&P 500 stieg um 0,7 Prozent. Frankfurt hatte zu. Trump will das Chip-Gesetz unterschreiben."
+      "satz": "Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Frankfurt hatte zu. Trump will das Chip-Gesetz unterschreiben."
     },
     {
       "datum": "2026-12-23",
       "lage": "ruhig",
-      "satz": "Ein guter Tag vor dem Fest. Der DAX stieg um 1,4 Prozent, der S&P 500 um 0,8 Prozent."
+      "satz": "Ein guter Tag vor dem Fest. Der DAX schloss 1,4 Prozent höher als am Vortag, der S&P 500 0,8 Prozent höher."
     },
     {
       "datum": "2026-12-22",
       "lage": "ruhig",
-      "satz": "Nvidia fiel um 4,6 Prozent. Der DAX stieg trotzdem ein Stück."
+      "satz": "Nvidia schloss 4,6 Prozent tiefer als am Vortag. Der DAX schloss trotzdem 0,6 Prozent höher."
     }
   ]
 }
