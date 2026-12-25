@@ -266,7 +266,7 @@ function oeffneBlatt(art) {
   if (blatt) return;
   const { f } = faktHeute(), b = $('blatt'), brief = art === 'brief' && briefe()[0], neu = art === 'neu' && (neues().length ? neues() : zuletztNeu); blatt = art;
   b.getAnimations({ subtree: true }).forEach(a => a.cancel());
-  b.innerHTML = neu ? neuBlatt(neu) : brief ? `<div class="tafel papier"><p class="art">Ein Brief von ${esc(brief.von)}</p><h2 id="bl-titel" tabindex="-1">${esc(brief.titel)}</h2>${briefText(brief)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`
+  b.innerHTML = neu ? neuBlatt(neu) : brief ? `<div class="tafel papier"><p class="art">${brief.von === 'Dein Tal' ? 'Ein Brief aus deinem Tal' : `Ein Brief von ${esc(brief.von)}`}</p><h2 id="bl-titel" tabindex="-1">${esc(brief.titel)}</h2>${briefText(brief)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`
     : `<div class="tafel"><p class="art">Fakt des Tages</p><h2 id="bl-titel" tabindex="-1">${esc(f.titel)}</h2><p>${esc(f.text)}</p>
     <div class="mit"><h3>Was du daraus mitnimmst</h3><p>${esc(f.mitnehmen)}</p></div>${quelle(f.quelle)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`;
   b.hidden = false; hintergrund(true); $('nav').inert = true;
@@ -304,7 +304,7 @@ function zeichneFakten() {
 /* Stehen in inhalt.json unter "briefe", der neueste zuerst. Fehlt das Feld, bleibt der Kasten leer */
 const briefe = () => (Array.isArray(D?.briefe) ? D.briefe : []).filter(b => abstand(b.datum) <= 0); // der Sonntagsbrief ist schon freitags fertig
 const istBriefUngelesen = () => !!briefe()[0] && !(Speicher.lies('briefe') || []).includes(briefe()[0].id);
-const briefText = b => `<p class="leise">${datumJahr(b.datum)}</p>${(b.absaetze || []).map(x => `<p>${esc(x)}</p>`).join('')}<p class="gez">${esc(b.gruss)}</p>`;
+const briefText = b => `<p class="leise" data-lies="${datum(b.datum)} ${tag(b.datum).getFullYear()}">${datumJahr(b.datum)}</p>${(b.absaetze || []).map(x => `<p>${esc(x)}</p>`).join('')}<p class="gez">${esc(b.gruss)}</p>`;
 function briefGelesen(b) {
   Speicher.merke('briefe', [...(Speicher.lies('briefe') || []).filter(i => i !== b.id), b.id]);
   Leben.brief(istBriefUngelesen());
