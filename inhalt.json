@@ -1,11 +1,11 @@
 {
-  "stand": "2026-12-24",
-  "standText": "24. Dezember 2026, abends",
+  "stand": "2026-12-25",
+  "standText": "25. Dezember 2026, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Ruhige Weihnachten.",
+    "ueberschrift": "Weihnachtspause.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 24. Dezember schloss der S&P 500 in den USA 0,7 Prozent höher als am Vortag. Trump will das neue Chip-Gesetz unterschreiben, und China droht mit einer Antwort.",
+    "text": "Am 25. Dezember waren die Börsen in Frankfurt und New York zu. Am 28. Dezember geht es weiter. An deinen Anlagen gibt es nichts zu tun.",
     "hinweis": null
   },
   "nachrichten": [
@@ -58,11 +58,19 @@
         "fuer": "deine Nvidia-Aktie",
         "satz": "Mit dem Gesetz könnte Nvidia weniger Chips nach China verkaufen. Weniger Verkäufe sind schlecht für die Firma, an der du beteiligt bist."
       },
-      "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. China droht mit Gegenmaßnahmen, hat aber keine genannt.",
+      "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. Das chinesische Außenministerium drohte am selben Tag mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
       "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem 0,7 Prozent höher als am Vortag. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
-      "fest": "Am Abend des 24. Dezember war noch keine Unterschrift gemeldet. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berechnungen der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
+      "fest": "Bis zum 25. Dezember war keine Unterschrift sicher belegt. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berichten der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
       "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Trump selbst sagt, das Gesetz könne viele Probleme machen. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
       "quellen": [
+        {
+          "name": "Al Jazeera (Englisch)",
+          "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+        },
+        {
+          "name": "Al Jazeera, Antwort aus China (Englisch)",
+          "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill"
+        },
         {
           "name": "CBS News (Englisch)",
           "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
@@ -132,7 +140,7 @@
       },
       "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
-      "fest": "Am 25. Dezember bleiben beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
+      "fest": "Am 25. Dezember waren beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
       "quellen": [
         {
@@ -434,7 +442,7 @@
       "passiert": "Die USA wollen verhindern, dass China ihre stärksten Computerchips bekommt. Dafür hat das Parlament ein Gesetz beschlossen, im Abgeordnetenhaus mit 331 zu 0 Stimmen. So viel Einigkeit ist dort selten. Trump sagte am 24. Dezember, dass er unterschreiben will. Er findet aber selbst, dass das Gesetz viele Probleme machen kann.",
       "warum": "Mit diesen Chips lernt künstliche Intelligenz. Wer die besten hat, kommt schneller voran, auch beim Militär. Die stärksten Chips kommen von Nvidia. Laut Berichten sind trotz Verbot welche nach China gelangt. Deshalb sollen Firmen künftig nachverfolgen, wo ihre Chips landen.",
       "folgen": "Bestimmte starke Chips von Nvidia bleiben für China mindestens 18 Monate gesperrt. China droht mit Gegenmaßnahmen. Laut Reuters überlegt das Land, weniger seltene Erden zu liefern. Die braucht man zum Beispiel für Motoren und Handys. Gleichzeitig reden beide weiter: Ihre Pause bei den hohen Zöllen gilt jetzt bis zum 10. Juli 2027.",
-      "fuerDich": "Nvidia ist deine einzige einzelne Aktie und steckt auch in deinen ETFs. Am 22. Dezember schloss sie 4,6 Prozent tiefer als am Vortag. Bis zum 24. Dezember hat sie das wieder aufgeholt. Solche Sprünge gehören bei einer einzelnen Aktie dazu. Du musst nichts tun.",
+      "fuerDich": "Nvidia ist deine einzige einzelne Aktie und steckt auch in deinen ETFs. Am 22. Dezember schloss sie 4,6 Prozent tiefer als am Vortag. Am 24. Dezember stand sie wieder etwa so hoch wie davor, aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Solche Sprünge gehören bei einer einzelnen Aktie dazu. Du musst nichts tun.",
       "begriffe": [
         {
           "name": "Computerchip",
@@ -471,13 +479,40 @@
   ],
   "termine": [
     {
+      "id": "t-protokoll",
+      "datum": "2026-12-30",
+      "uhrzeit": "20:00 Uhr",
+      "titel": "Bericht der US-Notenbank",
+      "zeile": "Worüber hat sie im Dezember gesprochen?",
+      "heute": "Heute Abend zeigt die US-Notenbank, worüber sie im Dezember gesprochen hat.",
+      "worum": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht. Jetzt veröffentlicht sie das Protokoll dazu. Das ist eine Mitschrift der Sitzung. Neue Zinsen werden an diesem Tag nicht beschlossen.",
+      "gut": "Es steht nichts Überraschendes darin. Dann bleibt es meist ruhig.",
+      "wenigerGut": "Viele in der Notenbank wollen die Zinsen schnell weiter erhöhen. Das könnte Aktien und Anleihen bremsen.",
+      "betrifft": [
+        "S&P 500",
+        "MSCI World",
+        "Nvidia",
+        "Multi-Asset"
+      ],
+      "quellen": [
+        {
+          "name": "finanzen.at, Wochenvorschau",
+          "url": "https://www.finanzen.at/nachrichten/aktien/wochenvorschau-28-dezember-2026-bis-3-januar-2027-53-kw-1036851983"
+        },
+        {
+          "name": "Regards of Wall Street (Englisch)",
+          "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
+        }
+      ]
+    },
+    {
       "id": "t-chips",
       "datum": "2027-01-01",
       "unbestaetigt": true,
       "titel": "Frist für das Chip-Gesetz",
       "zeile": "Trump will unterschreiben, vielleicht schon früher.",
       "heute": "Heute endet wohl die Frist für das Chip-Gesetz.",
-      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump hat am 24. Dezember gesagt, dass er das Gesetz unterschreiben will. Einen Tag nannte er nicht. Mehrere Medien berechnen den 1. Januar als letzten Tag, eines nennt den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
+      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump hat am 24. Dezember gesagt, dass er das Gesetz unterschreiben will. Einen Tag nannte er nicht. Mehrere Medien nennen den 1. Januar als letzten Tag, eines den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
       "gut": "Es gibt Klarheit, und China antwortet zurückhaltend.",
       "wenigerGut": "China antwortet mit harten Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen. Dann können Chip-Aktien wie Nvidia stark schwanken.",
       "betrifft": [
@@ -486,6 +521,10 @@
         "MSCI World"
       ],
       "quellen": [
+        {
+          "name": "Al Jazeera (Englisch)",
+          "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+        },
         {
           "name": "CBS News (Englisch)",
           "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
@@ -726,7 +765,7 @@
       "titel": "Nvidia",
       "name": "Einzelne Aktie",
       "vielLos": true,
-      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag. Der Rückgang vom 22. Dezember ist aufgeholt.",
+      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
       "achten": "Kommt der große Auftrag von SpaceX wirklich? Trump will das Chip-Gesetz unterschreiben. Wie antwortet China? Was ergeben die Untersuchungen? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
@@ -757,6 +796,10 @@
         {
           "name": "Handelsblatt",
           "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
+        },
+        {
+          "name": "Stock Analysis, Rekord im Oktober (Englisch)",
+          "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/"
         }
       ]
     },
@@ -1265,6 +1308,18 @@
     ]
   },
   "briefe": [
+    {
+      "id": "brief-2026-12-27",
+      "von": "Dein Tal",
+      "datum": "2026-12-27",
+      "titel": "Eine kurze, gute Woche",
+      "absaetze": [
+        "Es war eine kurze Woche an der Börse, und sie lief gut. Der DAX stieg an allen drei Handelstagen. Der S&P 500 schloss am 24. Dezember 1,8 Prozent höher als am Ende der Vorwoche.",
+        "Geholfen hat der Handelsfrieden: Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle. Das ist gut für viele Firmen in deinen ETFs. Bei Nvidia ging es auf und ab. Trump sagte am 24. Dezember, dass er das strenge Chip-Gesetz unterschreiben will. SpaceX will laut einem Bericht sehr viele Chips kaufen, bestätigt ist das nicht.",
+        "Am 28. Dezember öffnen die Börsen wieder. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Am selben Abend zeigt die US-Notenbank, worüber sie im Dezember gesprochen hat. Um Silvester können Kurse stärker schwanken. Das ist normal. Komm gut ins neue Jahr!"
+      ],
+      "gruss": "Dein Tal"
+    },
     {
       "id": "brief-weihnachten-2026",
       "von": "Ian",
