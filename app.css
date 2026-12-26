@@ -384,3 +384,17 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .status .hinweis{margin-top:12px;justify-content:space-between;font-weight:600}.status .hinweis+.hinweis{margin-top:0;border-top:1px solid color-mix(in srgb,var(--ton) 18%,transparent)}
 .status.wichtig{--ton:#17323d;color:#fff;background:linear-gradient(180deg,#24505f,#17323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 30px -18px #17323d}
 .status.wichtig .stufe,.status.wichtig .hinweis{color:#fff}.status.wichtig h2+p{color:#d3dee2}.status.wichtig .stufe i{color:#17323d;background:linear-gradient(180deg,#fff,#d6e2e6)}.status.wichtig .hinweis+.hinweis{border-color:rgba(255,255,255,.2)}
+/* Was steht an, Zusammenhänge zum Aufklappen, Kettenreaktion */
+.anstehend a{position:relative;display:block;padding-right:26px;color:inherit;text-decoration:none}
+.anstehend a::after{content:"";position:absolute;top:50%;right:4px;width:9px;height:9px;margin-top:-5px;border:solid var(--petrol);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.anstehend p{color:var(--grau)}.anstehend .tag{display:flex;flex-wrap:wrap;gap:0 12px;font-size:.9375rem;font-weight:600;color:var(--petrol)}.anstehend .tag .marke{font-size:.9375rem;color:#8a5d12}.anstehend .was{font-weight:600;color:var(--ink)}
+.box p+p{margin-top:12px}.anstehend p+p{margin-top:0}
+.mehr-dazu{margin-top:14px;border-top:1px solid var(--linie)}.mehr-dazu+.mehr-dazu{margin-top:0}
+.mehr-dazu summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding-top:6px;font-weight:600;color:var(--petrol);cursor:pointer;list-style:none}.mehr-dazu summary::-webkit-details-marker{display:none}
+.mehr-dazu summary::after{content:"+";font-size:1.5rem;font-weight:400;line-height:1;transition:transform .3s var(--weich)}.mehr-dazu[open]>summary::after{transform:rotate(45deg)}
+.mehr-dazu ul{padding:6px 0 4px}.mehr-dazu .quellen{margin-top:0}.mehr-dazu.leise{margin-bottom:-12px}.mehr-dazu.leise summary{font-size:1rem;font-weight:500;color:var(--grau)}
+.kette{margin:14px 0 0;padding:0;list-style:none;counter-reset:schritt}
+.kette li{position:relative;padding:0 0 22px 50px;counter-increment:schritt}.box .kette li+li{margin:0;padding-top:0;border:0}.box .kette li:last-child{padding-bottom:0}
+.kette li::before{content:counter(schritt);position:absolute;z-index:1;top:-3px;left:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#3f7380,var(--petrol));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -5px var(--petrol)}
+.kette li:not(:last-child)::after{content:"";position:absolute;top:31px;bottom:3px;left:15.5px;width:3px;border-radius:3px;background:linear-gradient(180deg,#7fa0a9,#cfdade)}
+.kette span{display:block;margin-top:2px}

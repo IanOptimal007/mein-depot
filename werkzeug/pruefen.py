@@ -38,6 +38,21 @@ if d:
         w = n.get('wirkung') or {}; t = str(w.get('satz', ''))
         if w.get('lage') not in ('gut', 'schlecht', 'gemischt', 'unklar') or not w.get('fuer') or not t or len(t) > 180 or len(w.get('fuer', '')) > 40: fehler(f'nachrichten/{n.get("id")}: wirkung fehlt oder passt nicht. Aufbau nach zeile: {{"lage": gut, schlecht, gemischt oder unklar, "fuer": "deine Nvidia-Aktie" oder "deine ETFs" (steht in der App nach "Eher gut für"), "satz": hoechstens 180 Zeichen, warum das fuer ihre Anlage gut oder schlecht ist, so einfach, dass sie es sofort versteht}}. Regeln stehen in README.md unter "Gut oder schlecht"')
         if re.search(r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du', t, re.I): fehler(f'nachrichten/{n.get("id")}: wirkung.satz klingt nach Vorhersage oder Empfehlung')
+    ketten = 0
+    for n in d['nachrichten']:
+        w = f'nachrichten/{n.get("id")}'
+        if 'kette' not in n: fehler(f'{w}: "kette" fehlt. Aus dem schreiben, was fuer die Nachricht schon belegt ist, ohne zusaetzliche Suche. Meistens null. Nur bei einer wichtigen Nachricht mit echter Kettenreaktion, die bis zu ihren Anlagen fuehrt: Liste mit 3 bis 5 Schritten {{"was": hoechstens 40 Zeichen, "warum": ein bis drei kurze Saetze, hoechstens 170 Zeichen}}. Unsicheres mit "koennte". Regeln stehen in README.md unter "Kettenreaktion"'); continue
+        k = n['kette']
+        if k is None: continue
+        ketten += 1
+        if not isinstance(k, list) or not 3 <= len(k) <= 5: fehler(f'{w}: kette braucht 3 bis 5 Schritte oder null'); continue
+        for x in k:
+            if not isinstance(x, dict) or not x.get('was') or not x.get('warum') or len(x['was']) > 40 or len(x['warum']) > 170: fehler(f'{w}: Schritt der kette ohne was oder warum, oder zu lang (40 und 170 Zeichen)')
+            elif re.search(r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du', x['warum'], re.I): fehler(f'{w}: kette klingt nach Vorhersage oder Empfehlung')
+    if ketten > 2: fehler('kette: hoechstens zwei Nachrichten mit Kettenreaktion, sonst null')
+    namen = {a.get('titel') for a in d['anlagen']} | {'Alle deine ETFs', 'Nicht die Nvidia-Aktie'}
+    for t in d['termine']:
+        if set(t.get('betrifft') or []) - namen: fehler(f'termine/{t.get("id")}: betrifft kennt nur {sorted(namen)}. Danach steht der Termin bei ihren Anlagen unter "Was steht an?", die am staerksten betroffene zuerst')
     for a in d['anlagen']:
         if not a.get('name'): fehler(f'anlagen/{a.get("id")}: "name" fehlt, der Name aus ihrem Depot. Nie aendern')
     ids += [d['wissen'][x]['id'] for x in ('sturm', 'ausblick')]
@@ -161,6 +176,9 @@ if os.path.exists(os.path.join(W, 'drin.json')):
         su = sum(t[1] for t in a['teile'])
         if abs(su - 100) > .05: fehler(f'drin.json/{i}: zusammen {su:.2f} statt 100')
         if not a['quelle']['url'].startswith('https://') or not a.get('stand'): fehler(f'drin.json/{i}: Quelle oder Stand fehlt')
+    for i, z in (x or {}).get('zusammenhang', {}).items():
+        if i not in {a['id'] for a in (d or {}).get('anlagen', [])}: fehler(f'drin.json/zusammenhang: Anlage {i} gibt es nicht')
+        if not z.get('text') or not isinstance(z.get('mehr'), list) or not z.get('quellen') or any(not q['url'].startswith('https://') for q in z['quellen']): fehler(f'drin.json/zusammenhang/{i}: text, mehr oder Quellen mit https fehlen')
 if os.path.exists(os.path.join(W, 'jahre.json')):
     x = lade(os.path.join(W, 'jahre.json'))
     if x and (x['von'] != 1970 or x['von'] + len(x['jahre']) > dt.date.today().year or any(abs(v) > 60 for v in x['jahre'])): fehler('jahre.json: Anzahl oder Werte passen nicht')

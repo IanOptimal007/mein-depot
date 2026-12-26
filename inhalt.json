@@ -24,6 +24,7 @@
         "satz": "Kauft SpaceX so viele Chips, nimmt Nvidia sehr viel Geld ein. Dir gehört ein kleines Stück von Nvidia. Verdient die Firma mehr, ist das gut für dich."
       },
       "passiert": "SpaceX ist die Raketenfirma von Elon Musk. Laut der New York Times will sie im Jahr 2027 für rund 250 Milliarden Dollar Chips bei Nvidia kaufen. Das wäre ungefähr ein Drittel von allem, was Nvidia in dem Jahr voraussichtlich verkauft. SpaceX braucht die Chips für künstliche Intelligenz.",
+      "kette": null,
       "fuerDich": "Du besitzt Nvidia-Aktien. Deshalb ist es gut für dich, wenn Nvidia viel verkauft. Die Aktie schloss am 23. Dezember, dem Tag des Berichts, 4,4 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Du musst nichts tun.",
       "fest": "Weder Nvidia noch SpaceX haben die Summe bestätigt. Am 22. Dezember hat die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Note sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann. AA- ist weiter eine sehr gute Note. Der Ausblick ist aber negativ, sie könnte also noch einmal sinken.",
       "einschaetzung": "Es gibt auch einen Haken: Nvidia würde stark von einem einzigen Kunden abhängen. Laut dem Bericht bekommt SpaceX außerdem hohe Rabatte. Kauft SpaceX am Ende weniger, würde Nvidia das deutlich merken.",
@@ -64,6 +65,28 @@
         "satz": "Mit dem Gesetz könnte Nvidia weniger Chips nach China verkaufen. Weniger Verkäufe sind schlecht für die Firma, an der du beteiligt bist."
       },
       "passiert": "Trump hat am 24. Dezember gesagt, dass er das neue Chip-Gesetz unterschreiben will. Vorher hatte er das offengelassen. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. Das chinesische Außenministerium drohte am selben Tag mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
+      "kette": [
+        {
+          "was": "Das Chip-Gesetz",
+          "warum": "Die USA wollen starke Computerchips für künstliche Intelligenz von China fernhalten. Trump will das Gesetz unterschreiben."
+        },
+        {
+          "was": "Weniger Verkauf nach China",
+          "warum": "Gilt das Gesetz, könnte Nvidia dort weniger Chips verkaufen. Andere Chipfirmen trifft es auch."
+        },
+        {
+          "was": "Deine Nvidia-Aktie",
+          "warum": "Verkauft Nvidia weniger, verdient die Firma weniger. Dann kann der Kurs fallen. Hier würdest du es am stärksten spüren."
+        },
+        {
+          "was": "Dein S&P 500 und dein MSCI World",
+          "warum": "Auch dort steckt Nvidia drin, mit etwa 5 und 4 von 100 Teilen."
+        },
+        {
+          "was": "Dort kommt nur ein Teil an",
+          "warum": "In beiden ETFs stecken noch Hunderte andere Firmen. Trifft es nur die Chipfirmen, gleichen sie vieles aus."
+        }
+      ],
       "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie gab nach der Ankündigung einen Teil ihres Gewinns ab, schloss am 24. Dezember aber trotzdem 0,7 Prozent höher als am Vortag. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Bis zum 25. Dezember war keine Unterschrift sicher belegt. Trump nannte keinen genauen Tag. Als letzter Tag gilt nach mehreren Berichten der 1. Januar. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
       "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Trump selbst sagt, das Gesetz könne viele Probleme machen. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
@@ -116,6 +139,7 @@
         "satz": "Ohne hohe Zölle können Firmen leichter in andere Länder verkaufen. Das hilft Nvidia und den Firmen in deinen ETFs."
       },
       "passiert": "Die USA und China verzichten weiter auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern. Das gab die US-Regierung am 23. Dezember bekannt. Die Pause sollte am 10. Januar enden. Jetzt gilt sie bis zum 10. Juli 2027.",
+      "kette": null,
       "fuerDich": "Das ist eine gute Nachricht für fast alle deine Anlagen. Viele Firmen in deinen ETFs verkaufen in die ganze Welt und können jetzt besser planen.",
       "fest": "Das neue Enddatum ist der 10. Juli 2027. Auch China lockert weiter seine Ausfuhrregeln für seltene Erden. Das sind Rohstoffe, die viele Fabriken brauchen.",
       "einschaetzung": "Der Streit ist damit aufgeschoben und nicht gelöst. Trump will das neue Chip-Gesetz unterschreiben. Das könnte den Frieden wieder belasten.",
@@ -144,6 +168,7 @@
         "satz": "Die Kurse der Firmen in deinen ETFs sind gestiegen. Dann steigen auch deine ETFs."
       },
       "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
+      "kette": null,
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
       "fest": "Am 25. Dezember waren beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen.",
@@ -180,6 +205,7 @@
         "satz": "Steigen die Preise zu schnell, bleiben die Zinsen hoch. Das bremst oft die Kurse."
       },
       "passiert": "In den USA waren die Preise im November 3,7 Prozent höher als ein Jahr davor. Ein zweites Maß, auf das die US-Notenbank besonders schaut, kam am 23. Dezember heraus: 3,8 Prozent. Ihr Ziel sind 2 Prozent. Deshalb hat sie am 9. Dezember die Zinsen erhöht, auf 4 bis 4,25 Prozent.",
+      "kette": null,
       "fuerDich": "Höhere Zinsen bremsen oft die Kurse von Aktien und Anleihen. Das kann fast alle deine Anlagen betreffen. Für einen langen Plan ist so eine Phase normal.",
       "fest": "Am 13. Januar kommen neue Zahlen. Am 27. Januar entscheidet die Notenbank wieder.",
       "einschaetzung": "Viele an der Börse rechnen im Januar mit einer weiteren Erhöhung. Die Notenbanker selbst halten 2027 im Mittel zwei weitere Schritte für passend.",

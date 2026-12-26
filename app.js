@@ -522,6 +522,18 @@ function rueckblick(id) {
   const l = (Array.isArray(D.rueckblick) ? D.rueckblick : []).filter(e => e.fuer.includes(id) && tag(D.stand) - tag(e.datum) < 61 * 864e5).sort((x, y) => tag(y.datum) - tag(x.datum)).slice(0, 5);
   return l.length ? box('Was war in den letzten Wochen?', `<ul class="rueck">${l.map(e => `<li><b data-lies="${datum(e.datum)} ${tag(e.datum).getFullYear()}">${datumJahr(e.datum)}</b><span>${esc(e.satz)}</span><a href="${esc(e.quelle.url)}" target="_blank" rel="noopener noreferrer">Quelle: ${esc(e.quelle.name)}</a></li>`).join('')}</ul>`) : '';
 }
+/* Was steht an? Die Termine nennen unter "betrifft" schon ihre Anlagen. Zuerst zählt, was in den nächsten 60 Tagen wichtig ist,
+   dann, was die Anlage an erster Stelle nennt, dann das Nächste. Vier stehen offen da, der Rest zum Aufklappen */
+const trifft = (t, a) => t.betrifft.includes(a.titel) || (t.betrifft.includes('Alle deine ETFs') && a.id !== 'a-nvidia');
+const terminZeile = t => `<li><a href="#${esc(t.id)}"><p class="tag" data-lies="${datum(t.datum)} ${tag(t.datum).getFullYear()}${t.unbestaetigt ? ' (nicht bestätigt)' : ''}">${datumJahr(t.datum)}${t.unbestaetigt ? marke('Noch offen') : ''}</p><p class="was">${esc(t.titel)}</p><p>${esc(t.zeile)}</p></a></li>`;
+function stehtAn(a) {
+  const alle = kommende().filter(t => trifft(t, a)), rang = t => t.wichtig && abstand(t.datum) <= 60 ? 0 : t.betrifft[0] === a.titel ? 1 : 2;
+  const oben = [...alle].sort((x, y) => rang(x) - rang(y)).slice(0, 4), liste = l => `<ul class="anstehend">${l.map(terminZeile).join('')}</ul>`;
+  const rest = alle.filter(t => !oben.includes(t));
+  return alle.length ? box('Was steht an?', liste(alle.filter(t => oben.includes(t))) + (rest.length ? `<details class="mehr-dazu"><summary>Weitere Termine</summary>${liste(rest)}</details>` : '')) : '';
+}
+/* Kettenreaktion bei wichtigen Nachrichten: von der Nachricht bis zu ihren Anlagen. Gibt es keine echte Kette, ist kette null */
+const kette = l => Array.isArray(l) && l.length ? box('Wie eins zum anderen führt', `<ol class="kette">${l.map(s => `<li><b>${esc(s.was)}</b><span>${esc(s.warum)}</span></li>`).join('')}</ol>`) : '';
 const frag = x => `<button type="button" class="frag" data-thema="${esc(x)}">Frag Ian</button>`;
 
 function seite(id) {
@@ -531,7 +543,7 @@ function seite(id) {
   if (wt) return ['wissen', wt.titel, `<p class="wann" data-lies="Thema der Woche">Thema der Woche, ${datumJahr(wt.datum)}</p>` + block('Was war los?', wt.passiert) + box('Warum ist das wichtig?', p(wt.warum)) + box('Was kann daraus werden?', p(wt.folgen))
     + box('Was heißt das für dich?', p(wt.fuerDich)) + (wt.begriffe?.length ? box('Kurz erklärt', firmenListe(wt.begriffe)) : '') + quellen(wt.quellen) + frag(wt.titel)];
   const zumThema = n?.thema && themen().find(x => x.id === n.thema);
-  if (n) return [n.thema ? 'anlagen' : 'heute', n.titel, (n.thema ? `<p class="wann" data-lies="Zum Beobachten">Zum Beobachten, ${datumJahr(n.datum)}</p>` : '') + wirkungBox(n) + block('Was ist passiert?', n.passiert)
+  if (n) return [n.thema ? 'anlagen' : 'heute', n.titel, (n.thema ? `<p class="wann" data-lies="Zum Beobachten">Zum Beobachten, ${datumJahr(n.datum)}</p>` : '') + wirkungBox(n) + block('Was ist passiert?', n.passiert) + kette(n.kette)
     + box('Was heißt das für dich?', p(n.fuerDich))
     + box('Wie geht es weiter?', `<span class="art">Steht fest</span>${p(n.fest)}<span class="art">Einschätzung</span>${p(n.einschaetzung)}`)
     + (zumThema ? `<a class="hinweis" href="#${esc(zumThema.id)}"><span>Mehr über ${esc(zumThema.titel)}</span></a>` : '') + quellen(n.quellen) + frag(n.titel)];
@@ -541,7 +553,7 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was) + (a.imDepot ? `<div class="imdepot"><b>So heißt das in deinem Depot</b><span>${esc(a.imDepot)}</span></div>` : '')) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.branche(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was) + (a.imDepot ? `<div class="imdepot"><b>So heißt das in deinem Depot</b><span>${esc(a.imDepot)}</span></div>` : '')) + box('Worauf achten?', p(a.achten)) + stehtAn(a) + Extra.zusammenhang(a.id) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
   const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);

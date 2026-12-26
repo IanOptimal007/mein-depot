@@ -32,10 +32,12 @@ const Extra = (() => {
     return wo.length ? `<div class="block box"><h2>Du hast ${esc(d.firma)} öfter, als du denkst</h2><p>${esc(d.text)}</p><ul class="firmen">${wo.map(w => `<li><b>${esc(w[0])}</b><span>Etwa ${Math.round(w[1])} von 100 Bäumen sind ${esc(d.firma)}</span><em>${zahl(w[1])}&nbsp;%</em></li>`).join('')}</ul></div>` : '';
   }
 
-  /* Kurzer Absatz bei einer Anlage: Trifft eine Nachricht nur die Firma oder alle? Steht in drin.json unter "branche" */
-  function branche(id) {
-    const b = drin?.branche;
-    return b && b.id === id ? `<div class="block box"><h2>${esc(b.titel)}</h2>${b.text.map((t, i) => `<p${i ? ' style="margin-top:12px"' : ''}>${esc(t)}</p>`).join('')}<p class="klein">${b.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.name)}</a>`).join('<br>')}</p></div>` : '';
+  /* Zusammenhänge je Anlage aus drin.json unter "zusammenhang": oben ein kurzer Text, der Rest zum Aufklappen */
+  function zusammenhang(id) {
+    const z = drin?.zusammenhang?.[id]; if (!z) return '';
+    return `<div class="block box"><h2>Was hängt womit zusammen?</h2>${z.text.map(t => `<p>${esc(t)}</p>`).join('')}
+      ${z.mehr.length ? `<details class="mehr-dazu"><summary>Mehr dazu</summary><ul>${z.mehr.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ul></details>` : ''}
+      <details class="mehr-dazu leise"><summary>Quellen</summary><div class="quellen">${z.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.name)}</a>`).join('')}</div></details></div>`;
   }
 
   /* ---- Die Jahre ---- */
@@ -124,7 +126,7 @@ const Extra = (() => {
   }
   const AUS = '.zurueck,.bescheid,.vorlesen,.frag,.quellen,.fertig,.band,svg,.legende,.firmen,.klein,.chips,.tagebuch,.stand,.schluss,.achse,input,output,.marke,script,.art,#j-text,#j-ergebnis';
   function absaetze(o) {
-    return [...o.querySelectorAll('h1,h2,h3,p,li,li>b,li>span,dt,dd')].filter(x => !x.closest(AUS) && !(x.tagName === 'LI' && x.children.length) && x.offsetParent !== null)
+    return [...o.querySelectorAll('h1,h2,h3,p,li,li>b,li>span,dt,dd')].filter(x => !x.closest(AUS) && !(x.tagName === 'LI' && x.children.length) && x.offsetParent !== null && !x.closest('details:not([open])'))
       .map(e => ({ e, t: glatt(e.dataset.lies || e.textContent) })).filter(x => x.t).map(x => ({ ...x, s: summe(x.t) }));
   }
   document.addEventListener('click', ev => {
@@ -136,6 +138,6 @@ const Extra = (() => {
   });
   addEventListener('pagehide', stopp);
   return {
-    laden(d, j) { drin = d; jahre = j; }, wald, branche, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume, absaetze, hatTon: x => !!liste?.has(x)
+    laden(d, j) { drin = d; jahre = j; }, wald, zusammenhang, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume, absaetze, hatTon: x => !!liste?.has(x)
   };
 })();

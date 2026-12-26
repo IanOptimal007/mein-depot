@@ -7,7 +7,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | Datei | Wofür |
 | --- | --- |
 | `inhalt.json` | Nachrichten, Termine, Anlagen, Briefe, Tagebuch. Wird abends automatisch erneuert. |
-| `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. `branche` ist der kurze Absatz bei Nvidia: nur die Firma oder alle. |
+| `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. `zusammenhang` ist je Anlage „Was hängt womit zusammen?“: `text` steht offen da, `mehr` zum Aufklappen. Nichts wiederholen, was unter „Worauf achten?“ steht. |
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
@@ -46,6 +46,18 @@ Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, 
 - Ehrlich bleiben: Ist es offen, `unklar`. Spricht viel auf beiden Seiten, `gemischt`. Nie einen steigenden Kurs versprechen, nie zum Kaufen oder Verkaufen raten.
 
 `name` und `imDepot` bei `anlagen` sind die Bezeichnungen aus ihrem Depot. Sie ändern sich nur, wenn Ian eine neue Anlage nennt.
+
+## Was steht an?
+
+Bei jeder Anlage stehen die Termine, die sie unter `betrifft` nennen. Dafür gelten genau die Namen aus `titel` bei `anlagen`, dazu „Alle deine ETFs“. Vier stehen offen da: zuerst alles mit `wichtig` in den nächsten 60 Tagen, dann Termine, die diese Anlage unter `betrifft` an erster Stelle nennen, dann die nächsten. Der Rest ist zum Aufklappen. Vergangenes verschwindet von selbst.
+
+## Kettenreaktion
+
+`kette` bei jeder Nachricht: meistens `null`, nur bei wichtigen Nachrichten 3 bis 5 Schritte aus `was` und `warum`. Sie zeigt den Weg von der Nachricht bis zu ihren Anlagen, zum Beispiel Chip-Gesetz, weniger Verkauf nach China, Nvidia-Aktie, ETFs, dort kommt nur ein Teil an.
+
+- Je Schritt ein kurzer Grund, warum er aus dem vorigen folgt. Nur Belegtes, Unsicheres mit „könnte“.
+- Ohne zusätzliche Suche, höchstens zwei Nachrichten zugleich. Gibt es keine echte Kette, `null`.
+- Ändert sich die Lage der Nachricht, die Kette mit anpassen.
 
 ## Prozentzahlen
 

@@ -40,8 +40,11 @@ def texte():
     for w in d.get('wochenthemen') or []: T += [w[k] for k in ('titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich')] + [x for b in w.get('begriffe') or [] for x in (b['name'], b['was'])]
     for t in d['termine']:
         import datetime as dt
-        T += [t[k] for k in ('titel', 'worum', 'gut', 'wenigerGut')] + ([t['tun']] if t.get('tun') else [])
+        T += [t[k] for k in ('titel', 'zeile', 'worum', 'gut', 'wenigerGut')] + ([t['tun']] if t.get('tun') else [])
         T.append(f"{TAGE[dt.date.fromisoformat(t['datum']).weekday()]}, {datum(t['datum'])}" + (f", {t['uhrzeit']}" if t.get('uhrzeit') else '') + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
+        T.append(datum(t['datum']) + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
+    for n in d['nachrichten']: T += [x for k in n.get('kette') or [] for x in (k['was'], k['warum'])]
+    for z in json.load(open(os.path.join(W, 'drin.json'), encoding='utf-8')).get('zusammenhang', {}).values(): T += z['text'] + [x for m in z['mehr'] for x in m]
     for g in d.get('geaendert') or []: T += [g['vorher'], g['jetzt'], g['warum']]
     for a in d['anlagen']: T += [a[k] for k in ('titel', 'zeile', 'was', 'achten')]
     for e in d.get('rueckblick') or []: T += [e['satz'], datum(e['datum'])]
