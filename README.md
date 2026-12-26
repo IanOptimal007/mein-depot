@@ -82,7 +82,7 @@ Die Glühbirne hat einen dezenten goldenen Schein, solange es Nachrichten gibt, 
 
 `post.js` meldet ein Gerät an und gibt die Anmeldung verschlüsselt ab, `sw.js` zeigt die Mitteilung. `werkzeug/melden.py` sammelt die Anmeldungen ein und schickt morgens höchstens eine Mitteilung, wenn es sich lohnt. Die Regeln stehen in `auswahl`.
 
-Steht der Tagesstatus der letzten Aktualisierung auf `wichtig`, geht das vor: „In deinem Tal brennt Licht“, darunter `titel` und `zeile` der Nachricht aus `heute.status.ziel`. Tippen öffnet sie direkt. Jede Nachricht wird nur einmal gemeldet, erst ein neuer `titel` zählt wieder als neu. Bei `wissen` und `ruhig` kommt deshalb nichts. Prüfen ohne zu senden: `python3 werkzeug/melden.py morgen --probe`.
+Steht der Tagesstatus der letzten Aktualisierung auf `wichtig`, geht das vor: „Neues bei Nvidia“ (aus `wirkung.fuer`), darunter `titel` und `zeile` der Nachricht aus `heute.status.ziel` und „Schau mal rein.“ Alle Titel sagen schlicht, worum es geht, ohne Umschreibungen. Tippen öffnet sie direkt. Jede Nachricht wird nur einmal gemeldet, erst ein neuer `titel` zählt wieder als neu. Bei `wissen` und `ruhig` kommt deshalb nichts. Prüfen ohne zu senden: `python3 werkzeug/melden.py morgen --probe`.
 
 Der Schlüssel zum Senden gehört nie in diesen Ordner.
 

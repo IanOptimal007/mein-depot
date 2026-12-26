@@ -61,6 +61,13 @@ def schick(titel, text, ziel):
             if c in (404, 410) or 'BadWebPushToken' in (getattr(e.response, 'text', '') or ''): weg.append(x['id'])       # Mitteilungen wurden ausgeschaltet
     if weg: schreib('geraete.json', [x for x in g if x['id'] not in weg])
     print(f'geschickt an {ok} von {len(g)}'); return ok
+# Die Titel sagen schlicht, worum es geht. Keine Bilder wie "Licht" oder "Tal", "Mein Tal" steht auf dem Handy von selbst dabei (Wunsch von Ian)
+BEI = {'Nvidia': 'bei Nvidia', 'MSCI World': 'zum MSCI World', 'S&P 500': 'zum S&P 500', 'DAX': 'zum DAX', 'Multi-Asset': 'zum Multi-Asset', 'Dividenden': 'zum Dividenden-ETF', 'Overnight': 'zum Overnight Return',
+       'b-gold': 'zu Gold', 'b-silber': 'zu Silber', 'b-oel': 'zum Öl', 'b-zinsen': 'zu den Zinsen', 'b-preise': 'zu den Preisen', 'b-rechenzentren': 'zu den Rechenzentren'}
+def neues(n):
+    if n.get('thema'): return 'Neues ' + BEI.get(n['thema'], 'zum Beobachten')
+    fuer = (n.get('wirkung') or {}).get('fuer', ''); treffer = [v for k, v in BEI.items() if k in fuer]
+    return 'Neues ' + (treffer[0] if len(treffer) == 1 and 'ETFs' not in fuer else 'zu deinen ETFs' if 'ETF' in fuer and not treffer else 'zu deinen Anlagen')
 MONATE = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split()
 def wichtiges(d, heute):
     """Stufe "wichtig" im Tagesstatus der letzten Aktualisierung. Gleich lange gueltig wie in app.js (frisch). Neuer Titel = neue Nachricht"""
@@ -69,27 +76,27 @@ def wichtiges(d, heute):
     satz = lambda x: x if x[-1] in '.!?' else x + '.'
     n = next((x for x in d['nachrichten'] + (d.get('beobachtet') or []) if x['id'] == s.get('ziel')), None); t = next((x for x in d['termine'] if x['id'] == s.get('ziel')), None)
     heuteWichtig = next((x for x in d['termine'] if tag(x['datum']) == 0 and x.get('wichtig')), None)
-    if n: text = f"{satz(n['titel'])} {satz(n['zeile'])}" + (f" Außerdem: {satz(heuteWichtig['heute'])}" if heuteWichtig else '')
+    if n: titel, text = neues(n), f"{satz(n['titel'])} {satz(n['zeile'])}" + (f" Außerdem: {satz(heuteWichtig['heute'])}" if heuteWichtig else '')
     elif t and tag(t['datum']) >= 0 and t is not heuteWichtig:
-        x = dt.date.fromisoformat(t['datum']); text = satz(t['heute']) if x == heute else f"{t['titel']}, {'voraussichtlich ' if t.get('unbestaetigt') else ''}am {x.day}. {MONATE[x.month - 1]}."
+        x = dt.date.fromisoformat(t['datum']); titel, text = (f"Heute: {t['titel']}", satz(t['heute'])) if x == heute else (t['titel'], f"{'Voraussichtlich am' if t.get('unbestaetigt') else 'Am'} {x.day}. {MONATE[x.month - 1]}. {satz(t['zeile'])}")
     else: return None
-    z = n or t; return (f"wichtig-{z['id']}-{hashlib.sha256(z['titel'].encode()).hexdigest()[:8]}", 'In deinem Tal brennt Licht', f'Wichtig zu wissen: {text} Lies es in Ruhe.', '#' + z['id'])
+    z = n or t; return (f"wichtig-{z['id']}-{hashlib.sha256(z['titel'].encode()).hexdigest()[:8]}", titel, f'{text} Schau mal rein.', '#' + z['id'])
 def auswahl(d, st, heute):
     """Hoechstens eine Mitteilung am Morgen, und nur, wenn es sich lohnt"""
     tag = lambda s: (dt.date.fromisoformat(s) - heute).days; schon = set(st.get('gemeldet', [])); K = []
-    if d['tageslage'] == 'bewegt' and tag(d['stand']) >= -1: K.append(('lage-' + d['stand'], 'An der Börse war es unruhig', 'Du musst nichts tun. In deinem Tal steht, was los war.', '#heute'))
+    if d['tageslage'] == 'bewegt' and tag(d['stand']) >= -1: K.append(('lage-' + d['stand'], 'Unruhiger Tag an der Börse', d['heute']['text'] + ' Du musst nichts tun.', '#heute'))
     for t in d['termine']:
-        if tag(t['datum']) == 0 and t.get('wichtig'): K.append((f"termin-{t['id']}-{t['datum']}", 'Heute ist ein wichtiger Tag', t['heute'], '#' + t['id']))
+        if tag(t['datum']) == 0 and t.get('wichtig'): K.append((f"termin-{t['id']}-{t['datum']}", f"Heute: {t['titel']}", t['heute'] + ' Schau mal rein.', '#' + t['id']))
     h = d['heute'].get('hinweis')
-    if h and tag(h['bis']) in (0, 1, 2): K.append((f"hinweis-{h['ziel']}-{h['bis']}", 'Kleine Erinnerung', h['text'], '#' + h['ziel']))
+    if h and tag(h['bis']) in (0, 1, 2): K.append((f"hinweis-{h['ziel']}-{h['bis']}", 'Erinnerung', h['text'], '#' + h['ziel']))
     for g in d.get('geaendert') or []:
-        if tag(g['datum']) >= -1: K.append((f"anders-{g['ziel']}-{g['datum']}", 'Ein Termin hat sich geändert', f"{g['titel']}: {g['jetzt']}.", '#' + g['ziel']))
+        if tag(g['datum']) >= -1: K.append((f"anders-{g['ziel']}-{g['datum']}", 'Ein Termin hat sich geändert', f"{g['titel']}. Vorher: {g['vorher']}. Jetzt: {g['jetzt']}.", '#' + g['ziel']))
     for b in (d.get('briefe') or [])[:2]:
-        if -1 <= tag(b['datum']) <= 0: K.append((b['id'], 'Ein neuer Brief liegt vor der Tür', b['titel'], '#brief'))
+        if -1 <= tag(b['datum']) <= 0: K.append((b['id'], *(('Dein Wochenrückblick ist da', f"{b['titel']}. Schau mal rein.") if b['von'] == 'Dein Tal' else (f"Ein Brief von {b['von']}", f"{b['titel']}. Schau mal rein.")), '#brief'))
     if heute.day == 1 and heute.month in (3, 6, 9, 12):
         L = json.load(open(os.path.join(W, 'landschaften.json'), encoding='utf-8')); L = L.get('jahreszeiten') or L
         for k, n in (('fruehling', 'Frühling'), ('sommer', 'Sommer'), ('herbst', 'Herbst'), ('winter', 'Winter')):
-            if isinstance(L.get(k), dict) and L[k].get('bereit') and L[k]['monate'][0] == heute.month: K.insert(0, (f'{k}-{heute.year}', f'In deinem Tal ist {n}', 'Schau mal, was sich verändert hat.', '#heute'))
+            if isinstance(L.get(k), dict) and L[k].get('bereit') and L[k]['monate'][0] == heute.month: K.insert(0, (f'{k}-{heute.year}', f'Neue Jahreszeit: {n}', 'Die Landschaft in deiner App hat sich geändert. Schau mal rein.', '#heute'))
     w = wichtiges(d, heute)
     if w: K.insert(0, w)
     return next((x for x in K if x[0] not in schon), None)
