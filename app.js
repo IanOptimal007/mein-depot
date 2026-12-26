@@ -690,11 +690,14 @@ function auffrischen() {
 }
 document.addEventListener('visibilitychange', auffrischen);
 /* War die App lange im Hintergrund, lädt sie sich neu, sobald neue Nachrichten da sind. Nie, während sie gerade liest */
-let geladen = Date.now();
+/* Nach mehr als vier Stunden Pause auch dann, wenn etwas offen ist: Sonst führt die Mitteilung am Morgen in die alten Nachrichten */
+let geladen = Date.now(), verlassen = Date.now();
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) verlassen = Date.now();
+  const lange = Date.now() - verlassen > 144e5;
   if (document.hidden || !D || Date.now() - geladen < 18e5) return;
   geladen = Date.now();
-  lade('inhalt.json').then(d => { if (d.stand !== D.stand && !offen && !blatt && !Intro.an && !document.hidden) location.reload(); }).catch(() => {});
+  lade('inhalt.json').then(d => { if (d.stand !== D.stand && (lange || (!offen && !blatt)) && !Intro.an && !document.hidden) location.reload(); }).catch(() => {});
 });
 still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pruefe(); });
 addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });

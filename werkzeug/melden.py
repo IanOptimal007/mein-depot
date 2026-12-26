@@ -61,6 +61,19 @@ def schick(titel, text, ziel):
             if c in (404, 410) or 'BadWebPushToken' in (getattr(e.response, 'text', '') or ''): weg.append(x['id'])       # Mitteilungen wurden ausgeschaltet
     if weg: schreib('geraete.json', [x for x in g if x['id'] not in weg])
     print(f'geschickt an {ok} von {len(g)}'); return ok
+MONATE = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split()
+def wichtiges(d, heute):
+    """Stufe "wichtig" im Tagesstatus der letzten Aktualisierung. Gleich lange gueltig wie in app.js (frisch). Neuer Titel = neue Nachricht"""
+    s = d['heute'].get('status') or {}; tag = lambda x: (dt.date.fromisoformat(x) - heute).days; alter = -tag(d['stand'])
+    if s.get('stufe') != 'wichtig' or s.get('vom') != d['stand'] or not (0 <= alter <= 1 or (alter == 2 and heute.weekday() == 6)): return None
+    satz = lambda x: x if x[-1] in '.!?' else x + '.'
+    n = next((x for x in d['nachrichten'] + (d.get('beobachtet') or []) if x['id'] == s.get('ziel')), None); t = next((x for x in d['termine'] if x['id'] == s.get('ziel')), None)
+    heuteWichtig = next((x for x in d['termine'] if tag(x['datum']) == 0 and x.get('wichtig')), None)
+    if n: text = f"{satz(n['titel'])} {satz(n['zeile'])}" + (f" Außerdem: {satz(heuteWichtig['heute'])}" if heuteWichtig else '')
+    elif t and tag(t['datum']) >= 0 and t is not heuteWichtig:
+        x = dt.date.fromisoformat(t['datum']); text = satz(t['heute']) if x == heute else f"{t['titel']}, {'voraussichtlich ' if t.get('unbestaetigt') else ''}am {x.day}. {MONATE[x.month - 1]}."
+    else: return None
+    z = n or t; return (f"wichtig-{z['id']}-{hashlib.sha256(z['titel'].encode()).hexdigest()[:8]}", 'In deinem Tal brennt Licht', f'Wichtig zu wissen: {text} Lies es in Ruhe.', '#' + z['id'])
 def auswahl(d, st, heute):
     """Hoechstens eine Mitteilung am Morgen, und nur, wenn es sich lohnt"""
     tag = lambda s: (dt.date.fromisoformat(s) - heute).days; schon = set(st.get('gemeldet', [])); K = []
@@ -77,6 +90,8 @@ def auswahl(d, st, heute):
         L = json.load(open(os.path.join(W, 'landschaften.json'), encoding='utf-8')); L = L.get('jahreszeiten') or L
         for k, n in (('fruehling', 'Frühling'), ('sommer', 'Sommer'), ('herbst', 'Herbst'), ('winter', 'Winter')):
             if isinstance(L.get(k), dict) and L[k].get('bereit') and L[k]['monate'][0] == heute.month: K.insert(0, (f'{k}-{heute.year}', f'In deinem Tal ist {n}', 'Schau mal, was sich verändert hat.', '#heute'))
+    w = wichtiges(d, heute)
+    if w: K.insert(0, w)
     return next((x for x in K if x[0] not in schon), None)
 def morgen(probe):
     d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); st = lies('stand.json', {'gemeldet': []}); heute = dt.datetime.now(ZoneInfo('Europe/Berlin')).date(); a = auswahl(d, st, heute)

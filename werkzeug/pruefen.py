@@ -71,6 +71,7 @@ if d:
         if st.get('ziel'): fehler('heute.status: bei ruhig ist ziel null')
         if d['tageslage'] == 'bewegt': fehler('heute.status: an einem bewegten Tag nicht ruhig, sondern wissen oder wichtig')
     elif st.get('ziel') not in {x['id'] for x in d['nachrichten'] + d['termine'] + (d.get('beobachtet') or [])}: fehler('heute.status.ziel zeigt auf keine Nachricht und keinen Termin')
+    if st.get('stufe') == 'wichtig': hinweis('heute.status "wichtig" geht am Morgen als Mitteilung aufs Handy, mit titel und zeile des Ziels. Beides muss allein verstaendlich und ruhig sein')
     if re.search(r'(ver)?kaufen|einsteigen|aussteigen', h.get('text', ''), re.I): fehler('heute.text: der Status sagt nur, ob sich das Lesen lohnt, nicht, was sie mit dem Geld machen soll')
     if st.get('stufe') == 'wichtig' and ((alt or {}).get('heute', {}).get('status') or {}).get('stufe') == 'wichtig': hinweis('heute.status: schon wieder "wichtig". Das soll selten sein')
     if h.get('hinweis'):
