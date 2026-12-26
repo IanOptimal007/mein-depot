@@ -250,5 +250,6 @@
   "id": "a-nvidia",
   "firma": "Nvidia",
   "text": "Nvidia steckt auch in deinen ETFs. Fällt die Aktie stark, merkst du es also an mehreren Stellen ein bisschen."
- }
+ },
+  "branche": {"id": "a-nvidia", "titel": "Nur Nvidia oder die ganze Branche?", "text": ["Manche Nachrichten treffen nur eine Firma. Als der Chef von Nvidia im November zurücktrat, fiel die Aktie. Die von AMD stieg am selben Tag. AMD baut ähnliche Chips.", "Andere Nachrichten treffen alle. Als es am 22. Dezember um das neue Chip-Gesetz ging, fielen beide. Eine feste Regel ist das nicht."], "quellen": [{"name": "Ventura, 12. November (Englisch)", "url": "https://www.venturasecurities.com/news/other/nvidia-shares-crash-amd-broadcom-up-nearly-6/"}, {"name": "24/7 Wall St., 22. Dezember (Englisch)", "url": "https://247wallst.com/investing/2026/12/23/nvidia-fell-4-6-and-amd-dropped-5-8-should-investors-buy-the-ai-chip-sell-off-heading-into-2027/"}]}
 }

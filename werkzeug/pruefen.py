@@ -50,6 +50,14 @@ if d:
         if not h.get(k): fehler(f'heute.{k} fehlt')
     if len(h.get('ueberschrift', '')) > 28: fehler(f'heute.ueberschrift hat {len(h["ueberschrift"])} Zeichen, erlaubt sind 28')
     if len(h.get('text', '')) > 220: hinweis('heute.text ist lang')
+    st = h.get('status') or {}
+    if st.get('vom') != d['stand'] or st.get('stufe') not in ('ruhig', 'wissen', 'wichtig'): fehler('heute.status fehlt oder ist vom Vortag. Jeden Abend neu setzen, ohne zusaetzliche Suche, nur aus den Nachrichten von heute: {"vom": gleich wie stand, "stufe": "ruhig" (nichts Neues, das sie lesen muss), "wissen" (eine Nachricht lohnt sich) oder "wichtig" (selten: trifft mehrere ihrer Anlagen deutlich oder aendert etwas an ihrem Plan), "ziel": id der passenden Nachricht oder des Termins, bei ruhig null}. heute.text steht direkt darunter und sagt in einem Satz, warum. Regeln stehen in README.md unter "Tagesstatus"')
+    elif st['stufe'] == 'ruhig':
+        if st.get('ziel'): fehler('heute.status: bei ruhig ist ziel null')
+        if d['tageslage'] == 'bewegt': fehler('heute.status: an einem bewegten Tag nicht ruhig, sondern wissen oder wichtig')
+    elif st.get('ziel') not in {x['id'] for x in d['nachrichten'] + d['termine'] + (d.get('beobachtet') or [])}: fehler('heute.status.ziel zeigt auf keine Nachricht und keinen Termin')
+    if re.search(r'(ver)?kaufen|einsteigen|aussteigen', h.get('text', ''), re.I): fehler('heute.text: der Status sagt nur, ob sich das Lesen lohnt, nicht, was sie mit dem Geld machen soll')
+    if st.get('stufe') == 'wichtig' and ((alt or {}).get('heute', {}).get('status') or {}).get('stufe') == 'wichtig': hinweis('heute.status: schon wieder "wichtig". Das soll selten sein')
     if h.get('hinweis'):
         if h['hinweis'].get('ziel') not in ids: fehler('heute.hinweis.ziel zeigt auf nichts')
         tag(h['hinweis'].get('bis', ''), 'heute.hinweis.bis')

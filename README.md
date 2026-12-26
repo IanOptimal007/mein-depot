@@ -7,7 +7,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | Datei | Wofür |
 | --- | --- |
 | `inhalt.json` | Nachrichten, Termine, Anlagen, Briefe, Tagebuch. Wird abends automatisch erneuert. |
-| `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. |
+| `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. `branche` ist der kurze Absatz bei Nvidia: nur die Firma oder alle. |
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
@@ -20,6 +20,22 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `landschaften.json` | Jahreszeiten, Bilder, Farben, Tippflächen |
 
 Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
+
+## Tagesstatus
+
+Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status` in `inhalt.json` hat drei Felder: `vom` (gleich wie `stand`), `stufe` und `ziel`. Die Überschriften der Stufen stehen fest in `app.js` (`STATUS`), `heute.text` ist der Satz darunter und sagt, warum.
+
+| `stufe` | Wann | `ziel` |
+| --- | --- | --- |
+| `ruhig` | Nichts Neues, das sie lesen muss. Der Normalfall. | `null` |
+| `wissen` | Eine Nachricht lohnt sich, wenn sie Zeit hat. | id der Nachricht oder des Termins |
+| `wichtig` | Selten. Trifft mehrere ihrer Anlagen deutlich oder ändert etwas an ihrem Plan. | id der Nachricht oder des Termins |
+
+- Jeden Abend neu setzen, ohne zusätzliche Suche. Im Zweifel die ruhigere Stufe. `pruefen.py` meldet einen Fehler, wenn der Status vom Vortag ist.
+- Der Status sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. `heute.text` erschreckt nicht.
+- Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
+- Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
+- `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
 
 ## Gut oder schlecht
 
@@ -53,6 +69,10 @@ Die Glühbirne hat einen dezenten goldenen Schein, solange es Nachrichten gibt, 
 ## Mitteilungen
 
 `post.js` meldet ein Gerät an und gibt die Anmeldung verschlüsselt ab, `sw.js` zeigt die Mitteilung. `werkzeug/melden.py` sammelt die Anmeldungen ein und schickt morgens höchstens eine Mitteilung, wenn es sich lohnt. Die Regeln stehen in `auswahl`. Der Schlüssel zum Senden gehört nie in diesen Ordner.
+
+## Schrift
+
+`schrift/` enthält Inter (SIL Open Font License, `schrift/OFL.txt`). Die Seite lädt nichts mehr von Google.
 
 ## Vorschau
 

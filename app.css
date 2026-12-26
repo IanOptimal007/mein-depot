@@ -374,3 +374,13 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .eigene{margin-bottom:30px}.eigene h2{margin-bottom:14px;font-size:1.4rem;letter-spacing:-.015em}
 .karte .name{margin-top:0;font-size:1rem;color:var(--petrol);font-weight:500}
 .imdepot{margin-top:14px;padding-top:14px;border-top:1px solid var(--linie)}.imdepot b,.imdepot span{display:block}.imdepot b{font-weight:600}.imdepot span{color:var(--grau);overflow-wrap:anywhere}
+/* Tagesstatus oben auf der Startseite */
+.status{--ton:#2f6f78;--hell:#e8f1f2;padding:20px 22px 22px;border-radius:26px;background:linear-gradient(180deg,#fff,var(--hell));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ton) 20%,transparent),0 14px 28px -20px var(--ton)}
+.status.wissen{--ton:#8a5d12;--hell:#faf2e2}.status.ohne{--ton:#4d5a62;--hell:#f1f3f5}
+.status .stufe{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;line-height:1.3;color:var(--ton)}
+.status .stufe i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--ton) 74%,#fff),var(--ton));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 14px -6px var(--ton)}
+.status svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.status h2+p{margin-top:6px;color:var(--grau)}
+.status .hinweis{margin-top:12px;justify-content:space-between;font-weight:600}.status .hinweis+.hinweis{margin-top:0;border-top:1px solid color-mix(in srgb,var(--ton) 18%,transparent)}
+.status.wichtig{--ton:#17323d;color:#fff;background:linear-gradient(180deg,#24505f,#17323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 30px -18px #17323d}
+.status.wichtig .stufe,.status.wichtig .hinweis{color:#fff}.status.wichtig h2+p{color:#d3dee2}.status.wichtig .stufe i{color:#17323d;background:linear-gradient(180deg,#fff,#d6e2e6)}.status.wichtig .hinweis+.hinweis{border-color:rgba(255,255,255,.2)}

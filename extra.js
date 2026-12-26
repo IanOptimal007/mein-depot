@@ -32,6 +32,12 @@ const Extra = (() => {
     return wo.length ? `<div class="block box"><h2>Du hast ${esc(d.firma)} öfter, als du denkst</h2><p>${esc(d.text)}</p><ul class="firmen">${wo.map(w => `<li><b>${esc(w[0])}</b><span>Etwa ${Math.round(w[1])} von 100 Bäumen sind ${esc(d.firma)}</span><em>${zahl(w[1])}&nbsp;%</em></li>`).join('')}</ul></div>` : '';
   }
 
+  /* Kurzer Absatz bei einer Anlage: Trifft eine Nachricht nur die Firma oder alle? Steht in drin.json unter "branche" */
+  function branche(id) {
+    const b = drin?.branche;
+    return b && b.id === id ? `<div class="block box"><h2>${esc(b.titel)}</h2>${b.text.map((t, i) => `<p${i ? ' style="margin-top:12px"' : ''}>${esc(t)}</p>`).join('')}<p class="klein">${b.quellen.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.name)}</a>`).join('<br>')}</p></div>` : '';
+  }
+
   /* ---- Die Jahre ---- */
   function zeitraeume(n) { const J = jahre.jahre, r = []; for (let i = 0; i + n <= J.length; i++) r.push([J.slice(i, i + n).reduce((p, x) => p * (1 + x / 100), 1) - 1, jahre.von + i]); return r; }
   const kopf = () => { const J = jahre.jahre, p = J.filter(x => x > 0).length; return { n: J.length, p, m: J.length - p }; };
@@ -130,6 +136,6 @@ const Extra = (() => {
   });
   addEventListener('pagehide', stopp);
   return {
-    laden(d, j) { drin = d; jahre = j; }, wald, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume, absaetze, hatTon: x => !!liste?.has(x)
+    laden(d, j) { drin = d; jahre = j; }, wald, branche, jahreKarte, jahreSeite, regler, tagebuch, alleTage() { alle = true; }, knopf: knopfHtml, stopp, zeitraeume, baeume, absaetze, hatTon: x => !!liste?.has(x)
   };
 })();

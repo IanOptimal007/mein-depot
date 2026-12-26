@@ -28,7 +28,7 @@ const datum = s => { const d = tag(s); return `${d.getDate()}. ${MONATE[d.getMon
 const datumJahr = s => datum(s) + (tag(s).getFullYear() === new Date().getFullYear() ? '' : ' ' + tag(s).getFullYear()); // Jahr nur, wenn es nicht das heutige ist
 const inTagen = s => { const n = abstand(s); return n <= 0 ? 'Heute' : n === 1 ? 'Morgen' : `In ${n} Tagen`; };
 const naehe = s => Math.min(1, Math.max(.03, (30 - abstand(s)) / 30)).toFixed(3); // Linie: leer bei 30 Tagen, voll am Tag selbst
-const kommende = () => D.termine.filter(t => abstand(t.datum) >= 0).sort((a, b) => tag(a.datum) - tag(b.datum));
+const kommende = () => D.termine.filter(t => abstand(t.datum) >= 0).sort((a, b) => tag(a.datum) - tag(b.datum) || !!b.wichtig - !!a.wichtig); // am selben Tag das Wichtige zuerst, zum Beispiel der eigene Kauf
 
 /* ---------- Landschaft ---------- */
 /* Echte Jahreszeit bestimmt Uhrzeiten und Schnee. Fehlen ihre Bilder noch, kommen sie vom Standard. */
@@ -433,13 +433,35 @@ const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was
 /* Ein Termin verschwindet von selbst, wenn sein Tag (bis) vorbei ist */
 const firmenListe = l => `<ul class="beob">${l.map(f => `<li><b>${esc(f.name)}</b><span>${esc(f.was)}</span>${f.zahlen && abstand(f.bis) >= 0 ? `<span class="zahlen">${esc(f.zahlen)}</span>` : ''}</li>`).join('')}</ul>`;
 
+/* Tagesstatus: sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. Die Stufe steht in inhalt.json unter heute.status.
+   Ein Termin am selben Tag hebt sie an. Ist der Stand zu alt, gibt es keine Stufe, nur das Datum der Nachrichten */
+const STATUS = {
+  ruhig: ['Ruhig', 'Heute musst du nichts lesen.', '<circle cx="12" cy="12" r="4.200"/><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600L18 18M18 6l-1.400 1.400M7.400 16.600L6 18"/>'],
+  wissen: ['Gut zu wissen', 'Eine Sache lohnt sich, wenn du eine Minute hast.', '<path d="M12 7.500C10.400 6 8 5.500 4 5.500v12c4 0 6.400.5 8 2 1.600-1.500 4-2 8-2v-12c-4 0-6.400.5-8 2zM12 7.500v12"/>'],
+  wichtig: ['Wichtig', 'Das solltest du heute lesen.', '<path d="M6.500 20.500v-16M6.500 5.500c3.500-2 6.500 1.500 11 0v8c-4.500 1.500-7.500-2-11 0"/>']
+};
+const STUFEN = Object.keys(STATUS);
+/* Samstags kommt nichts Neues, deshalb gilt der Freitag auch noch am Sonntag */
+const frisch = () => { const n = -abstand(D.stand); return D.heute.status?.vom === D.stand && (n <= 1 || (n === 2 && heute().getDay() === 0)); };
+function tagesstatus() {
+  const s = frisch() && STATUS[D.heute.status.stufe] ? D.heute.status : null, h = D.heute.hinweis;
+  const t = kommende().find(x => abstand(x.datum) === 0), n = s && [...D.nachrichten, ...beobachtet(), ...D.termine].find(x => x.id === s.ziel);
+  const vomTermin = t && (t.wichtig ? 2 : 1), vonHeute = s ? STUFEN.indexOf(s.stufe) : -1, termin = t && vomTermin >= vonHeute;
+  const stufe = STUFEN[termin ? vomTermin : vonHeute], vom = `Die Nachrichten sind vom ${datum(D.stand)}.`;
+  const titel = termin ? t.heute : s ? STATUS[stufe][1] : vom;
+  const text = termin ? t.zeile + (s ? '' : ' ' + vom) : s ? D.heute.text : alt() ? 'Frag Ian, wenn du etwas Neues wissen möchtest.' : 'Neuere gibt es gerade nicht.';
+  const wege = [];
+  const dazu = (ziel, was) => { if (!wege.some(w => w[0] === ziel)) wege.push([ziel, was]); };
+  if (termin) dazu(t.id, 'Mehr zum Termin');
+  if (n && s.stufe !== 'ruhig') dazu(n.id, n.titel);
+  if (t) dazu(t.id, t.titel);
+  if (h && abstand(h.bis) > 0) dazu(h.ziel, h.text);
+  return `<section class="status ${stufe || 'ohne'}" aria-label="So ist es heute">${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${STATUS[stufe][2]}</svg></i>${STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2><p>${esc(text)}</p>${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
+}
+
 function zeichne() {
-  const k = kommende(), heuteDran = k.filter(t => abstand(t.datum) === 0), h = D.heute.hinweis;
-  let titel = D.heute.titel, text = D.heute.text;
-  if (heuteDran.length) { titel = heuteDran[0].heute; text = 'Tippe auf Termine, dort steht mehr dazu.'; }
-  else if (alt()) { titel = `Die Nachrichten sind vom ${datum(D.stand)}.`; text = 'Frag Ian, wenn du etwas Neues wissen möchtest.'; }
-  $('heute-karte').innerHTML = `<h2>${esc(titel)}</h2><p>${esc(text)}</p>
-    ${h && abstand(h.bis) > 0 ? `<a class="hinweis" href="#${esc(h.ziel)}"><span>${esc(h.text)}</span></a>` : ''}
+  const k = kommende();
+  $('heute-karte').innerHTML = `${tagesstatus()}
     <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
     ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
@@ -519,7 +541,7 @@ function seite(id) {
     + block('Worum geht es?', t.worum) + box('Gut wäre', p(t.gut)) + box('Weniger gut wäre', p(t.wenigerGut))
     + (t.tun ? box('Was du tun kannst', p(t.tun)) : '')
     + box('Das betrifft', `<div class="chips">${t.betrifft.map(b => `<span>${esc(b)}</span>`).join('')}</div>`) + quellen(t.quellen) + frag(t.titel)]; }
-  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was) + (a.imDepot ? `<div class="imdepot"><b>So heißt das in deinem Depot</b><span>${esc(a.imDepot)}</span></div>` : '')) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
+  if (a) return ['anlagen', a.titel, block('Wie ist die Lage?', a.zeile) + (/Prozent/.test(a.zeile) ? `<p class="vergleich kurz">${VERGLEICH}</p>` : '') + box('Was ist das?', p(a.was) + (a.imDepot ? `<div class="imdepot"><b>So heißt das in deinem Depot</b><span>${esc(a.imDepot)}</span></div>` : '')) + box('Worauf achten?', p(a.achten)) + rueckblick(a.id) + Extra.branche(a.id) + Extra.wald(a.id) + quellen(a.quellen) + frag(a.titel)];
   const th = themen().find(x => x.id === id);
   const neueste = th && beobachtet().find(x => x.thema === th.id);
   const es_ = th && einschaetzung(th.id), alleQuellen = th && [...th.quellen, ...(es_?.quellen || [])].filter((q, i, l) => l.findIndex(x => x.url === q.url) === i);

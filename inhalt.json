@@ -5,8 +5,13 @@
   "heute": {
     "ueberschrift": "Weihnachtspause.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 25. Dezember waren die Börsen in Frankfurt und New York zu. Am 28. Dezember geht es weiter. An deinen Anlagen gibt es nichts zu tun.",
-    "hinweis": null
+    "text": "Nvidia bekommt vielleicht einen sehr großen Auftrag. Bestätigt ist er noch nicht. Sonst war wegen Weihnachten wenig los.",
+    "hinweis": null,
+    "status": {
+      "vom": "2026-12-25",
+      "stufe": "wissen",
+      "ziel": "n-note"
+    }
   },
   "nachrichten": [
     {
@@ -577,6 +582,29 @@
       ]
     },
     {
+      "id": "t-euinflation",
+      "datum": "2027-01-06",
+      "uhrzeit": "11:00 Uhr",
+      "titel": "Neue Preise aus dem Euroraum",
+      "zeile": "Die Inflation im Dezember.",
+      "heute": "Heute kommen neue Inflationszahlen aus dem Euroraum.",
+      "worum": "Das Statistikamt der EU meldet, wie stark die Preise im Dezember gestiegen sind. Im November waren sie 3,7 Prozent höher als ein Jahr davor. Die Notenbank für den Euro, kurz EZB, möchte 2 Prozent erreichen.",
+      "gut": "Die Preise steigen langsamer. Dann sinkt der Druck auf die EZB, die Zinsen zu erhöhen.",
+      "wenigerGut": "Die Preise steigen schneller als erwartet. Dann werden höhere Zinsen wahrscheinlicher.",
+      "betrifft": [
+        "DAX",
+        "Multi-Asset",
+        "Dividenden-ETF",
+        "Overnight Return"
+      ],
+      "quellen": [
+        {
+          "name": "aktiencheck, Börsentermine",
+          "url": "https://aktiencheck.de/boersentermine/eurozone-inflation"
+        }
+      ]
+    },
+    {
       "id": "t-jobs",
       "datum": "2027-01-08",
       "uhrzeit": "14:30 Uhr",
@@ -669,6 +697,25 @@
         "DAX"
       ],
       "quellen": []
+    },
+    {
+      "id": "t-sap",
+      "datum": "2027-01-28",
+      "titel": "SAP zeigt seine Zahlen",
+      "zeile": "SAP steckt in deinem DAX-ETF.",
+      "heute": "Heute zeigt SAP seine Zahlen für 2026.",
+      "worum": "SAP macht Software für Firmen und gehört zu den größten Firmen im DAX. Du hast SAP nicht einzeln gekauft, aber die Firma steckt in deinem DAX-ETF. Sie berichtet, wie das Jahr 2026 gelaufen ist. Meist sagt sie auch, was sie für das neue Jahr erwartet.",
+      "gut": "Die Geschäfte laufen etwa so, wie es die meisten erwarten. Dann bleibt der Kurs oft ruhig.",
+      "wenigerGut": "Die Zahlen überraschen. Dann kann der Kurs von SAP an einem Tag stark ausschlagen, in beide Richtungen. Im DAX merkst du davon nur einen Teil.",
+      "betrifft": [
+        "DAX"
+      ],
+      "quellen": [
+        {
+          "name": "MarketScreener, Termine von SAP",
+          "url": "https://de.marketscreener.com/kurs/aktie/SAP-SE-436555/termine/"
+        }
+      ]
     },
     {
       "id": "t-ezb",
@@ -1007,6 +1054,7 @@
       "fuer": [
         "a-dax",
         "a-multi",
+        "a-dividende",
         "a-overnight"
       ],
       "quelle": {
