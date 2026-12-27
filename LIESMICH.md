@@ -52,7 +52,8 @@ Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in
 - Die Jahreszeiten (`tal_s.py`) laden dieselbe Datei `dorf.py`, der Schnee faellt dort von selbst weg. Der Zaun links endet frueher, damit der Hackplatz frei liegt.
 - `mensch/bauen.py` macht aus MakeHuman-Daten (CC0, PyPI-Paket `anny`) die Datei `mensch/mensch.npz`. `arbeiter.py`: Figur, Kleidung, Werkzeug, Haltung. `bewegung.py`: Schluesselbilder. `szene.py`: Baustellen. `platz.py`: wo sie stehen. `studio.py`: schnelle Probe ohne Tal.
 - Rechnen: `bash rechnen.sh` (4 Kerne, etwa drei Stunden, fertige Bilder der Arbeiter werden uebersprungen), braucht vorher die Berge (`berg.py`) fuer alle Stimmungen. Nur ein Teil: `tal_w.py 1.15 16 mittag-ruhig hack 0,12,30`.
-- Einsetzen: `python3 packen.py /home/claude/mein-depot` schreibt `bilder/winter/dorf` und `ausbau.arbeiter` in `landschaften.json`. `ablauf.json`: Dauer jedes Bildes.
+- Ausschnitte (`KASTEN` in `teile.py`): `dorf`, `hof` (breiter Streifen vorn, mit Briefkasten), `post` (Briefkasten mit Brief, aus `kasten.py`), `hack` und `bau` (die Arbeiter).
+- Einsetzen: `python3 packen.py /home/claude/mein-depot [stimmungen] [--nur-bild | --nur-arbeiter]` schreibt `bilder/winter/dorf` und `ausbau.arbeiter` in `landschaften.json`. `ablauf.json`: Dauer jedes Bildes.
 
 ## Plan je Jahreszeit
 

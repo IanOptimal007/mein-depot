@@ -1,27 +1,27 @@
 """Setzt Dorf, Hof und Arbeiter in die fertigen Winterbilder ein und schreibt alles nach bilder/winter/dorf.
-Aufruf: python3 packen.py <mein-depot> [stimmungen] [--nur-bild]"""
+Aufruf: python3 packen.py <mein-depot> [stimmungen] [--nur-bild | --nur-arbeiter]"""
 import sys,os,glob,json,cv2,numpy as np
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import sky,zusammen as Z,re
-P=sys.argv[1].rstrip('/');A=P+'/bilder/winter/';O=A+'dorf/';T=D+'/teile/';arg=[a for a in sys.argv[2:] if a[0]!='-'];nur='--nur-bild' in sys.argv
+P=sys.argv[1].rstrip('/');A=P+'/bilder/winter/';O=A+'dorf/';T=D+'/teile/';arg=[a for a in sys.argv[2:] if a[0]!='-'];nur='--nur-bild' in sys.argv;ohne='--nur-arbeiter' in sys.argv
 for q in('weit','leben','arbeiter'):os.makedirs(O+q,exist_ok=True)
 KASTEN=eval('dict'+re.search(r'KASTEN=dict(\(.*?\));Z_',open(D+'/teile.py').read()).group(1));W,H=2932,1667;PB=W/2.55
 JQ=[cv2.IMWRITE_JPEG_QUALITY,86,cv2.IMWRITE_JPEG_OPTIMIZE,1,cv2.IMWRITE_JPEG_PROGRESSIVE,1]
 def lies(p):
     i=cv2.imread(p,-1);assert i is not None,p;return i
 def ecke(k,h,w):return round((KASTEN[k][0]+.8)*PB),round(KASTEN[k][2]*H)
-def weich(h,w,r,links=True,oben=True):
-    x=np.arange(w,dtype=np.float32);y=np.arange(h,dtype=np.float32);a=np.minimum(x if links else 1e9,w-1-x);b=np.minimum(y if oben else 1e9,h-1-y);m=np.clip(np.minimum(a[None],b[:,None])/r,0,1);return m*m*(3-2*m)
-def ein(bild,k,teil,r,links=True):
-    h,w=teil.shape[:2];x,y=ecke(k,h,w);x=max(0,x);m=weich(h,w,r,links)[...,None];q=bild[y:y+h,x:x+w];m=m[:q.shape[0],:q.shape[1]];bild[y:y+h,x:x+w]=q*(1-m)+teil[:q.shape[0],:q.shape[1]]*m
+def weich(h,w,r,links=True,unten=True):
+    x=np.arange(w,dtype=np.float32);y=np.arange(h,dtype=np.float32);a=np.minimum(x if links else 1e9,w-1-x);b=np.minimum(y,h-1-y if unten else 1e9);m=np.clip(np.minimum(a[None],b[:,None])/r,0,1);return m*m*(3-2*m)
+def ein(bild,k,teil,r,links=True,unten=True):
+    h,w=teil.shape[:2];x,y=ecke(k,h,w);x=max(0,x);m=weich(h,w,r,links,unten)[...,None];q=bild[y:y+h,x:x+w];m=m[:q.shape[0],:q.shape[1]];bild[y:y+h,x:x+w]=q*(1-m)+teil[:q.shape[0],:q.shape[1]]*m
     d=np.zeros(bild.shape[:2],np.float32);d[y:y+h,x:x+w]=m[...,0];return d
 def webp(p,bgr,a,q=86):Image.fromarray(np.dstack([bgr[...,::-1].clip(0,255).astype(np.uint8),(a*255).clip(0,255).astype(np.uint8)])).save(p,quality=q,method=6)
 himmel=None
-for j in arg or list(Z.DU)+['nacht-aus']:
-    if not all(os.path.exists(f'{T}{q}.png') for q in(f'dorf/{j}',f'hof/{j}-1',f'hof/{j}-2')):print('fehlt',j);continue
+for j in [] if ohne else arg or list(Z.DU)+['nacht-aus']:
+    if not all(os.path.exists(f'{T}{q}.png') for q in(f'dorf/{j}',f'hof/{j}')):print('fehlt',j);continue
     st=.55 if j=='nacht-aus' else 1;alt=lies(A+f'weit/{j}.jpg').astype(np.float32);neu=alt.copy();bg,_=Z.hinten(j,'wi');d=lies(f'{T}dorf/{j}.png').astype(np.float32);h,w=d.shape[:2];x,y=ecke('dorf',h,w);a=d[...,3:]/255
     q=bg[y:y+h,x:x+w];M=ein(neu,'dorf',(d[:q.shape[0],:q.shape[1],:3]*a[:q.shape[0],:q.shape[1]]+q*(1-a[:q.shape[0],:q.shape[1]]))*st,30,False)
-    for n in(1,2):M=np.maximum(M,ein(neu,f'hof{n}',lies(f'{T}hof/{j}-{n}.png')[...,:3].astype(np.float32)*st,22))
+    M=np.maximum(M,ein(neu,'hof',lies(f'{T}hof/{j}.png')[...,:3].astype(np.float32)*st,30,unten=False))
     cv2.imwrite(O+f'weit/{j}.jpg',Z.fein(neu),JQ)
     x0=round(.8*PB);k=lambda b:cv2.resize(b[:,x0:x0+round(PB)],(1000,1450),interpolation=cv2.INTER_AREA)
     ha=lies(A+f'{j}.jpg').astype(np.float32);m=k(M)[...,None];hn=ha*(1-m)+k(neu)*m;cv2.imwrite(O+f'{j}.jpg',Z.fein(hn),JQ)
@@ -30,8 +30,10 @@ for j in arg or list(Z.DU)+['nacht-aus']:
             i=np.array(Image.open(A+f'leben/{art}-{j}.webp').convert('RGBA')).astype(np.float32);p=i[...,2::-1];al=i[...,3]/255;hh,ww=al.shape;o_=ha[Y:Y+hh,X:X+ww];n_=hn[Y:Y+hh,X:X+ww]
             an=np.clip((cv2.GaussianBlur(np.abs(o_-n_).max(-1),(0,0),2)-7)/12,0,1)[...,None];an=cv2.GaussianBlur(cv2.dilate(an,np.ones((5,5))),(0,0),2)[...,None]
             if art=='licht':v=cv2.GaussianBlur(p+6,(0,0),4)/cv2.GaussianBlur(o_+6,(0,0),4);p=p*(1-an)+np.clip(n_*np.clip(v,.1,6),0,255)*an
-            else:   # nur der Kasten selbst zaehlt, nicht der alte Zaun daneben
-                xx=(np.arange(ww)+X)/1000;al=al*np.clip((xx-.405)/.012,0,1)[None] if True else al
+            else:   # Briefkasten neu gerechnet, sein Schatten gehoert dazu
+                f=f'{T}post/{j}-'
+                if not os.path.exists(f+art+'.png'):print('fehlt',f+art);continue
+                p,le=[lies(f+q+'.png')[...,:3].astype(np.float32) for q in(art,'leer')];df=cv2.GaussianBlur(np.abs(p-le).max(-1),(0,0),1.5);al=np.clip((df-3)/7,0,1);al=cv2.GaussianBlur(cv2.dilate(al,np.ones((3,3))),(0,0),1.)*weich(*al.shape,10)
             webp(O+f'leben/{art}-{j}.webp',p,al)
     if j=='mittag-ruhig':   # Himmelsmasken
         for g,wd in((A+'weit/himmel.webp',True),(A+'himmel.webp',False)):
@@ -60,5 +62,5 @@ for f in('hack','bau'):
         B=np.zeros((bh*ze,bw*sp,3),np.float32);Q=np.zeros((bh*ze,bw*sp),np.float32)
         for i,(p,a) in enumerate(S):u,v=i%sp*bw,i//sp*bh;B[v:v+bh,u:u+bw]=p[y1:y2,x1:x2]*(a[y1:y2,x1:x2]>0)[...,None];Q[v:v+bh,u:u+bw]=a[y1:y2,x1:x2]
         webp(O+f'arbeiter/{f}-{j}.webp',B,Q,80);print(f,j,B.shape,os.path.getsize(O+f'arbeiter/{f}-{j}.webp')//1000,'KB',flush=True)
-    plan[f]=dict(stimmungen=ja,lage=[round(v,5) for v in((X+x1)/PB-.8,(Y+y1)/H,bw/PB,bh/H)],raster=[sp,bw,bh],**ms[f])
-l=json.load(open(P+'/landschaften.json'));l['jahreszeiten']['winter'].setdefault('ausbau',{})['arbeiter']=plan;json.dump(l,open(P+'/landschaften.json','w'),ensure_ascii=False,indent=2);print({k:(v['lage'],v['raster'],v['stimmungen']) for k,v in plan.items()})
+    plan[f]=dict(stimmungen=ja,lage=[round(float(v),5) for v in((X+x1)/PB-.8,(Y+y1)/H,bw/PB,bh/H)],raster=[int(sp),int(bw),int(bh)],**ms[f])
+l=json.load(open(P+'/landschaften.json'));l['jahreszeiten']['winter'].setdefault('ausbau',{})['arbeiter']=plan;t=json.dumps(l,ensure_ascii=False,indent=2);open(P+'/landschaften.json','w').write(t);print({k:(v['lage'],v['raster'],v['stimmungen']) for k,v in plan.items()})

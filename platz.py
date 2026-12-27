@@ -9,12 +9,14 @@ hack_bild(hacken()[0][0]);bau_bild(zimmern()[0][0])
 if TEIL!='hack':
     M1.zeigen(False);[weg(o,True) for o in(AXT,HL,HR,NEUS)]
 if TEIL!='bau':M2.zeigen(False);weg(HAM,True)
-if TEIL!='hof':
+if TEIL=='post':exec(open('/home/claude/blend/kasten.py').read());ALLE=MB+FLZU+FLAUF
+if TEIL not in('hof','post'):
+    HOCH=JOBS==['mittag-ruhig'];FERN=9 if HOCH else 15   # Bei tiefer Sonne werfen auch ferne Baeume Schatten bis hierher
     # Alles Ferne weglassen, das spart je Bild die halbe Zeit
     for o in list(bpy.data.objects):
         if o.type not in('MESH','EMPTY') or o.users_collection[0]!=C:continue
         p=o.matrix_world.translation
-        if o.name.split('.')[0] in('berge','hinten','ll','rr','l','r','eis') or (o.instance_type=='COLLECTION' and (p.y>9 or abs(p.x)>9)) or (o.type=='MESH' and p.y>9):bpy.data.objects.remove(o)
+        if o.name.split('.')[0] in('berge','hinten','ll','rr','l','r','eis') or (o.instance_type=='COLLECTION' and (p.y>FERN or abs(p.x)>(9 if HOCH else 40))) or (o.type=='MESH' and p.y>9):bpy.data.objects.remove(o)
 def arbeiter_rechnen(j,t):
     nr=[int(q) for q in WAHL.split(',')] if WAHL else ([-1]+list(range(len(BILDER))))
     for i in nr:
@@ -30,8 +32,10 @@ def hof_rechnen(j,t):
     if j[:5]=='nacht':
         weg(AXT,False);SK.hide_render=True;lage(AXT,W1,A(.13,-.42,.80),A(-.10,-.66,-.40),(1,0,0))
     else:weg(AXT,True);SK.hide_render=False
-    for n in(1,2):
-        rahmen(*KASTEN[f'hof{n}']);S.render.filepath=f'{Z_}hof/{j}-{n}.png';bpy.ops.render.render(write_still=True)
+    if TEIL=='post':
+        for n,l in(('leer',[]),('kasten',MB+FLZU),('brief',MB+FLAUF)):zeig(ALLE,False);zeig(l,True);S.render.filepath=f'{Z_}post/{j}-{n}.png';bpy.ops.render.render(write_still=True)
+        print('FERTIG post',j,flush=True);return
+    S.render.filepath=f'{Z_}hof/{j}.png';bpy.ops.render.render(write_still=True)   # breit genug fuer die langen Schatten morgens und abends
     print('FERTIG hof',j,round(time.time()-t),flush=True)
 # Zwei Laternen, ihr Licht folgt der Staerke der Hausbeleuchtung
 for (x,y,h),e in(((-1.17,-3.02,None),5),((2.30,-5.42,None),5)):
