@@ -35,6 +35,8 @@ Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status
 - Der Status sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. `heute.text` erschreckt nicht.
 - Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
 - Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
+- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Die Überschrift in der Lampe zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
+- Darunter bleibt das Thema der Woche bis zur nächsten Ausgabe erreichbar, auch nach dem Lesen.
 - `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
 
 ## Gut oder schlecht
