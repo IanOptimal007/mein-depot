@@ -36,7 +36,10 @@ function jahreszeit() {
   const m = new Date().getMonth() + 1;
   return Object.values(L.jahreszeiten).find(j => j.monate.includes(m)) || L.jahreszeiten[L.standard];
 }
-const bilder = j => j.bereit ? j : L.jahreszeiten[L.standard];
+const bilder = j => ausgebaut(j.bereit ? j : L.jahreszeiten[L.standard]);
+/* Ab dem Tag in ausbau.ab gelten die Bilder mit dem Dorf und den Arbeitern. Vorher ansehen: #bild-mittag-ruhig-dorf */
+let vorschauDorf = false;
+const ausgebaut = j => j.ausbau && (vorschauDorf || abstand(j.ausbau.ab) <= 0) ? { ...j, ...j.ausbau } : j;
 function tageszeit(s, h = new Date().getHours()) {
   return h >= s.nacht || h < s.morgen ? 'nacht' : h >= s.abend ? 'abend' : h >= s.mittag ? 'mittag' : 'morgen';
 }
@@ -57,6 +60,7 @@ const alt = () => -abstand(D.stand) > 5; // Nach fünf Tagen ohne neue Nachricht
 
 let Himmelszeit = null;
 let bild = '';                           // Pfad des aktuellen Bildes, auch für das Band der anderen Seiten
+let Leute = null;
 function landschaft() {
   const j = jahreszeit(), b = bilder(j);
   const zeit = zeitJetzt(), lage = lageJetzt(), fest = besonders();
@@ -70,6 +74,7 @@ function landschaft() {
   if ($('schluss')) $('schluss').textContent = schluss();
   Wetter.dach = !!(j.schnee && b.dach);
   haus(b); leuchten();
+  Leute = b.arbeiter ? { ordner: b.ordner, stimmung: name, plan: b.arbeiter, breit: !!weit } : null;
   if (bild === pfad) return;
   bild = pfad;
   Leben.bild(b.ordner, name);
@@ -132,6 +137,7 @@ const Wetter = {
   pruefe() {
     this.feuer && this.sichtbar() ? Feuerwerk.start($('feuer')) : Feuerwerk.stop();
     if (this.sichtbar() && !Intro.an) Himmel.start({ canvas: $('luft'), ...Himmelszeit }); else Himmel.stop();
+    if (!Leute) Arbeiter.weg(); else if (still.matches || (this.sichtbar() && !Intro.an)) Arbeiter.start({ canvas: $('arbeiter'), ...Leute, still: still.matches }); else Arbeiter.stop();
     if (still.matches) { Winter.leer(); schneeStop(true); stehbild(); return; }
     if (!this.sichtbar()) { Winter.stop(); schneeStop(!this.dach); return; }
     const neu = JSON.stringify(this.opt);
@@ -341,7 +347,7 @@ const Intro = {
   async spiele() {
     if (still.matches) { this.fertig(); return; }
     clearTimeout(this.uhr); this.zeige(); Wetter.pruefe();
-    const lauf = this.lauf = {}, w = L.jahreszeiten.winter, n = $('nachtbild'), g = $('nachtboden');
+    const lauf = this.lauf = {}, w = ausgebaut(L.jahreszeiten.winter), n = $('nachtbild'), g = $('nachtboden');
     const wo = breit() && w.weit || w.ordner, hell = `${wo}/nacht-ruhig.jpg`, aus = `${wo}/${w.dunkel}`, pano = wo !== w.ordner;
     const px = pano ? v => (v + 80) / 2.55 : v => v, pb = pano ? v => v / 2.55 : v => v;
     n.innerHTML = g.innerHTML = '';
@@ -354,7 +360,7 @@ const Intro = {
       ziel.append(i);
     };
     schicht(n, aus, 0); schicht(g, aus, 0);
-    for (const [t, stellen] of pano ? [...w.dorflichter, ...this.lichter] : this.lichter) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
+    for (const [t, stellen] of [...w.dorflichter.filter(d => pano || d[1][0][0] > 0), ...this.lichter]) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
     // Alles liegt fertig gemalt unter der dunklen Decke, erst dann geht sie auf: beide Bilder erscheinen im selben Moment
     await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
     if (this.lauf !== lauf) return;
@@ -651,7 +657,7 @@ function zeige(neu) {
   tiefe();
 }
 function weg() {
-  const h = location.hash.slice(1), v = h.match(/^bild-(morgen|mittag|abend|nacht)-(ruhig|bewegt)$/);
+  const h = location.hash.slice(1), v = h.match(/^bild-(morgen|mittag|abend|nacht)-(ruhig|bewegt)(-dorf)?$/);
   if (blatt !== h) blattZu();
   if (h === 'willkommen') { zu(); zeige('heute'); Intro.spiele(); return; }
   if (h === 'fakt') { zu(); zeige('heute'); oeffneBlatt('fakt'); return; }
@@ -659,7 +665,7 @@ function weg() {
   if (h === 'brief' && briefe().length) { zu(); zeige('heute'); oeffneBlatt('brief'); return; }
   const fest = h.startsWith('tag-') && B.tage.find(t => 'tag-' + t.id === h);
   if (fest) { vorschauTag = fest.id; vorschau = fest.feuerwerk ? ['nacht', 'ruhig'] : vorschau; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // z. B. #tag-silvester
-  if (v) { vorschau = [v[1], v[2]]; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // Vorschau aller Bilder, z. B. #bild-abend-bewegt
+  if (v) { vorschau = [v[1], v[2]]; vorschauDorf = !!v[3]; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // Vorschau aller Bilder, z. B. #bild-abend-bewegt
   const inhalt = seite(h);
   if (inhalt) {
     if (offen === h) return;
@@ -700,7 +706,7 @@ document.addEventListener('visibilitychange', () => {
   lade('inhalt.json').then(d => { if (d.stand !== D.stand && (lange || (!offen && !blatt)) && !Intro.an && !document.hidden) location.reload(); }).catch(() => {});
 });
 still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pruefe(); });
-addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
+addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Arbeiter.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
 /* Fenster wird breit oder schmal: Bilder, Leinwände und Seiten neu ordnen */
 breitMq.addEventListener('change', () => {
   Voll.aus(); klasseBreit(); $('detail').style.top = ''; if (!D) return; const o = offen;

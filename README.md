@@ -94,6 +94,10 @@ Der Schlüssel zum Senden gehört nie in diesen Ordner.
 
 An die Adresse anhängen: `#bild-morgen-ruhig` (morgen, mittag, abend, nacht und ruhig, bewegt), `#tag-heiligabend`, `#tag-silvester`, `#willkommen`, `#fakt`, `#brief`
 
+## Dorf und Arbeiter
+
+Ab dem Tag in `ausbau.ab` (`landschaften.json`, Winter: 1. Januar 2027) zeigt die App die Bilder aus `bilder/winter/dorf`: neue Kirche, schönere Häuser, freie Plätze für später, dazu zwei Arbeiter (`arbeiter.js`). Einer hackt Holz, einer zimmert an einer Holzwand. Ab 20 Uhr ist Feierabend, dann brennen dort nur Laternen. Vorher ansehen: `#bild-mittag-ruhig-dorf`. Die alten Winterbilder braucht nach dem Stichtag niemand mehr außer `dach/`, `vorn.webp` und dem Übergang bis dahin.
+
 ## Regeln
 
 Keine Beträge, Stückzahlen, Kontodaten oder Nachnamen. Der Ordner und die Seite sind öffentlich.
