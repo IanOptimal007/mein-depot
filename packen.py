@@ -53,7 +53,8 @@ for f in('hack','bau'):
         le=lies(f'{T}{f}/{j}-leer.png')[...,:3].astype(np.float32);S=[]
         for i in range(n):
             p=lies(f'{T}{f}/{j}-{i:03d}.png')[...,:3].astype(np.float32);hh,ww=p.shape[:2];df=cv2.GaussianBlur(np.abs(p-le).max(-1),(0,0),1.1)
-            lo,hi=(6,15) if 'bewegt' not in j else (5,13);kern=(df>hi*1.3).astype(np.uint8);nz_,lb,stt,_=cv2.connectedComponentsWithStats(kern);gut=np.isin(lb,[q for q in range(1,nz_) if stt[q,4]>25]).astype(np.uint8);nahe=cv2.GaussianBlur(cv2.dilate(gut,np.ones((13,13))).astype(np.float32),(0,0),2)
+            lo,hi=(6,15) if 'bewegt' not in j else (5,13);kern=(df>hi*1.3).astype(np.uint8);nz_,lb,stt,_=cv2.connectedComponentsWithStats(kern);echt=lambda q:stt[q,1]+stt[q,3]>.28*hh or df[lb==q].max()>hi*4  # schwaches Rauschen oben in den Baeumen zaehlt nicht
+            gut=np.isin(lb,[q for q in range(1,nz_) if stt[q,4]>25 and echt(q)]).astype(np.uint8);nahe=cv2.GaussianBlur(cv2.dilate(gut,np.ones((13,13))).astype(np.float32),(0,0),2)
             a=np.clip((df-lo)/(hi-lo),0,1)*nahe;a=cv2.GaussianBlur(cv2.dilate(a,np.ones((3,3))),(0,0),.8)*weich(hh,ww,6);a[a<.02]=0;S.append((p,a));ys,xs=np.nonzero(a>.05)
             if len(xs):box=[min(box[0],xs.min()),min(box[1],ys.min()),max(box[2],xs.max()+1),max(box[3],ys.max()+1)]
         al[j]=S
