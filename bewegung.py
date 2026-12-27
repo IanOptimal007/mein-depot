@@ -28,21 +28,44 @@ def reihe(ab,*schritte):
     return B
 def hacken():
     """zuerst ein Schlag, bei dem das Scheit nur anreisst (0..n1), dann der Schlag, der es spaltet, dann ein neues Scheit"""
-    zu=[(H1,11,'w',62),(H1,1,'l',130),(H2,5,'e',36)]
-    a=[dict(H0,ms=700)]+reihe(H0,*zu,(H2,1,'l',150),(H0,8,'w',66))
-    b=[dict(H2,scheit=1.,fall=f,ms=46) for f in(.12,.32,.56,.80)]+[dict(H3,ms=260)]+reihe(H3,(H4,9,'w',66),(H5,7,'w',66),(H6,2,'l',70),(H7,9,'w',66),(H8,2,'l',70),(H0,10,'w',66))
+    zu=[(H1,9,'w',74),(H1,1,'l',130),(H2,5,'e',36)]
+    a=[dict(H0,ms=700)]+reihe(H0,*zu,(H2,1,'l',150),(H0,6,'w',80))
+    b=[dict(H2,scheit=1.,fall=f,ms=46) for f in(.12,.32,.56,.80)]+[dict(H3,ms=260)]+reihe(H3,(H4,7,'w',80),(H5,6,'w',78),(H6,1,'l',120),(H7,7,'w',80),(H8,1,'l',120),(H0,8,'w',80))
     return a,b
-# ---- Zimmern an der Holzwand. Oberkante der Wand WH_, Werkstueck bei y=-.60
-WO=.70
-def hau(P,w,hl=((.24,-.56,WO+.05),(1,0,0)),**k):
-    d=ax_(w,4);q=dict(ham=tuple(P),hamw=float(w),hand_r=(tuple(A(*P)+d*.07),tuple(d)),hand_l=hl,becken=(0,.08,-.09),beug=.40,dreh=.06,ruecken=(.52,.04,0),kopf=(.12,-.08),griff_l=.7,scheit=0.,ell_l=(.8,.3,-.8),ell_r=(-.9,.5,-.3),**FU);q.update(k);return q
-Z0=hau((-.10,-.30,.84),20)
-Z1=hau((-.12,-.22,1.08),88,ruecken=(.46,-.02,0),beug=.38,kopf=(.20,-.02))
-Z2=hau((-.09,-.30,.795),-4,ruecken=(.56,.06,0),beug=.41)
-ST=((.23,-.05,1.02),(.55,-.8,.1))
-Z3=hau((-.27,-.08,1.00),-64,((.14,-.205,1.53),(.95,.0,.35)),becken=(0,.02,0),beug=-.02,dreh=.0,ruecken=(-.06,.05,0),kopf=(.02,.25),griff_l=.5,ell_l=(.9,-.2,-.2),ell_r=(-.7,.6,-.6))
-Z4=dict(Z3,hand_l=((-.02,-.20,1.54),(.95,.0,.35)),kopf=(-.02,.30))
-Z5=dict(Z3,hand_l=((.30,-.30,1.05),(.5,-.6,.6)),kopf=(-.04,.62),dreh=.16,ruecken=(-.08,.16,0))
+# ---- Zimmern: Er nagelt Bretter an die Seitenwand des Schuppens. Die Wand steht bei y=-WY, der Hammer ist in der linken Hand (der Kamera zugewandt)
+WY,NH=.60,1.27
+FZ=dict(fuss_l=(.17,.06,0,.42),fuss_r=(-.15,-.16,0,-.22))
+def hau(P,w,hr=((-.20,-WY+.045,NH-.02),(-1,0,.1)),q=-4,**k):
+    d=ax_(w,q);r=dict(ham=tuple(P),hamw=float(w),hamq=float(q),hand_l=(tuple(A(*P)+d*.055),tuple(d)),hand_r=hr,becken=(0,.0,-.015),beug=.03,dreh=.10,ruecken=(.10,.06,0),kopf=(.12,-.06),griff_r=.30,ell_l=(.8,.5,-.5),ell_r=(-.8,.2,-.7),scheit=0.,**FZ);r.update(k);return r
+Z0=hau((.10,-.40,1.02),108)
+Z1=hau((.17,-.17,1.17),158,ruecken=(.02,.24,-.04),dreh=.16,becken=(.015,.025,-.01),kopf=(.14,-.16),ell_l=(.8,.8,.1))
+Z2=hau((.075,-WY+.085,.945),86,ruecken=(.15,-.02,0),becken=(-.01,-.012,-.02),kopf=(.13,-.02))
+Z2b=hau((.080,-.485,.965),92,ruecken=(.14,.0,0),becken=(-.01,-.010,-.02),kopf=(.13,-.02))
+# Pause: Schritt zurueck im Oberkoerper, Stirn wischen, das Werk ansehen
+Z3=hau((.26,-.10,.92),-62,((-.13,-.215,1.60),(-.95,.0,.35)),0,becken=(.02,.045,-.01),beug=-.02,dreh=.22,ruecken=(-.05,.18,0),kopf=(.0,.10),griff_r=.55,ell_r=(-.9,-.1,-.2),ell_l=(.7,.6,-.6))
+Z4=dict(Z3,hand_r=((.03,-.205,1.61),(-.95,.0,.35)),kopf=(-.02,.05))
+Z5=dict(Z3,hand_r=((-.26,-.20,1.02),(-.3,-.6,.6)),kopf=(-.06,-.34),dreh=.10,ruecken=(-.07,-.05,0),becken=(.0,.05,-.01))
+Z6=dict(Z3,hand_r=((-.27,-.16,.98),(-.3,-.6,.6)),kopf=(.02,.52),dreh=.26,ruecken=(-.04,.26,0),becken=(.03,.04,-.012))
 def zimmern():
-    a=[dict(Z0,ms=420)]+reihe(Z0,(Z1,6,'w',58),(Z2,4,'e',36),(Z2,1,'l',90),(Z0,4,'w',60))
-    b=reihe(Z0,(Z3,12,'w',66),(Z4,4,'w',90),(Z3,4,'w',90),(Z5,7,'w',66),(Z5,1,'l',1500),(Z0,13,'w',66));return a,b
+    a=[dict(Z0,ms=300)]+reihe(Z0,(Z1,6,'w',58),(Z2,4,'e',36),(Z2b,2,'a',44),(Z0,4,'w',56))
+    b=reihe(Z0,(Z3,7,'w',82),(Z4,3,'w',100),(Z3,2,'w',110),(Z5,6,'w',80),(Z5,1,'l',1300),(Z6,6,'w',82),(Z6,1,'l',1100),(Z0,9,'w',80));return a,b
+# ---- Gehen. t laeuft von 0 bis 1 ueber zwei Schritte, die Figur bleibt an der Stelle, der Boden zieht nach hinten (+y)
+def bein_(t,sl,hub,stand=.62):
+    """Fuss relativ zur Huefte: (y, Hoehe, Ferse, Zehen). Vorn ist -y"""
+    t%=1
+    if t<stand:
+        u=t/stand;y=(-.5+u)*sl*stand;ab=max(0,(u-.66)/.34)**1.5;auf=max(0,1-u/.14)
+        return y,.075*ab,.62*ab-.24*auf,.62*ab
+    u=(t-stand)/(1-stand);y0=.5*sl*stand;s=u*u*(3-2*u);h=math.sin(math.pi*u**.85)
+    return y0*(1-2*s),.075*(1-u)**2+hub*h,.62*(1-u)**1.6-.24*u**3,.62*(1-u)**4
+def schritt(t,sl=1.30,hub=.075,vor=.05,schwer=0.,**k):
+    """sl: Weg in zwei Schritten (Meter der Figur). schwer: 0 = locker, 1 = zieht eine Last"""
+    p={};w=2*math.pi*t
+    for q,vz,o in(('l',1,0.),('r',-1,.5)):
+        y,h,f,z=bein_(t+o,sl,hub);p['fuss_'+q]=(vz*.085,y+.05*schwer,h,vz*.10);p['ferse_'+q]=f;p['zeh_'+q]=z
+    # Becken: am tiefsten beim Aufsetzen, am hoechsten ueber dem Standbein, pendelt zur Standseite
+    p['becken']=(.022*math.sin(w+.2),-.02-.05*schwer,-.040-.030*schwer-.018*math.cos(2*w));sw=math.cos(w)
+    p.update(beug=vor*.6,dreh=.09*sw,neig=.030*math.sin(w),ruecken=(vor,-.17*sw*(1-.5*schwer),-.02*math.sin(w)),kopf=(-vor*.9-.02*math.cos(2*w),.08*sw),griff_l=.5,griff_r=.5)
+    for q,vz in(('l',1),('r',-1)):
+        a=vz*sw*.30-.06;p['hand_'+q]=((vz*(.27-.03*abs(sw)),-.06+.48*math.sin(-a),.90+.10*(1-math.cos(a))+.05*max(0,-a)),(vz*.15,-1,.25-a*.6));p['ell_'+q]=(vz*.55,.9,-.3)
+    p.update(k);return p

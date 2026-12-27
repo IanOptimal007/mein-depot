@@ -3,7 +3,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Euler,noise
 ar=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 SC=float(ar[0]);SPP=int(ar[1]);JOBS=ar[2].split(',');TEIL=ar[3] if len(ar)>3 else 'alles'   # alles | dorf | hof | hack | bau
-OFFEN=True   # Der linke Zaun endet frueher, dahinter liegt der Hackplatz
+OFFEN=True   # Links steht kein Zaun, dort liegen Hackplatz und Schuppen
 random.seed(4);np.random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;C=bpy.data.collections.new('w');S.collection.children.link(C)
@@ -162,7 +162,9 @@ TR=[tree(1),tree(2,3.9,1.05),tree(3,3.2,1.2),tree(5,4.3,1.25)]
 def dorfblick(x,y):
     """Blickschneise zum Dorf, auch vom Handybild aus zu sehen (x 0 bis .27). Hier und auf den PLAETZEN (dorf.py) steht nie ein Baum"""
     q=x/(y+17.2);return .9<y<27 and -.262<q<-.113
+WEG={(-3.75,-4.1),(-2.75,-5.0),(3.55,-1.2),(-4.2,.2)}   # Platz fuer Schuppen, Spuren und Lichterbaum
 def put(i,x,y,s,rz):
+    if (x,y) in WEG:[random.uniform(0,1) for _ in range(3)];return
     if dorfblick(x,y):[random.uniform(0,1) for _ in range(3)];return   # Zufall weiterzaehlen, damit alle anderen Baeume gleich bleiben
     o=bpy.data.objects.new('T',None);o.instance_type='COLLECTION';o.instance_collection=TR[i%4];o.location=(x,y,gh(x,y)-.12*s);o.scale=(s,s,s*random.uniform(.93,1.1));o.rotation_euler=(random.uniform(-.03,.03),random.uniform(-.03,.03),rz);C.objects.link(o)
 for i,(x,y,s) in enumerate([(-3.1,1.9,.92),(-2.2,4.0,1.0),(3.75,2.4,1.0),(2.9,5.2,1.1),(4.5,.3,.7),(-4.2,.2,.72),(-4.6,4.4,1.15),(5.1,5.0,1.1),(-.6,7.4,1.05),(-3.75,-4.1,.92),(4.15,-4.6,.50),(-2.75,-5.0,.30),(3.55,-1.2,.40)]):put(i,x,y,s,i*1.7)
@@ -282,9 +284,11 @@ def fence(pts):
             for h in(.24,.48):
                 za=gh(*a)+h;zb=z+h;L=d.length;pt=math.atan2(zb-za,L);c=((a.x+x)/2,(a.y+y)/2,(za+zb)/2);cyl(.030,L+.1,c,LOG,rot=(0,math.pi/2-pt,an),seg=8,wob=.008)
                 snowmesh([('s',(L/2*.96,.04,.032),(c[0],c[1],c[2]+.042),(0,-pt,an))],.014,3,.012,dscale=.12)
-fence([(-3.9,-2.75),(-3.1,-3.0),(-2.3,-3.2),(-1.5,-3.3)]+[(-.72,-3.35)][:0 if OFFEN else 1]);fence([(1.35,-3.35),(2.1,-3.15),(2.9,-2.9),(3.7,-2.55)])
+_v=set(C.objects);fence([(-3.9,-2.75),(-3.1,-3.0),(-2.3,-3.2),(-1.5,-3.3)]+[(-.72,-3.35)][:0 if OFFEN else 1]);
+if OFFEN:[bpy.data.objects.remove(o) for o in list(C.objects) if o not in _v]   # Der linke Zaun ist fuer die Baustelle abgebaut
+fence([(1.35,-3.35),(2.1,-3.15),(2.9,-2.9),(3.7,-2.55)])
 # kleiner Lichterbaum
-bx,by=-1.95,-1.55
+bx,by=3.02,-1.62   # steht rechts, links wird gebaut
 put(2,bx,by,.42,.4)
 for k in range(46):
     t=k/46;a=k*2.4;R=.50*(1-t)**.85+.02;ball(.019,(bx+math.cos(a)*R,by+math.sin(a)*R,gh(bx,by)+.18+t*1.12),BULB,sub=1)

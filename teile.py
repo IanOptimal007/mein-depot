@@ -1,17 +1,18 @@
 """Rechnet nur Ausschnitte des Panoramas. Ausgefuehrt mit exec in tal_w.py, vor der Schleife ueber die Stimmungen.
-hof: Hackplatz und Holzwand ohne Arbeiter, zum Einsetzen in die fertigen Bilder. dorf: linker Teil mit Dorf, Berge weggelassen (kommen aus berg/). hack und bau: Bilderfolgen der Arbeiter."""
+hof: die untere Bildhaelfte ohne Arbeiter, zum Einsetzen in die fertigen Bilder. licht: Fensterlicht umgeschaltet. mzug, mfrau: was die Laeufer verdeckt. dorf: linker Teil mit Dorf, Berge weggelassen (kommen aus berg/). hack und bau: Bilderfolgen der Arbeiter."""
 import json,os
 def rahmen(x0,x1,y0,y1):   # in Handybild-Breiten und -Hoehen
     r=S.render;r.use_border=True;r.use_crop_to_border=True;f=lambda x:(x-A_)/(B_-A_);r.border_min_x=f(x0);r.border_max_x=f(x1);r.border_min_y=1-y1;r.border_max_y=1-y0
-KASTEN=dict(hack=(.235,.435,.665,.875),bau=(.63,.80,.745,.918),hof=(-.06,1.45,.70,1.0),post=(.36,.60,.70,.90),dorf=(-.8,.36,.20,.80));Z_='/home/claude/blend/teile/'
+KASTEN=dict(hack=(.225,.435,.690,.880),bau=(.135,.320,.665,.830),hof=(-.8,1.75,.44,1.0),post=(.36,.60,.70,.90),dorf=(-.8,.36,.20,.80),licht=(.18,.92,.55,.86),zug=(.54,.96,.735,.900),frau=(.045,.265,.625,.735),mzug=(-.8,1.75,.66,.93),mfrau=(-.8,1.75,.56,.76));FEIN=140;Z_='/home/claude/blend/teile/'
 if TEIL!='alles':
     for o in bpy.data.objects:
         if o.name.startswith('berge'):o.hide_render=True
     if TEIL in KASTEN:rahmen(*KASTEN[TEIL])
-    if TEIL in('hof','post','hack','bau'):
+    if TEIL!='dorf':
         exec(open('/home/claude/blend/szene.py').read());exec(open('/home/claude/blend/platz.py').read())
 def teil_rechnen(j):
     os.makedirs(Z_+TEIL,exist_ok=True);t=time.time()
     if TEIL=='dorf':
         S.render.filepath=f'{Z_}dorf/{j}.png';bpy.ops.render.render(write_still=True);print('FERTIG',j,round(time.time()-t),flush=True);return
-    (hof_rechnen if TEIL in('hof','post') else arbeiter_rechnen)(j,t)
+    if TEIL[0]=='m':return maske_rechnen()
+    (hof_rechnen if TEIL in('hof','post','licht') else geht_rechnen if TEIL in BAHN else arbeiter_rechnen)(j,t)
