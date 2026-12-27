@@ -45,6 +45,15 @@ Die Glocke oben rechts (am MacBook unten links, früher eine Glühbirne, „Lamp
 
 Golden scheint sie nur, wenn etwas Neues da ist. Sonst steht dort „Gerade nichts Neues“ mit den letzten drei Mitteilungen. Gemerkt wird das je Gerät. Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Beim Feuerwerk bleibt die Glocke ruhig, bei reduzierter Bewegung steht der Schein still.
 
+## Seit dem letzten Besuch
+
+Ganz oben auf der Startseite steht ein Satz, was seit dem letzten Öffnen dazugekommen ist, mit einem Knopf zu allem Neuen (`besuchssatz` in `app.js`). Grundlage sind die Mitteilungen der Glocke, beide zeigen immer dieselbe Liste. Ein neuer Besuch beginnt nach 30 Minuten Pause. Gemerkt wird das je Gerät (`depot-besuch`), beim allerersten Öffnen steht dort nichts.
+
+- Kam nichts dazu, steht das dort. Wartet noch etwas Ungesehenes von früher, steht das dabei.
+- Hat sie das Neue gesehen, verschwindet der Satz bis zum nächsten Besuch. Ob etwas gelesen ist, sagt nur der Tagesstatus.
+- Steht das einzige Neue schon direkt darunter im Tagesstatus oder als Thema der Woche, ist der Satz nicht antippbar.
+- Sind die Nachrichten älter als fünf Tage, steht dort nichts.
+
 ## Gut oder schlecht
 
 Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, unklar), `fuer` (welche ihrer Anlagen, passend nach „Eher gut für“) und `satz` (warum, höchstens 180 Zeichen). Sie steht auf der Karte, in der Glocke und ganz oben auf der Seite.

@@ -400,6 +400,14 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .kette li::before{content:counter(schritt);position:absolute;z-index:1;top:-3px;left:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#3f7380,var(--petrol));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -5px var(--petrol)}
 .kette li:not(:last-child)::after{content:"";position:absolute;top:31px;bottom:3px;left:15.5px;width:3px;border-radius:3px;background:linear-gradient(180deg,#7fa0a9,#cfdade)}
 .kette span{display:block;margin-top:2px}
+/* Seit dem letzten Besuch: ein Satz und ein Knopf, ohne eigenen Kasten */
+.besuch{margin:-8px 0 16px}
+.besuch a,.besuch p{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 14px 0 22px;color:var(--petrol);line-height:1.35;text-decoration:none}
+.besuch small,.besuch b{display:block}.besuch small{font-size:1rem;color:var(--grau)}.besuch b{font-weight:600;text-wrap:balance}
+.besuch i{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;min-width:44px;height:44px;border-radius:99px;color:#fff;font-style:normal;font-weight:600;background:linear-gradient(180deg,#2b5b6b,#17323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 18px -10px #17323d}
+.besuch i::after{content:"";width:9px;height:9px;margin-left:-3px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.besuch em{display:none;font-style:normal}.besuch a:active i{transform:scale(.96)}
+.breit .besuch a{padding-right:0}.breit .besuch i{padding:0 18px}.breit .besuch em{display:block}.breit .besuch a:hover i{background:linear-gradient(180deg,#346a7c,#1d3f4d)}
 /* Kleiner Weg zum Thema der Woche, direkt unter dem Tagesstatus */
 .wochenweg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:14px;padding:14px 22px;border-radius:22px;color:var(--petrol);text-decoration:none;line-height:1.35;background:linear-gradient(180deg,#fff,#f7f9fa);box-shadow:inset 0 0 0 1px var(--linie),0 10px 22px -18px rgba(23,50,61,.45)}
 .wochenweg::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}

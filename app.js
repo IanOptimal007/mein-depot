@@ -162,6 +162,7 @@ function leuchten() {
   const neu = neues().length > 0;
   $('glocke').classList.toggle('neu', neu && !Wetter.feuer);
   $('glocke').setAttribute('aria-label', neu ? 'Neue Mitteilungen' : 'Mitteilungen');
+  zeichneBesuch();
 }
 
 /* Schnee zum Anfassen (schneehaus.js) läuft immer zusammen mit Winter */
@@ -263,6 +264,33 @@ function gesehen(liste) {
   Speicher.merke('gesehen', [...(Speicher.lies('gesehen') || []), ...k].slice(-60));
   leuchten();
 }
+/* ---------- Seit dem letzten Besuch ---------- */
+/* Nur auf diesem Gerät gemerkt. Nach einer halben Stunde Pause beginnt ein neuer Besuch. basis: was sie beim letzten Besuch schon in der App hatte,
+   kennt: was bis jetzt in der App war. Beim allerersten Mal gibt es keine basis, dann steht hier nichts */
+const PAUSE = 18e5;
+let basis = null, warWeg = true, geprueft = true; // geprueft: nach einer Pause erst etwas sagen, wenn klar ist, ob es neuere Nachrichten gibt
+function besuch() {
+  if (document.hidden && warWeg) return; // ein Fenster im Hintergrund ist kein Besuch
+  warWeg = document.hidden;
+  const m = Speicher.lies('besuch'), keys = mitteilungen().map(x => x.key);
+  basis = m ? (Date.now() - m.zuletzt > PAUSE ? m.kennt : m.basis) : null;
+  Speicher.merke('besuch', { zuletzt: Date.now(), basis, kennt: [...new Set([...(m?.kennt || []).filter(k => !keys.includes(k)), ...keys])].slice(-80) });
+}
+const istDazugekommen = x => !basis || !basis.includes(x.key);
+const ZAHLEN = ['', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+/* Ein Satz und ein Knopf zu allem Neuen, dieselbe Liste wie in der Glocke. Hat sie das Neue gesehen, verschwindet beides */
+function besuchssatz() {
+  if (!basis || !geprueft || alt()) return '';
+  const offenes = neues(), dazu = offenes.filter(istDazugekommen), kamEtwas = mitteilungen().some(istDazugekommen);
+  const viele = (l, neue = '') => `${ZAHLEN[l.length] || l.length} ${neue}${l.every(x => !x.art) ? 'Nachricht' : 'Mitteilung'}${l.length === 1 ? '' : 'en'}`.replace(/^./, c => c.toUpperCase());
+  if (kamEtwas && !offenes.length) return '';
+  const wann = kamEtwas && !dazu.length ? 'Noch nicht gesehen' : 'Seit deinem letzten Besuch';
+  const was = dazu.length ? viele(dazu, 'neue ') : kamEtwas ? viele(offenes) : 'Nichts Neues.' + (offenes.length ? ` ${viele(offenes)} ${offenes.length === 1 ? 'wartet' : 'warten'} noch.` : '');
+  // Steht das einzige Neue schon direkt darunter, braucht es keinen zweiten Weg dorthin
+  const direkt = offenes.length === 1 && $('oben').querySelector(`a[href="#${CSS.escape(offenes[0].ziel)}"]`), text = `<span><small>${wann}</small><b>${was}</b></span>`;
+  return offenes.length && !direkt ? `<a href="#neu">${text}<i><em>Alles ansehen</em></i></a>` : `<p>${text}</p>`;
+}
+function zeichneBesuch() { const b = $('besuch'); if (!b) return; const h = besuchssatz(); if (b.innerHTML !== h) b.innerHTML = h; b.hidden = !h; }
 /* Gelesen ist etwas erst, wenn sie die ganze Seite geöffnet hat. Die Überschrift in der Glocke reicht nicht. Neuer Titel oder neues Datum: wieder ungelesen */
 const leseKey = n => `${kennung(n)}|${n.datum || ''}`;
 const istGelesen = n => (Speicher.lies('gelesen') || []).includes(leseKey(n));
@@ -270,15 +298,15 @@ function gelesen(id) {
   const n = [...D.nachrichten, ...beobachtet(), ...wochenthemen(), ...D.termine].find(x => x.id === id);
   if (!n || istGelesen(n)) return;
   Speicher.merke('gelesen', [...(Speicher.lies('gelesen') || []), leseKey(n)].slice(-120));
-  $('oben').innerHTML = oben(); $('gelesenes').innerHTML = wochenweg(true);
+  $('oben').innerHTML = oben(); $('gelesenes').innerHTML = wochenweg(true); zeichneBesuch();
 }
 /* Das Blatt der Glocke: Neues, sonst "Gerade nichts Neues" und die letzten Mitteilungen */
-const NEU_HOECHSTENS = 5;
 function neuBlatt(neu) {
   const knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>', art = t => t ? `<p class="art">${esc(t)}</p>` : '', zeile = x => x.zeile ? `<p>${esc(x.zeile)}</p>` : '';
   const liste = (l, wann) => `<div class="liste">${l.map(x => `<a class="karte" href="#${esc(x.ziel)}">${art([x.art, wann && !/^Termin am|^Heute/.test(x.art) && datumJahr(x.datum)].filter(Boolean).join(', '))}<h3>${esc(x.titel)}</h3>${zeile(x)}${wirkung(x)}</a>`).join('')}</div>`;
   if (neu.length === 1) { const x = neu[0]; return `<div class="tafel">${art(x.art || 'Neu für dich')}<h2 id="bl-titel" tabindex="-1">${esc(x.titel)}</h2>${zeile(x)}${wirkung(x, 'p')}${Extra.knopf}<a class="fertig" href="#${esc(x.ziel)}">${x.knopf}</a>${knoepfe}</div>`; }
-  if (neu.length) return `<div class="tafel"><h2 id="bl-titel" tabindex="-1">Das ist neu.</h2>${liste(neu.slice(0, NEU_HOECHSTENS))}${neu.length > NEU_HOECHSTENS ? '<p class="leise">Alles Weitere steht unter Heute und Anlagen.</p>' : ''}${Extra.knopf}${knoepfe}</div>`;
+  const dazu = neu.filter(istDazugekommen), vorher = neu.filter(x => !istDazugekommen(x)); // zuerst, was seit dem letzten Besuch dazukam
+  if (neu.length) return `<div class="tafel"><h2 id="bl-titel" tabindex="-1">${dazu.length ? 'Das ist neu.' : 'Das hast du noch nicht gesehen.'}</h2>${dazu.length ? liste(dazu) : ''}${dazu.length && vorher.length ? '<p class="leise">Das hast du letztes Mal noch nicht angesehen.</p>' : ''}${vorher.length ? liste(vorher) : ''}${Extra.knopf}${knoepfe}</div>`;
   const letzte = mitteilungen().sort((a, b) => tag(b.datum) - tag(a.datum)).slice(0, 3);
   return `<div class="tafel"><h2 id="bl-titel" tabindex="-1">Gerade nichts Neues.</h2>${letzte.length ? `<p class="leise">Das waren die letzten Mitteilungen.</p>${liste(letzte, true)}` : ''}${knoepfe}</div>`;
 }
@@ -500,9 +528,10 @@ const oben = () => tagesstatus() + wochenweg(false);
 
 function zeichne() {
   const k = kommende();
-  $('heute-karte').innerHTML = `<div id="oben">${oben()}</div>
+  $('heute-karte').innerHTML = `<div id="besuch" class="besuch" hidden></div><div id="oben">${oben()}</div>
     <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div><div id="gelesenes">${wochenweg(true)}</div>
     ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
+  zeichneBesuch();
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
   $('gleich').innerHTML = k[0] ? `<a href="#${esc(k[0].id)}"><small>Als Nächstes</small><b>${datum(k[0].datum)}, ${inTagen(k[0].datum).replace(/^./, c => c.toLowerCase())}</b><span>${esc(k[0].titel)}</span></a>` : '';
 
@@ -724,7 +753,7 @@ document.addEventListener('touchstart', () => {}, { passive: true }); // lässt 
 let gezeichnet = '';
 function auffrischen() {
   if (!D) return;
-  landschaft();
+  besuch(); landschaft();
   if (gezeichnet !== String(heute())) { gezeichnet = String(heute()); zeichne(); }
   Wetter.pruefe();
 }
@@ -736,8 +765,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) verlassen = Date.now();
   const lange = Date.now() - verlassen > 144e5;
   if (document.hidden || !D || Date.now() - geladen < 18e5) return;
-  geladen = Date.now();
-  lade('inhalt.json').then(d => { if (d.stand !== D.stand && (lange || (!offen && !blatt)) && !Intro.an && !document.hidden) location.reload(); }).catch(() => {});
+  geladen = Date.now(); geprueft = false; zeichneBesuch();
+  lade('inhalt.json').then(d => { geprueft = d.stand === D.stand; zeichneBesuch(); if (d.stand !== D.stand && (lange || (!offen && !blatt)) && !Intro.an && !document.hidden) location.reload(); }).catch(() => {});
 });
 still.addEventListener('change', () => { if (D) landschaft(); tiefe(); Wetter.pruefe(); });
 addEventListener('resize', () => { if (Winter.laeuft()) Winter.mass(); if (SchneeHaus.laeuft()) SchneeHaus.mass(); if (Leben.laeuft()) Leben.mass(); Arbeiter.mass(); Feuerwerk.mass(); if (Himmel.laeuft()) Himmel.mass(); });
