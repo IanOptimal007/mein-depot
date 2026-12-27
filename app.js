@@ -157,13 +157,11 @@ function haus(b) {
   }
   if (f.schneemann) $('blase').style.bottom = ((1 - f.schneemann[1]) * 100).toFixed(2) + '%';
 }
-/* Glühbirne: "neu" hat einen dezenten goldenen Schein, "an" glimmt für den Fakt. Beim Feuerwerk und nach dem Lesen bleibt sie ruhig */
+/* Glühbirne: führt immer zu den Mitteilungen. Nur bei Neuem hat sie einen dezenten goldenen Schein, beim Feuerwerk bleibt sie ruhig */
 function leuchten() {
-  const l = $('lampe'), neu = neues().length > 0;
-  l.classList.toggle('neu', neu && !Wetter.feuer);
-  l.classList.toggle('an', !neu && !Wetter.feuer && !faktHeute().gelesen && Speicher.lies('neuigkeit') !== tagKey());
-  l.setAttribute('href', neu ? '#neu' : '#fakt');
-  l.setAttribute('aria-label', neu ? 'Es gibt etwas Neues' : 'Fakt des Tages');
+  const neu = neues().length > 0;
+  $('lampe').classList.toggle('neu', neu && !Wetter.feuer);
+  $('lampe').setAttribute('aria-label', neu ? 'Neue Mitteilungen' : 'Mitteilungen');
 }
 
 /* Schnee zum Anfassen (schneehaus.js) läuft immer zusammen mit Winter */
@@ -234,25 +232,35 @@ function faktHeute() {
   return { f, gelesen: false };
 }
 const quelle = q => /^https:\/\//.test(q?.url) ? `<div class="quellen">Quelle<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.name)}</a></div>` : '';
-/* ---------- Neues in der Lampe ---------- */
+/* ---------- Mitteilungen in der Lampe ---------- */
 /* Neu ist, was sie auf diesem Gerät noch nicht gesehen hat. Ein neuer Titel zählt als neue Nachricht */
 const kennung = n => `${n.id}|${n.titel}`;
 const beobachtet = () => Array.isArray(D?.beobachtet) ? D.beobachtet : [];
 /* Thema der Woche: steht ab seinem Sonntag in der App, das neueste zuerst */
 const wochenthemen = () => (Array.isArray(D?.wochenthemen) ? D.wochenthemen : []).filter(w => abstand(w.datum) <= 0);
-const sorte = n => n.thema ? 'Zum Beobachten' : n.warum ? 'Thema der Woche' : '';
-function alleNachrichten() {
-  const [erste, ...rest] = beobachtet().filter(n => -abstand(n.datum) <= 7);
-  return [...wochenthemen().slice(0, 1).filter(w => -abstand(w.datum) < 7), ...(erste ? [erste] : []), ...D.nachrichten, ...rest];
+/* Was sie sich ansehen soll, das Wichtigste zuerst. Dieselben Anlässe wie auswahl() in werkzeug/melden.py, danach die übrigen Nachrichten.
+   Jeder Eintrag: key (merkt sich "gesehen"), ziel (Adresse), art (kleine Zeile darüber), titel, zeile, knopf, datum */
+function mitteilungen() {
+  const woche = x => abstand(x.datum) <= 0 && -abstand(x.datum) < 7, st = frisch() ? D.heute.status : null, h = D.heute.hinweis, b = briefe()[0];
+  const nachricht = (n, art = '') => ({ key: kennung(n), ziel: n.id, art, titel: n.titel, zeile: n.zeile, wirkung: n.wirkung, knopf: 'Ganze Nachricht lesen', datum: n.datum || D.stand });
+  const termin = t => ({ key: `termin-${t.id}-${t.datum}`, ziel: t.id, art: abstand(t.datum) === 0 ? 'Heute' : `Termin am ${datum(t.datum)}`, titel: t.titel, zeile: abstand(t.datum) === 0 ? t.heute : t.zeile, knopf: 'Mehr zum Termin', datum: D.stand });
+  const zumBeobachten = beobachtet().filter(woche).map(n => nachricht(n, 'Zum Beobachten')), news = [...D.nachrichten.map(n => nachricht(n)), ...zumBeobachten];
+  const zuerst = stufe => st?.stufe === stufe ? [news.find(n => n.ziel === st.ziel), ...kommende().filter(t => t.id === st.ziel).map(termin)] : [];
+  const l = [...zuerst('wichtig'), ...kommende().filter(t => t.wichtig && abstand(t.datum) === 0).map(termin),
+    h && abstand(h.bis) >= 0 && abstand(h.bis) <= 2 && { key: `hinweis-${h.ziel}-${h.bis}`, ziel: h.ziel, art: 'Erinnerung', titel: h.text, zeile: '', knopf: 'Mehr dazu', datum: D.stand },
+    ...(D.geaendert || []).filter(woche).map(g => ({ key: `anders-${g.ziel}-${g.datum}`, ziel: g.ziel, art: 'Termin geändert', titel: g.titel, zeile: `Vorher: ${g.vorher}. Jetzt: ${g.jetzt}.`, knopf: 'Mehr zum Termin', datum: g.datum })),
+    b && woche(b) && { key: kennung(b), ziel: 'brief', art: b.von === 'Dein Tal' ? 'Wochenrückblick' : `Ein Brief von ${b.von}`, titel: b.titel, zeile: b.von === 'Dein Tal' ? 'Die Woche in ein paar Sätzen.' : '', knopf: 'Brief lesen', datum: b.datum },
+    ...wochenthemen().slice(0, 1).filter(woche).map(w => nachricht(w, 'Thema der Woche')), ...zuerst('wissen'), ...zumBeobachten.slice(0, 1), ...news].filter(Boolean);
+  return l.filter((x, i) => l.findIndex(y => y.ziel === x.ziel) === i);
 }
-const neues = () => { const g = Speicher.lies('gesehen') || []; return alt() ? [] : alleNachrichten().filter(n => !g.includes(kennung(n))); };
+const istGesehen = x => (Speicher.lies('gesehen') || []).includes(x.key) || (x.ziel === 'brief' && !istBriefUngelesen());
+const neues = () => alt() ? [] : mitteilungen().filter(x => !istGesehen(x));
 /* Beim ersten Mal ist nur das Neueste zum Beobachten neu, der Rest gilt als bekannt. Sonst wäre alles auf einmal neu */
 function neuesStart() { if (!Speicher.lies('gesehen')) Speicher.merke('gesehen', [...beobachtet().slice(1), ...D.nachrichten].map(kennung)); }
 function gesehen(liste) {
-  const offeneNeue = neues().map(kennung), k = liste.map(kennung);
-  if (!k.some(x => offeneNeue.includes(x))) return;
-  Speicher.merke('gesehen', [...(Speicher.lies('gesehen') || []).filter(x => !k.includes(x)), ...k].slice(-60));
-  Speicher.merke('neuigkeit', tagKey());
+  const k = liste.filter(x => !istGesehen(x)).map(x => x.key);
+  if (!k.length) return;
+  Speicher.merke('gesehen', [...(Speicher.lies('gesehen') || []), ...k].slice(-60));
   leuchten();
 }
 /* Gelesen ist etwas erst, wenn sie die ganze Seite geöffnet hat. Die Überschrift in der Lampe reicht nicht. Neuer Titel oder neues Datum: wieder ungelesen */
@@ -262,13 +270,17 @@ function gelesen(id) {
   const n = [...D.nachrichten, ...beobachtet(), ...wochenthemen(), ...D.termine].find(x => x.id === id);
   if (!n || istGelesen(n)) return;
   Speicher.merke('gelesen', [...(Speicher.lies('gelesen') || []), leseKey(n)].slice(-120));
-  $('oben').innerHTML = oben();
+  $('oben').innerHTML = oben(); $('gelesenes').innerHTML = wochenweg(true);
 }
-let zuletztNeu = [];                     // damit das Blatt beim Zurückgehen noch da ist
-function neuBlatt(l) {
-  const art = n => sorte(n) ? `<p class="art">${sorte(n)}</p>` : '', knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>';
-  if (l.length === 1) return `<div class="tafel"><p class="art">${sorte(l[0]) || 'Neu für dich'}</p><h2 id="bl-titel" tabindex="-1">${esc(l[0].titel)}</h2><p>${esc(l[0].zeile)}</p>${wirkung(l[0], 'p')}${Extra.knopf}<a class="fertig" href="#${esc(l[0].id)}">Ganze Nachricht lesen</a>${knoepfe}</div>`;
-  return `<div class="tafel"><p class="art">Neu für dich</p><h2 id="bl-titel" tabindex="-1">Das ist neu.</h2><div class="liste">${l.slice(0, 3).map(n => `<a class="karte" href="#${esc(n.id)}">${art(n)}<h3>${esc(n.titel)}</h3><p>${esc(n.zeile)}</p>${wirkung(n)}</a>`).join('')}</div>${l.length > 3 ? '<p class="leise">Alles Weitere steht auf der Startseite.</p>' : ''}${Extra.knopf}${knoepfe}</div>`;
+/* Das Blatt der Lampe: Neues, sonst "Gerade nichts Neues" und die letzten Mitteilungen */
+const NEU_HOECHSTENS = 5;
+function neuBlatt(neu) {
+  const knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>', art = t => t ? `<p class="art">${esc(t)}</p>` : '', zeile = x => x.zeile ? `<p>${esc(x.zeile)}</p>` : '';
+  const liste = (l, wann) => `<div class="liste">${l.map(x => `<a class="karte" href="#${esc(x.ziel)}">${art([x.art, wann && !/^Termin am|^Heute/.test(x.art) && datumJahr(x.datum)].filter(Boolean).join(', '))}<h3>${esc(x.titel)}</h3>${zeile(x)}${wirkung(x)}</a>`).join('')}</div>`;
+  if (neu.length === 1) { const x = neu[0]; return `<div class="tafel">${art(x.art || 'Neu für dich')}<h2 id="bl-titel" tabindex="-1">${esc(x.titel)}</h2>${zeile(x)}${wirkung(x, 'p')}${Extra.knopf}<a class="fertig" href="#${esc(x.ziel)}">${x.knopf}</a>${knoepfe}</div>`; }
+  if (neu.length) return `<div class="tafel"><h2 id="bl-titel" tabindex="-1">Das ist neu.</h2>${liste(neu.slice(0, NEU_HOECHSTENS))}${neu.length > NEU_HOECHSTENS ? '<p class="leise">Alles Weitere steht unter Heute und Anlagen.</p>' : ''}${Extra.knopf}${knoepfe}</div>`;
+  const letzte = mitteilungen().sort((a, b) => tag(b.datum) - tag(a.datum)).slice(0, 3);
+  return `<div class="tafel"><h2 id="bl-titel" tabindex="-1">Gerade nichts Neues.</h2>${letzte.length ? `<p class="leise">Das waren die letzten Mitteilungen.</p>${liste(letzte, true)}` : ''}${knoepfe}</div>`;
 }
 /* Vom Blatt direkt zur Nachricht. Zurück führt dann auf die Startseite und nicht noch einmal auf das Blatt */
 $('blatt').addEventListener('click', e => {
@@ -279,7 +291,7 @@ $('blatt').addEventListener('click', e => {
 /* Ein Blatt für alles: 'neu', 'fakt' oder 'brief'. Der Name ist auch die Adresse (#neu, #fakt, #brief) */
 function oeffneBlatt(art) {
   if (blatt) return;
-  const { f } = faktHeute(), b = $('blatt'), brief = art === 'brief' && briefe()[0], neu = art === 'neu' && (neues().length ? neues() : zuletztNeu); blatt = art;
+  const { f } = faktHeute(), b = $('blatt'), brief = art === 'brief' && briefe()[0], neu = art === 'neu' && neues(); blatt = art;
   b.getAnimations({ subtree: true }).forEach(a => a.cancel());
   b.innerHTML = neu ? neuBlatt(neu) : brief ? `<div class="tafel papier"><p class="art">${brief.von === 'Dein Tal' ? 'Ein Brief aus deinem Tal' : `Ein Brief von ${esc(brief.von)}`}</p><h2 id="bl-titel" tabindex="-1">${esc(brief.titel)}</h2>${briefText(brief)}${Extra.knopf}<button type="button" class="fertig" id="bl-zu">Schließen</button></div>`
     : `<div class="tafel"><p class="art">Fakt des Tages</p><h2 id="bl-titel" tabindex="-1">${esc(f.titel)}</h2><p>${esc(f.text)}</p>
@@ -291,23 +303,25 @@ function oeffneBlatt(art) {
     b.firstChild.animate({ transform: ['translateY(40px) scale(.96)', 'none'] }, { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)' });
   }
   $('bl-titel').focus({ preventScroll: true });
-  if (neu) { zuletztNeu = neu; gesehen(neu); Wetter.pruefe(); return; }
-  if (brief) { briefGelesen(brief); Wetter.pruefe(); return; }
+  if (neu) { gesehen(neu); Wetter.pruefe(); return; }
+  if (brief) { briefGelesen(brief); leuchten(); Wetter.pruefe(); return; }
   Speicher.merke('fakt', { tag: tagKey(), id: f.id, gelesen: true });
   Speicher.merke('fakten', [...(Speicher.lies('fakten') || []).filter(i => i !== f.id), f.id]);
-  zeichneFakten(); leuchten(); Wetter.pruefe();
+  zeichneFakten(); Wetter.pruefe();
 }
 function blattZu() {
   if (!blatt) return;
-  const b = $('blatt'), von = blatt === 'brief' ? 'h-post' : 'lampe'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
+  const b = $('blatt'), von = { brief: 'h-post', fakt: 'faktkarte' }[blatt] || 'lampe'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
   const ende = () => { if (!blatt) { b.hidden = true; b.innerHTML = ''; } };
   if (still.matches) ende(); else b.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' }).onfinish = e => { ende(); e.target.cancel(); };
-  $(von).focus({ preventScroll: true });
+  $(von)?.focus({ preventScroll: true });
   Wetter.pruefe();
 }
 $('blatt').addEventListener('click', e => { if (e.target === $('blatt')) schliessen(); });
 let alleFakten = false;
 function zeichneFakten() {
+  const { f } = faktHeute();
+  $('faktheute').innerHTML = `<h2>Fakt des Tages</h2><a class="karte" id="faktkarte" href="#fakt"><h3>${esc(f.titel)}</h3><p>${esc(f.text)}</p></a>`;
   const g = (Speicher.lies('fakten') || []).map(i => F.fakten.find(f => f.id === i)).filter(Boolean).reverse();
   $('fakten').innerHTML = '<h2>Deine Fakten</h2>' + (g.length ? '' : '<p class="leise">Hier sammeln sich die Fakten, die du schon gelesen hast.</p>')
     + g.slice(0, alleFakten ? 99 : 5).map((f, i) => `<div class="begriff"><button type="button" id="k${i}" aria-expanded="false" aria-controls="m${i}">${esc(f.titel)}</button><div class="falte" id="m${i}"><div><p>${esc(f.text)}</p><p><b>Was du daraus mitnimmst:</b> ${esc(f.mitnehmen)}</p>${quelle(f.quelle)}</div></div></div>`).join('')
@@ -441,7 +455,7 @@ function weg_(w) {
 
 /* Zum Beobachten: Themen aus beobachten.json. Eigene Datei, damit die abendliche Aktualisierung sie nicht anfasst */
 const themen = () => Array.isArray(Beob?.themen) ? Beob.themen : [];
-const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><p>Nur zum Anschauen. Nichts davon hast du gekauft.</p><div class="liste">${themen().map(t => karte(t, marke(t.hintergrund ? 'Nur zum Wissen' : 'Gehört dir nicht'))).join('')}</div></section>` : '';
+const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><div class="liste">${themen().map(t => karte(t)).join('')}</div></section>` : '';
 /* Einschätzung je Thema aus inhalt.json, von der abendlichen Aktualisierung gepflegt. Der Hinweis darunter steht immer da */
 const einschaetzung = id => (D.einschaetzungen || []).find(x => x.thema === id);
 const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was heißt das für dich?</h2><span class="art">${esc(e.lage)}</span><p>${esc(e.fazit)}</p>${firmenListe([{ name: hintergrund ? 'Die gute Seite' : 'Das spricht dafür', was: e.dafuer }, { name: hintergrund ? 'Die schwierige Seite' : 'Das spricht dagegen', was: e.dagegen }, { name: 'Das könnte es ändern', was: e.wende }])}<p class="vorbehalt">Das ist eine Analyse und keine Kaufempfehlung. Es kann auch anders kommen. Sprich vor jedem Kauf mit Ian.</p><p class="klein">Stand: ${datumJahr(e.datum)}</p></div>` : '';
@@ -477,17 +491,17 @@ function tagesstatus() {
   return `<section class="status ${fertig && !(termin && t.wichtig) ? 'ruhig' : stufe || 'ohne'}" aria-label="So ist es heute">${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${fertig ? HAKEN : STATUS[stufe][2]}</svg></i>${fertig ? 'Schon gelesen' : STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2><p>${esc(text)}</p>${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
 }
 
-/* Thema der Woche: bleibt bis zur nächsten Ausgabe auf der Startseite, auch nach dem Lesen. Fällt eine Ausgabe aus, längstens zwei Wochen */
-function wochenweg() {
+/* Thema der Woche: bleibt bis zur nächsten Ausgabe auf der Startseite. Ungelesen direkt unter dem Status, gelesen erst unter den Nachrichten. Fällt eine Ausgabe aus, längstens zwei Wochen */
+function wochenweg(schonGelesen) {
   const w = wochenthemen().find(x => -abstand(x.datum) < 14);
-  return w ? `<a class="wochenweg" href="#${esc(w.id)}"><span><small>Thema der Woche${istGelesen(w) ? ', schon gelesen' : ''}</small><b>${esc(w.titel)}</b></span></a>` : '';
+  return w && istGelesen(w) === schonGelesen ? `<a class="wochenweg" href="#${esc(w.id)}"><span><small>Thema der Woche</small><b>${esc(w.titel)}</b></span></a>` : '';
 }
-const oben = () => tagesstatus() + wochenweg();
+const oben = () => tagesstatus() + wochenweg(false);
 
 function zeichne() {
   const k = kommende();
   $('heute-karte').innerHTML = `<div id="oben">${oben()}</div>
-    <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
+    <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div><div id="gelesenes">${wochenweg(true)}</div>
     ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
   $('gleich').innerHTML = k[0] ? `<a href="#${esc(k[0].id)}"><small>Als Nächstes</small><b>${datum(k[0].datum)}, ${inTagen(k[0].datum).replace(/^./, c => c.toLowerCase())}</b><span>${esc(k[0].titel)}</span></a>` : '';
@@ -505,6 +519,7 @@ function zeichne() {
 
   const w = D.wissen;
   $('v-wissen').innerHTML = `${band()}<h1>Gut zu wissen.</h1><div class="liste">${karte(w.sturm).replace('karte', 'karte dunkel')}${karte(w.ausblick)}${Extra.jahreKarte() ? karte(Extra.jahreKarte()) : ''}</div>
+    <section class="beobachten" id="faktheute" aria-label="Fakt des Tages"></section>
     ${wochenthemen().length ? `<section class="beobachten" aria-label="Thema der Woche"><h2>Thema der Woche</h2><div class="liste">${wochenthemen().slice(0, 4).map(t => karte(t)).join('')}</div></section>` : ''}
     <div class="begriffe"><h2>Begriffe</h2>${w.begriffe.map((b, i) => `<div class="begriff"><button type="button" id="b${i}" aria-expanded="false" aria-controls="f${i}">${esc(b.frage)}</button><div class="falte" id="f${i}"><p>${esc(b.antwort)}</p></div></div>`).join('')}</div>
     <div class="begriffe" id="fakten"></div>
@@ -518,7 +533,7 @@ function zeichne() {
 $('v-wissen').addEventListener('click', e => {
   const b = e.target.closest('.begriff > button'); if (!b) return;
   b.setAttribute('aria-expanded', b.parentNode.classList.toggle('auf'));
-  if (b.closest('#briefe')) briefGelesen(briefe()[+b.id.slice(1)]);
+  if (b.closest('#briefe')) { briefGelesen(briefe()[+b.id.slice(1)]); leuchten(); }
 });
 
 /* ---------- Mitteilungen ---------- */
@@ -679,8 +694,8 @@ function weg() {
   const h = location.hash.slice(1), v = h.match(/^bild-(morgen|mittag|abend|nacht)-(ruhig|bewegt)(-dorf)?$/);
   if (blatt !== h) blattZu();
   if (h === 'willkommen') { zu(); zeige('heute'); Intro.spiele(); return; }
-  if (h === 'fakt') { zu(); zeige('heute'); oeffneBlatt('fakt'); return; }
-  if (h === 'neu') { zu(); zeige('heute'); if (neues().length || zuletztNeu.length) oeffneBlatt('neu'); else history.replaceState(null, '', '#heute'); return; }
+  if (h === 'fakt') { zu(); zeige('wissen'); oeffneBlatt('fakt'); return; }
+  if (h === 'neu') { zu(); zeige('heute'); oeffneBlatt('neu'); return; }
   if (h === 'brief' && briefe().length) { zu(); zeige('heute'); oeffneBlatt('brief'); return; }
   const fest = h.startsWith('tag-') && B.tage.find(t => 'tag-' + t.id === h);
   if (fest) { vorschauTag = fest.id; vorschau = fest.feuerwerk ? ['nacht', 'ruhig'] : vorschau; zu(); zeige('heute'); landschaft(); Wetter.pruefe(); return; } // z. B. #tag-silvester
@@ -690,7 +705,7 @@ function weg() {
     if (offen === h) return;
     if (!offen || inhalt[0] !== tab) zeige(inhalt[0]);
     oeffne(h, inhalt);
-    gesehen(alleNachrichten().filter(n => n.id === h)); gelesen(h);
+    gesehen(mitteilungen().filter(x => x.ziel === h)); gelesen(h);
   } else { zu(); zeige(TABS.includes(h) ? h : 'heute'); }
 }
 addEventListener('hashchange', weg);

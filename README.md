@@ -11,11 +11,11 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
-| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag unter Wissen und in der Lampe. |
+| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite, unter Wissen und in der Lampe. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
 | `rueckblick` in `inhalt.json` | „Was war in den letzten Wochen?“ bei jeder Anlage. Je Eintrag `datum`, `satz`, `fuer` (ids der Anlagen) und `quelle`, neueste zuerst. Die App zeigt je Anlage die fünf neuesten, nichts älter als 60 Tage. Abends kommt höchstens dazu, was in ein paar Wochen noch wichtig ist. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
-| `fakten.json` | Fakt des Tages |
+| `fakten.json` | Fakt des Tages, steht unter Wissen |
 | `tage.json` | Besondere Tage und die Sätze des Schneemanns |
 | `landschaften.json` | Jahreszeiten, Bilder, Farben, Tippflächen |
 
@@ -35,9 +35,15 @@ Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status
 - Der Status sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. `heute.text` erschreckt nicht.
 - Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
 - Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
-- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Die Überschrift in der Lampe zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
-- Darunter bleibt das Thema der Woche bis zur nächsten Ausgabe erreichbar, auch nach dem Lesen.
+- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Lampe zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
+- Das Thema der Woche steht ungelesen direkt darunter, gelesen erst unter den Nachrichten. Dort bleibt es bis zur nächsten Ausgabe.
 - `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
+
+## Lampe
+
+Die Glühbirne zeigt die Mitteilungen: was sie sich ansehen soll, das Wichtigste zuerst (`mitteilungen` in `app.js`). Die Anlässe sind dieselben wie bei den Mitteilungen aufs Handy (`auswahl` in `werkzeug/melden.py`): Wichtiges aus dem Tagesstatus, ein wichtiger Termin heute, eine Erinnerung, ein geänderter Termin, der Brief. Dazu kommen das Thema der Woche und neue Nachrichten. Ein unruhiger Börsentag und eine neue Jahreszeit führen nur auf die Startseite und stehen deshalb nicht extra in der Lampe. Neuer Anlass in `auswahl`: hier ebenfalls ergänzen.
+
+Golden scheint sie nur, wenn etwas Neues da ist. Sonst steht dort „Gerade nichts Neues“ mit den letzten drei Mitteilungen. Gemerkt wird das je Gerät.
 
 ## Gut oder schlecht
 
@@ -94,7 +100,7 @@ Der Schlüssel zum Senden gehört nie in diesen Ordner.
 
 ## Vorschau
 
-An die Adresse anhängen: `#bild-morgen-ruhig` (morgen, mittag, abend, nacht und ruhig, bewegt), `#tag-heiligabend`, `#tag-silvester`, `#willkommen`, `#fakt`, `#brief`
+An die Adresse anhängen: `#bild-morgen-ruhig` (morgen, mittag, abend, nacht und ruhig, bewegt), `#tag-heiligabend`, `#tag-silvester`, `#willkommen`, `#neu`, `#fakt`, `#brief`
 
 ## Dorf und Arbeiter
 

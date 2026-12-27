@@ -45,7 +45,7 @@ def texte():
         T.append(datum(t['datum']) + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
     for n in d['nachrichten']: T += [x for k in n.get('kette') or [] for x in (k['was'], k['warum'])]
     for z in json.load(open(os.path.join(W, 'drin.json'), encoding='utf-8')).get('zusammenhang', {}).values(): T += z['text'] + [x for m in z['mehr'] for x in m]
-    for g in d.get('geaendert') or []: T += [g['vorher'], g['jetzt'], g['warum']]
+    for g in d.get('geaendert') or []: T += [g['titel'], g['vorher'], g['jetzt'], g['warum'], f"Vorher: {g['vorher']}. Jetzt: {g['jetzt']}."]
     for a in d['anlagen']: T += [a[k] for k in ('titel', 'zeile', 'was', 'achten')]
     for e in d.get('rueckblick') or []: T += [e['satz'], datum(e['datum'])]
     s, o = d['wissen']['sturm'], d['wissen']['ausblick']; T += [s['titel'], s['einleitung'], s['schluss'], o['titel'], o['einleitung'], o['fuerDich']] + o['dafuer'] + o['dagegen'] + (s.get('fragen') or [])
