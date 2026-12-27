@@ -210,8 +210,8 @@ class Mensch:
         for z in zs:
             b_=.13 if z>hu+.16 else .19;x=np.linspace(-b_,b_,n);y=[]
             for u in x:
-                p=s.v[(abs(s.v[:,0]-u)<.03)&(abs(s.v[:,2]-max(z,hu-.02))<.03)];y.append(p[:,1].min())
-            y=np.array(y);y=np.convolve(np.pad(y,2,'edge'),np.ones(5)/5,'valid')-q_['jacke_dick']-(.030 if z>hu else .050);V.append(np.stack([x,y,np.full(n,z)],1));g=np.zeros((n,len(NA)));k=np.clip((hu+.04-z)/.2,0,1)*.6;o3=np.clip((z-hu-.08)/.2,0,1);li=np.clip(.5+x*3,0,1);g[:,IX['pelvis']]=(1-k)*(1-o3);g[:,IX['spine_03']]=o3*(1-k);g[:,IX['thigh_l']]=k*li;g[:,IX['thigh_r']]=k*(1-li);W.append(g)
+                p=next(p for t in(.03,.05,.08,.14,.25) for p in[s.v[(abs(s.v[:,0]-u)<t)&(abs(s.v[:,2]-max(z,hu-.02))<max(.03,t*.5))]] if len(p));y.append(p[:,1].min())
+            y=np.array(y);y=np.convolve(np.pad(y,2,'edge'),np.ones(5)/5,'valid')-q_['jacke_dick']-(.030 if z>hu else .050)-(.018+.10*max(0,hu+.05-z)/.45 if q_['rock'] else 0)+(.9*x*x if q_['rock'] else 0);V.append(np.stack([x,y,np.full(n,z)],1));g=np.zeros((n,len(NA)));k=np.clip((hu+.04-z)/.2,0,1)*.6;o3=np.clip((z-hu-.08)/.2,0,1);li=np.clip(.5+x*3,0,1);g[:,IX['pelvis']]=(1-k)*(1-o3);g[:,IX['spine_03']]=o3*(1-k);g[:,IX['thigh_l']]=k*li;g[:,IX['thigh_r']]=k*(1-li);W.append(g)
         V=np.concatenate(V);V[:,1]=np.minimum(V[:,1],np.repeat([V[max(0,j-1)*n:(j+2)*n,1].mean() for j in range(len(zs))],n)+.03);W=np.concatenate(W);F=[(j*n+i,(j+1)*n+i,(j+1)*n+i+1,j*n+i+1) for j in range(len(zs)-1) for i in range(n-1)];me=bpy.data.meshes.new('su');me.from_pydata(V.tolist(),[],F);o=add(me,'su',m);s.bild(me,V);t=o.modifiers.new('d','SOLIDIFY');t.thickness=.007;u=o.modifiers.new('u','SUBSURF');u.levels=u.render_levels=1;o.matrix_world=s.W;s.teile.append((o,V,W,None,V*0))
     def tuch(s,m,o,my):
         s.fest(ball(.024,(0,my+.118,o-.215),m,sc=(1.3,.8,.9)),'head')

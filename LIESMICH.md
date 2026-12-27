@@ -49,10 +49,11 @@ Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in
 ## Dorf und Arbeiter (Winter, ab 1. Januar 2027)
 
 - `dorf.py`: Haeuser, Kirche, Laternen. `HAEUSER` ist gebaut, `PLAETZE` sind freie Stellen fuer spaeter. Ein neues Haus: Zeile von `PLAETZE` nach `HAEUSER` verschieben. `dorfblick()` in `tal_w.py` haelt den Blick vom Handy aufs Dorf offen.
-- Die Jahreszeiten (`tal_s.py`) laden dieselbe Datei `dorf.py`, der Schnee faellt dort von selbst weg. Der Zaun links endet frueher, damit der Hackplatz frei liegt.
-- `mensch/bauen.py` macht aus MakeHuman-Daten (CC0, PyPI-Paket `anny`) die Datei `mensch/mensch.npz`. `arbeiter.py`: Figur, Kleidung, Werkzeug, Haltung. `bewegung.py`: Schluesselbilder. `szene.py`: Baustellen. `platz.py`: wo sie stehen. `studio.py`: schnelle Probe ohne Tal.
+- Die Jahreszeiten (`tal_s.py`) laden dieselbe Datei `dorf.py`, der Schnee faellt dort von selbst weg. Der Zaun links faellt weg, dort stehen Schuppen und Hackplatz.
+- **Plan fuer alle Jahreszeiten und wo die Modelle liegen: `JAHRESPLAN.md`. Vor Fruehling, Sommer und Herbst zuerst lesen.**
+- `mensch/bauen.py` macht aus MakeHuman-Daten (CC0, PyPI-Paket `anny`) die Datei `mensch/mensch.npz`. `arbeiter.py`: Figur, Stoffe, Werkzeug, Haltung. `tracht.py`: wer was traegt. `bewegung.py`: Schluesselbilder und Gehen. `laeufer.py`: Schlitten und Frau mit Laterne. `szene.py`: Hackplatz, Schuppen, Spuren im Schnee. `platz.py`: wo alle stehen und gehen. `studio.py`, `anprobe.py`: schnelle Probe ohne Tal.
 - Rechnen: `bash rechnen.sh` (4 Kerne, etwa drei Stunden, fertige Bilder der Arbeiter werden uebersprungen), braucht vorher die Berge (`berg.py`) fuer alle Stimmungen. Nur ein Teil: `tal_w.py 1.15 16 mittag-ruhig hack 0,12,30`.
-- Ausschnitte (`KASTEN` in `teile.py`): `dorf`, `hof` (breiter Streifen vorn, mit Briefkasten), `post` (Briefkasten mit Brief, aus `kasten.py`), `hack` und `bau` (die Arbeiter).
+- Ausschnitte (`KASTEN` in `teile.py`): `dorf`, `hof` (breiter Streifen vorn, mit Briefkasten), `post` (Briefkasten mit Brief, aus `kasten.py`), `hack` und `bau` (feste Arbeiter), `zug` und `frau` (Laeufer, auf durchsichtigem Grund), `mzug` und `mfrau` (was vor den Laeufern steht).
 - Einsetzen: `python3 packen.py /home/claude/mein-depot [stimmungen] [--nur-bild | --nur-arbeiter]` schreibt `bilder/winter/dorf` und `ausbau.arbeiter` in `landschaften.json`. `ablauf.json`: Dauer jedes Bildes.
 
 ## Plan je Jahreszeit
