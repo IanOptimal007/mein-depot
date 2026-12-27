@@ -63,5 +63,12 @@ def tracht(n):
     if n=='laubharker':
         j=Stoff((.13,.115,.055));leiste(j,.80,1.47);knoepfe(j,.86,1.42,5,(.35,.22,.10));j.tasche(.12,1.02,.12,.12)
         return 'alt',dict(g,jacke=j,buendchen=STRICK((.085,.070,.035)),hose=hose((.115,.070,.040),None,True),schal=STRICK((.40,.115,.035)),hut=einf('filz3',(.095,.060,.032),.95,((55,.5),),skala=22),haar=GRAU,bart=GRAU,umschlag=LEDER((.10,.050,.026))),'filz',True,dict(jacke_dick=.030,schuh=.22)
+    # ---------- Frau mit Korb in den anderen Jahreszeiten (Winter: frau_winter)
+    if n=='frau_fruehling':a,g_,h,b,f=tracht('gaertnerin');g_.pop('schuerze');g_.update(weste=Stoff((.10,.15,.085)),hut=Stoff((.46,.16,.17)),stiefel=g['stiefel']);return a,g_,h,b,f
+    if n=='frau_sommer':
+        a,g_,h,b,f=tracht('heumacherin');g_.pop('schuerze');r=Stoff((.17,.27,.36));r.misch(r.recht(-.6,.6,.46,.475,None),(.66,.62,.54),.002);g_.update(rock=r,hose=hose((.17,.27,.36)),weste=Stoff((.13,.085,.055)));return a,g_,h,b,f
+    if n=='frau_herbst':
+        r=Stoff((.20,.085,.040));r.misch(r.recht(-.6,.6,.44,.455,None),(.55,.36,.13),.002);j=Stoff((.17,.11,.055));leiste(j,.80,1.44);knoepfe(j,.86,1.36,5,(.55,.40,.16))
+        return 'frau',dict(g,jacke=j,rock=r,hose=hose((.10,.060,.035)),schal=STRICK((.50,.27,.055)),hut=Stoff((.36,.10,.035)),haar=BLOND,zopf=BLOND,umschlag=LEDER((.10,.050,.026))),'tuch',False,dict(jacke_dick=.028,jacke_lang=.05,rock=.50,schuh=.22,handschuh=False)
     raise KeyError(n)
 def arbeiter(n,ort,dreh):a,st,hu,ba,fo=tracht(n);return Mensch(a,st,hu,ba,ort,dreh,form=fo)

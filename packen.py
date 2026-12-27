@@ -5,7 +5,7 @@ from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import sky,zusammen as Z,re
 P=sys.argv[1].rstrip('/');A=P+'/bilder/winter/';O=A+'dorf/';T=D+'/teile/';arg=[a for a in sys.argv[2:] if a[0]!='-'];nur='--nur-bild' in sys.argv;ohne='--nur-arbeiter' in sys.argv
 for q in('weit','leben','arbeiter'):os.makedirs(O+q,exist_ok=True)
-KASTEN=eval('dict'+re.search(r'KASTEN=dict(\(.*?\));Z_',open(D+'/teile.py').read()).group(1));W,H=2932,1667;PB=W/2.55
+KASTEN=eval('dict'+re.search(r'KASTEN=dict(\(.*?\));',open(D+'/teile.py').read()).group(1));W,H=2932,1667;PB=W/2.55
 JQ=[cv2.IMWRITE_JPEG_QUALITY,86,cv2.IMWRITE_JPEG_OPTIMIZE,1,cv2.IMWRITE_JPEG_PROGRESSIVE,1]
 def lies(p):
     i=cv2.imread(p,-1);assert i is not None,p;return i

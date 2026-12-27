@@ -54,7 +54,7 @@ def laeufer(n,ort,dreh,licht=False):
             seil_(g,sch,R_[0]);kn=sch+(vo[0]+vo[1]-2*sch)*.5*.62;seil_(sch,vo[0],R_[1]);seil_(sch,vo[1],R_[2])
         f.teile=[s]+R_
     else:
-        ko=flechtkorb() if n=='frau_winter' else None;la=handlaterne() if licht else None
+        ko=flechtkorb() if n.startswith('frau') else None;la=handlaterne() if licht else None
         def f(t):
             w=2*math.pi*t;p=schritt(t,1.16,.060,.045)
             p['hand_r']=((-.245,-.20+.012*math.cos(w),1.02+.008*math.cos(2*w)),(0,-1,.05));p['ell_r']=(-.8,.8,-.5);p['griff_r']=1.

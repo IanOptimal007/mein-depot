@@ -5,16 +5,16 @@ Geschichte: Neben dem Haus entsteht ein Schuppen. Jede Jahreszeit geht es ein St
 | Jahreszeit | Schuppen | Arbeit am Platz | Unterwegs | Leute | Stand |
 |---|---|---|---|---|---|
 | Winter, ab 1. Januar 2027 | Rohbau, `schuppen()` in `szene.py` | Holz hacken (`hack`), Bretter annageln (`bau`) | Holzschlitten (`zug`), Frau mit Korb und Laterne (`frau`) | 4 | gerechnet und in der App |
-| Frühling, ab 1. März | Wände zu, Dach halb gedeckt, `schuppen_jahr(..., 'dach')` | Dach decken (`dachdecker`), Zaun setzen (`zaunbauer`), Beete anlegen (`gaertnerin`) | Bretter tragen (`bretter`) | 4 | Modelle und Bewegung fertig |
-| Sommer, ab 1. Juni | fertig, Heu darin, `'heu'` | Mähen mit der Sense (`maeher`), Heu rechen (`harkerin`) | Heukarre zum Schuppen (`heukarre`), Frau mit Korb | 4 bis 5 | Modelle und Bewegung fertig |
-| Herbst, ab 1. September | voll Brennholz, `'holz'`, Kürbisse davor | Laub harken (`laubharker`), Holz hacken (Bewegung `hack` aus dem Winter, Kleidung `erntehelfer`) | Kürbiskarre (`kuerbiskarre`), Frau mit Korb | 4 bis 5 | Modelle fertig, Holzhacker im Herbstkleid noch nicht geprobt |
+| Frühling, ab 1. März | Wände zu, Dach halb gedeckt, `schuppen_jahr(..., 'dach')` | Dach decken (`dachdecker`), Zaun setzen (`zaunbauer`), Beete anlegen (`gaertnerin`) | Bretter tragen (`bretter`), Frau mit Korb (`korb`) | 5 | Modelle und Bewegung fertig |
+| Sommer, ab 1. Juni | fertig, Heu darin, `'heu'` | Mähen mit der Sense (`maeher`), Heu rechen (`harkerin`) | Heukarre zum Schuppen (`heukarre`), Frau mit Korb (`korb`) | 4 bis 5 | Modelle und Bewegung fertig |
+| Herbst, ab 1. September | voll Brennholz, `'holz'`, Kürbisse davor | Laub harken (`laubharker`), Holz hacken (`hackplatz(x,y,dreh,'erntehelfer',False)`) | Kürbiskarre (`kuerbiskarre`), Frau mit Korb (`korb`) | 4 bis 5 | Modelle und Bewegung fertig |
 | Winter 2, ab 1. Dezember 2027 | wie Herbst, mit Schnee auf dem Dach | Holz hacken, Schnee schaufeln (Schaufel noch bauen) | Schlitten holt Holz aus dem Schuppen, Frau mit Laterne | 5 | nur geplant |
 
 Regeln: Alle haben genug Abstand zu Haus, Tür, Briefkasten und Karten. Abends und nachts Feierabend, nur die Frau geht mit ihrer Laterne heim. Bei Regen oder Gewitter im Frühling und Sommer nur Läufer, niemand auf der Leiter. Nichts Persönliches in die Modelle.
 
 ## Wo alles liegt (Zweig `werkstatt`)
 
-- `mensch/mensch.npz` Körper, `arbeiter.py` Figur und Werkzeug, `tracht.py` Kleidung aller elf Rollen, `bewegung.py` Winterbewegungen und Gehen
+- `mensch/mensch.npz` Körper, `arbeiter.py` Figur und Werkzeug, `tracht.py` Kleidung aller 14 Rollen, `bewegung.py` Winterbewegungen und Gehen
 - `laeufer.py` Schlitten und Frau, `jahr.py` alles für Frühling, Sommer, Herbst: Schuppen, Heu, Laub, Kürbisse, Karre, Geräte, Bewegungen und `ROLLEN`
 - Ansehen: `anprobe.py` (Kleidung), `jahrprobe.py fr|so|he szene Ziel.png 1400` (ganze Szene), `jahrprobe.py so maeher 0,8,15 Ziel` (eine Bewegung)
 

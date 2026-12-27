@@ -2,9 +2,9 @@
 RINDE2=mat('rinde2',(.10,.062,.038),.9,.2,bump=[(22,.8)],col2=(.20,.135,.09),noise_scale=8,stretch=(1,1,.3))
 STIEL=mat('stiel',(.36,.21,.10),.55,.1,col2=(.48,.30,.15),noise_scale=12,stretch=(.2,1,1));EISEN=mat('stahl',(.22,.23,.25),.5,.05);EISEN.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.5
 exec(open('/home/claude/blend/arbeiter.py').read());exec(open('/home/claude/blend/tracht.py').read());exec(open('/home/claude/blend/bewegung.py').read())
-def hackplatz(x,y,dreh):
+def hackplatz(x,y,dreh,wer='holzfaeller',schnee=True):
     global M1,AXT,SK,HL,HR,NEUS,W1
-    z=gh(x,y)-.01;M1=arbeiter('holzfaeller',(x,y,z),dreh);W1=M1.W
+    z=gh(x,y)-.01;M1=arbeiter(wer,(x,y,z),dreh);W1=M1.W
     def d(o,p,r=(0,0,0)):o.matrix_world=W1@Matrix.Translation(p)@Euler(r).to_matrix().to_4x4()
     b=cyl(.20,BH+.1,(0,0,0),RINDE2,seg=20,wob=.012,cap=CUT);d(b,(0,BY,BH/2-.05))
     AXT=axt();SK=scheit();HL=scheit(1);HR=scheit(-1);NEUS=scheit()
@@ -13,6 +13,7 @@ def hackplatz(x,y,dreh):
         s=-1 if k<6 else 1;h=scheit(rn.choice((1,-1)),rn.uniform(.075,.095));d(h,(s*rn.uniform(.30,.50),BY+rn.uniform(-.16,.20),rn.uniform(.06,.10)+(.10 if k in(4,5,10) else 0)),(math.pi/2+rn.uniform(-.2,.2),rn.uniform(-3,3),rn.uniform(-1.4,1.4)))
     for k,(a,c,e) in enumerate(((.50,-.62,0),(.68,-.64,0),(.59,-.62,.17),(.86,-.62,0),(.77,-.63,.17),(.68,-.62,.33))):   # Vorrat, liegt
         h=scheit(0,rn.uniform(.08,.092),.40);d(h,(a,c+.2,e+.085),(math.pi/2,rn.uniform(-3,3),rn.uniform(-.08,.08)))
+    if not schnee:return
     g=snowmesh([('s',(.34,.32,.045),(0,0,0),(0,0,0))],.02,4,.01);d(g,(0,BY,0))
 def hack_bild(p):
     M1.stelle(p);d=ax_(p['axtw'])+A(p['axts'],0,0)

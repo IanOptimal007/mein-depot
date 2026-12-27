@@ -55,15 +55,15 @@ def heuhaufen(E,o,r,h,n=420,saat=3):
     for _ in range(n):
         a=rn.uniform(0,6.283);t=rn.random()**.7;z=h*(1-t)**.85*rn.uniform(.80,1.08);q=Vector((math.cos(a)*r*t*1.05,math.sin(a)*r*t*1.05,max(.004,z)));d=Vector((rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(-.55,.35))).normalized();l=rn.uniform(.03,.075);s=d.cross(Vector((rn.random(),rn.random(),1))).normalized()*.0022;i=len(V);V+=[q-d*l+s,q-d*l-s,q+d*l-s,q+d*l+s];F.append((i,i+1,i+2,i+3))
     me=bpy.data.meshes.new('ha');me.from_pydata(V,[],F);return [K,add(me,'halm',HALM,o,par=E)]
-def laubhaufen(E,o,r,h,n=700,saat=5):
+def laubhaufen(E,o,r,h,n=2600,saat=5):
     rn=random.Random(saat);g=[]
     for m in LAUB:
         V=[];F=[]
         for _ in range(n//4):
-            a=rn.uniform(0,6.283);t=rn.random()**.6*1.15;z=h*max(0,1-t*t)*rn.uniform(.7,1.05)+.006;q=Vector((math.cos(a)*r*t,math.sin(a)*r*t,z));u=Vector((rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(-.5,.5))).normalized();w=u.cross(Vector((rn.uniform(-.6,.6),rn.uniform(-.6,.6),1))).normalized();l=rn.uniform(.016,.028);i=len(V);V+=[q-u*l,q-w*l*.6,q+u*l,q+w*l*.6+Vector((0,0,.006))];F.append((i,i+1,i+2,i+3))
+            a=rn.uniform(0,6.283);t=rn.random()**.55*1.15;z=h*max(0,1-t*t)*rn.uniform(.7,1.05)+.006;q=Vector((math.cos(a)*r*t,math.sin(a)*r*t,z));u=Vector((rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(-.5,.5))).normalized();w=u.cross(Vector((rn.uniform(-.6,.6),rn.uniform(-.6,.6),1))).normalized();l=rn.uniform(.016,.028);i=len(V);V+=[q-u*l,q-w*l*.6,q+u*l,q+w*l*.6+Vector((0,0,.006))];F.append((i,i+1,i+2,i+3))
         me=bpy.data.meshes.new('lb');me.from_pydata(V,[],F);g.append(add(me,'laub',m,o,par=E))
     bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=3,radius=1)
-    for v in bm.verts:v.co=Vector((v.co.x*r*.9,v.co.y*r*.9,max(0,v.co.z)*h*.8))
+    for v in bm.verts:v.co=Vector((v.co.x*r*.86,v.co.y*r*.86,max(0,v.co.z)*h*.72))
     return g+[add(bm2(bm),'lk',LAUB[2],o,par=E)]
 def kuerbis(r,o,E=None):
     V=[];F=[];n=40;m=14
@@ -150,5 +150,6 @@ def platz(n,ort,dreh,B,zeug,neben=None):
 ROLLEN=dict(
  fr=dict(dachdecker=lambda o,d:platz('dachdecker',o,d,decken(),hammer),zaunbauer=lambda o,d:platz('zaunbauer',o,d,pfahl(),schlegel),gaertnerin=lambda o,d:platz('gaertnerin',o,d,hacken_beet(),hacke),bretter=lambda o,d:traegt_brett('zaunbauer',o,d)),
  so=dict(maeher=lambda o,d:platz('heumacher',o,d,maehen(),sense),harkerin=lambda o,d:platz('heumacherin',o,d,harken(),harke),heukarre=lambda o,d:karrenlaeufer('heumacher',o,d,'heu')),
- he=dict(laubharker=lambda o,d:platz('laubharker',o,d,harken(),harke),kuerbiskarre=lambda o,d:karrenlaeufer('erntehelfer',o,d,'kuerbis'),holzfaeller=None))
-LAEUFT=('bretter','heukarre','kuerbiskarre')
+ he=dict(laubharker=lambda o,d:platz('laubharker',o,d,harken(),harke),kuerbiskarre=lambda o,d:karrenlaeufer('erntehelfer',o,d,'kuerbis'),korb=lambda o,d:laeufer('frau_herbst',o,d)))
+ROLLEN['fr']['korb']=lambda o,d:laeufer('frau_fruehling',o,d);ROLLEN['so']['korb']=lambda o,d:laeufer('frau_sommer',o,d)
+LAEUFT=('bretter','heukarre','kuerbiskarre','korb')   # Holz hacken im Herbst: hackplatz(x,y,dreh,'erntehelfer') aus szene.py

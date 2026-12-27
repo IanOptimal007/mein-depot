@@ -34,13 +34,13 @@ else:
             add(bm2(bm),'beet',ERDE,(.35,-1.15-.36*j,0))
             for i in range(7 if j<2 else 3):
                 for k in range(6):a=k*1.05+i;box((.05,.016,.004),(-.12+i*.16+.022*math.cos(a),-1.15-.36*j+.022*math.sin(a),.075),GRUEN,rot=(0,-.6,a),bev=0)
-        wo(1.45,-1.55,-80,'gaertnerin')(3);wo(-1.6,-1.35,-90,'bretter')(.1);X=(0.35,.55)
+        wo(1.45,-1.55,-80,'gaertnerin')(3);wo(-1.6,-1.35,-90,'bretter')(.1);wo(3.1,-1.1,80,'korb')(.6)
     if SA=='so':
         for x,y,r in((1.5,1.0,.42),(2.5,1.6,.42),(.6,2.2,.42),(3.2,.6,.42)):heuhaufen(None,(x,y,0),r,.55,900,int(x*10))
         for k in range(1500):x,y=rn.uniform(.2,3.4),rn.uniform(-1.7,-.5);a=rn.uniform(0,3.1);box((rn.uniform(.05,.10),.004,.004),(x,y,.012),HALM,rot=(0,rn.uniform(-.15,.15),a),bev=0)
-        wo(2.5,-1.0,-62,'maeher')(10);wo(1.0,-.55,60,'harkerin')(4);heuhaufen(None,(1.0+.95,-1.0,0),.24,.16,500,7);wo(-.1,-1.35,-80,'heukarre')(.12);X=(0.35,.55)
+        wo(2.5,-1.0,-62,'maeher')(10);wo(1.0,-.55,60,'harkerin')(4);heuhaufen(None,(1.0+.95,-1.0,0),.24,.16,500,7);wo(-.1,-1.35,-80,'heukarre')(.12);wo(-2.35,-1.35,80,'korb')(.12)
     if SA=='he':
-        laubhaufen(None,(2.0,-.75,0),.42,.26,1500);k=[]
+        laubhaufen(None,(2.0,-.75,0),.42,.26,5200);k=[]
         for m in LAUB:
             V=[];F=[]
             for _ in range(500):
@@ -48,6 +48,6 @@ else:
             me=bpy.data.meshes.new('l');me.from_pydata(V,[],F);add(me,'l',m)
         wo(1.25,-.25,62,'laubharker')(5);wo(-.2,-1.35,-80,'kuerbiskarre')(.12)
         for r,x,y in((.13,-.55,.35),(.10,-.32,.22),(.085,-.62,.12),(.12,3.0,.2)):kuerbis(r,(x,y,0))
-        X=(0.35,.55)
+        hackplatz(2.9,1.0,g2(66),'erntehelfer',False);hack_bild(hacken()[0][11]);wo(-2.35,-1.35,80,'korb')(.12)
     BR=int(a_[3]) if len(a_)>3 else 900
     S.render.resolution_x=BR;S.render.resolution_y=int(BR*.52);S.render.resolution_percentage=100;cam.sensor_fit='HORIZONTAL';cam.sensor_width=36;cam.lens=58;co.location=(.5,-10.6,3.1);t_=Vector((.5,0,.72));co.rotation_euler=(t_-co.location).to_track_quat('-Z','Y').to_euler();S.render.filepath=a_[2];bpy.ops.render.render(write_still=True)
