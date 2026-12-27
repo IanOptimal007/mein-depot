@@ -221,18 +221,23 @@
         "arbeiter": {
           "hack": {
             "stimmungen": [
-              "mittag-ruhig"
+              "morgen-ruhig",
+              "mittag-ruhig",
+              "abend-ruhig",
+              "morgen-bewegt",
+              "mittag-bewegt",
+              "abend-bewegt"
             ],
             "lage": [
-              0.2654,
-              0.66587,
-              0.16872,
-              0.20876
+              0.2567,
+              0.70966,
+              0.17742,
+              0.16497
             ],
             "raster": [
               10,
-              194,
-              348
+              204,
+              275
             ],
             "ms": [
               700,
@@ -317,18 +322,23 @@
           },
           "bau": {
             "stimmungen": [
-              "mittag-ruhig"
+              "morgen-ruhig",
+              "mittag-ruhig",
+              "abend-ruhig",
+              "morgen-bewegt",
+              "mittag-bewegt",
+              "abend-bewegt"
             ],
             "lage": [
-              0.68286,
-              0.76545,
-              0.11567,
-              0.14997
+              0.67938,
+              0.76365,
+              0.11915,
+              0.15417
             ],
             "raster": [
               10,
-              133,
-              250
+              137,
+              257
             ],
             "ms": [
               420,
