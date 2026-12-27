@@ -255,6 +255,15 @@ function gesehen(liste) {
   Speicher.merke('neuigkeit', tagKey());
   leuchten();
 }
+/* Gelesen ist etwas erst, wenn sie die ganze Seite geöffnet hat. Die Überschrift in der Lampe reicht nicht. Neuer Titel oder neues Datum: wieder ungelesen */
+const leseKey = n => `${kennung(n)}|${n.datum || ''}`;
+const istGelesen = n => (Speicher.lies('gelesen') || []).includes(leseKey(n));
+function gelesen(id) {
+  const n = [...D.nachrichten, ...beobachtet(), ...wochenthemen(), ...D.termine].find(x => x.id === id);
+  if (!n || istGelesen(n)) return;
+  Speicher.merke('gelesen', [...(Speicher.lies('gelesen') || []), leseKey(n)].slice(-120));
+  $('oben').innerHTML = oben();
+}
 let zuletztNeu = [];                     // damit das Blatt beim Zurückgehen noch da ist
 function neuBlatt(l) {
   const art = n => sorte(n) ? `<p class="art">${sorte(n)}</p>` : '', knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>';
@@ -446,28 +455,38 @@ const STATUS = {
   wissen: ['Gut zu wissen', 'Eine Sache lohnt sich, wenn du eine Minute hast.', '<path d="M12 7.500C10.400 6 8 5.500 4 5.500v12c4 0 6.400.5 8 2 1.600-1.500 4-2 8-2v-12c-4 0-6.400.5-8 2zM12 7.500v12"/>'],
   wichtig: ['Wichtig', 'Das solltest du heute lesen.', '<path d="M6.500 20.500v-16M6.500 5.500c3.500-2 6.500 1.500 11 0v8c-4.500 1.500-7.500-2-11 0"/>']
 };
-const STUFEN = Object.keys(STATUS);
+const STUFEN = Object.keys(STATUS), HAKEN = '<path d="M5 12.500l4.500 4.500L19 7.500"/>';
 /* Samstags kommt nichts Neues, deshalb gilt der Freitag auch noch am Sonntag */
 const frisch = () => { const n = -abstand(D.stand); return D.heute.status?.vom === D.stand && (n <= 1 || (n === 2 && heute().getDay() === 0)); };
 function tagesstatus() {
   const s = frisch() && STATUS[D.heute.status.stufe] ? D.heute.status : null, h = D.heute.hinweis;
   const t = kommende().find(x => abstand(x.datum) === 0), n = s && [...D.nachrichten, ...beobachtet(), ...D.termine].find(x => x.id === s.ziel);
-  const vomTermin = t && (t.wichtig ? 2 : 1), vonHeute = s ? STUFEN.indexOf(s.stufe) : -1, termin = t && vomTermin >= vonHeute;
+  const vomTermin = t && (t.wichtig ? 2 : 1), vonHeute = s ? STUFEN.indexOf(s.stufe) : -1, tGelesen = t && istGelesen(t), nGelesen = n && istGelesen(n);
+  // Ein gelesener Termin macht Platz für eine ungelesene Nachricht. Ein wichtiger, zum Beispiel der eigene Kauf, bleibt den ganzen Tag vorn
+  const termin = t && vomTermin >= vonHeute && !(tGelesen && !t.wichtig && n && !nGelesen && s.stufe !== 'ruhig');
+  const fertig = termin ? tGelesen : nGelesen && s.stufe !== 'ruhig', mehr = h && abstand(h.bis) > 0 || (termin ? n && s.stufe !== 'ruhig' && !nGelesen : t && !tGelesen);
   const stufe = STUFEN[termin ? vomTermin : vonHeute], vom = `Die Nachrichten sind vom ${datum(D.stand)}.`;
-  const titel = termin ? t.heute : s ? STATUS[stufe][1] : vom;
-  const text = termin ? t.zeile + (s ? '' : ' ' + vom) : s ? D.heute.text : alt() ? 'Frag Ian, wenn du etwas Neues wissen möchtest.' : 'Neuere gibt es gerade nicht.';
+  const titel = termin ? t.heute : fertig ? 'Das hast du schon gelesen.' : s ? STATUS[stufe][1] : vom;
+  const text = termin ? t.zeile + (s ? '' : ' ' + vom) : fertig ? (mehr ? 'Du kannst es hier jederzeit noch einmal ansehen.' : 'Mehr brauchst du heute nicht.') : s ? D.heute.text : alt() ? 'Frag Ian, wenn du etwas Neues wissen möchtest.' : 'Neuere gibt es gerade nicht.';
   const wege = [];
   const dazu = (ziel, was) => { if (!wege.some(w => w[0] === ziel)) wege.push([ziel, was]); };
   if (termin) dazu(t.id, 'Mehr zum Termin');
   if (n && s.stufe !== 'ruhig') dazu(n.id, n.titel);
   if (t) dazu(t.id, t.titel);
   if (h && abstand(h.bis) > 0) dazu(h.ziel, h.text);
-  return `<section class="status ${stufe || 'ohne'}" aria-label="So ist es heute">${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${STATUS[stufe][2]}</svg></i>${STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2><p>${esc(text)}</p>${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
+  return `<section class="status ${fertig && !(termin && t.wichtig) ? 'ruhig' : stufe || 'ohne'}" aria-label="So ist es heute">${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${fertig ? HAKEN : STATUS[stufe][2]}</svg></i>${fertig ? 'Schon gelesen' : STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2><p>${esc(text)}</p>${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
 }
+
+/* Thema der Woche: bleibt bis zur nächsten Ausgabe auf der Startseite, auch nach dem Lesen. Fällt eine Ausgabe aus, längstens zwei Wochen */
+function wochenweg() {
+  const w = wochenthemen().find(x => -abstand(x.datum) < 14);
+  return w ? `<a class="wochenweg" href="#${esc(w.id)}"><span><small>Thema der Woche${istGelesen(w) ? ', schon gelesen' : ''}</small><b>${esc(w.titel)}</b></span></a>` : '';
+}
+const oben = () => tagesstatus() + wochenweg();
 
 function zeichne() {
   const k = kommende();
-  $('heute-karte').innerHTML = `${tagesstatus()}
+  $('heute-karte').innerHTML = `<div id="oben">${oben()}</div>
     <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
     ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };
@@ -671,7 +690,7 @@ function weg() {
     if (offen === h) return;
     if (!offen || inhalt[0] !== tab) zeige(inhalt[0]);
     oeffne(h, inhalt);
-    gesehen(alleNachrichten().filter(n => n.id === h));
+    gesehen(alleNachrichten().filter(n => n.id === h)); gelesen(h);
   } else { zu(); zeige(TABS.includes(h) ? h : 'heute'); }
 }
 addEventListener('hashchange', weg);
