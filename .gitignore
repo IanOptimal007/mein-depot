@@ -15,3 +15,5 @@ __pycache__/
 *.stat
 berg/ero
 berg/therm
+teile/
+mensch/__pycache__/

@@ -181,10 +181,15 @@ def laub(seed,H=4.2,W=1.7,ms=None,n=15000,gr=.062):
         me=bpy.data.meshes.new('b');me.from_pydata(V[i],[],F[i]);add(me,'b',ms[i],smooth=False)
     C=old;return col
 TR=[tree(1),tree(2,3.9,1.05),tree(3,3.2,1.2),tree(5,4.3,1.25)]
+def dorfblick(x,y):
+    """Blickschneise zum Dorf, auch vom Handybild aus zu sehen (x 0 bis .27). Hier und auf den PLAETZEN (dorf.py) steht nie ein Baum"""
+    q=x/(y+17.2);return .9<y<27 and -.262<q<-.113
 def put(i,x,y,s,rz):
+    if dorfblick(x,y):[random.uniform(0,1) for _ in range(3)];return
     o=bpy.data.objects.new('T',None);o.instance_type='COLLECTION';o.instance_collection=TR[i%4];o.location=(x,y,gh(x,y)-.12*s);o.scale=(s,s,s*random.uniform(.93,1.1));o.rotation_euler=(random.uniform(-.03,.03),random.uniform(-.03,.03),rz);C.objects.link(o)
 LT=[laub(11),laub(12,3.8,1.6),laub(13,4.6,1.9)]+([laub(14,4.2,1.7,LG),laub(15,4.4,1.7,LG)] if SA!='he' else [laub(14,4.0),laub(15,4.4)])
 def putl(i,x,y,s,rz):
+    if dorfblick(x,y):return
     o=bpy.data.objects.new('T',None);o.instance_type='COLLECTION';o.instance_collection=LT[i%5];o.location=(x,y,gh(x,y)-.08*s);o.scale=(s,s,s);o.rotation_euler=(0,0,rz);C.objects.link(o)
 for i,(x,y,s) in enumerate([(-3.1,1.9,.92),(-2.2,4.0,1.0),(3.75,2.4,1.0),(2.9,5.2,1.1),(4.5,.3,.7),(-4.2,.2,.72),(-4.6,4.4,1.15),(5.1,5.0,1.1),(-.6,7.4,1.05),(3.55,-1.2,.40)]):put(i,x,y,s,i*1.7)
 for i,(x,y,s) in enumerate([(-3.9,-3.6,.86),(3.5,1.0,.80),(-3.0,3.0,.95),(4.9,-2.2,.62)]):putl(i,x,y,s,i*2.1+.5)
@@ -300,7 +305,7 @@ def fence(pts):
             for h in(.24,.48):
                 za=gh(*a)+h;zb=z+h;L=d.length;pt=math.atan2(zb-za,L);c=((a.x+x)/2,(a.y+y)/2,(za+zb)/2);cyl(.030,L+.1,c,LOG,rot=(0,math.pi/2-pt,an),seg=8,wob=.008)
                 snowmesh([('s',(L/2*.96,.04,.032),(c[0],c[1],c[2]+.042),(0,-pt,an))],.014,3,.012,dscale=.12)
-fence([(-3.9,-2.75),(-3.1,-3.0),(-2.3,-3.2),(-1.5,-3.3),(-.72,-3.35)]);fence([(1.35,-3.35),(2.1,-3.15),(2.9,-2.9),(3.7,-2.55)])
+fence([(-3.9,-2.75),(-3.1,-3.0),(-2.3,-3.2),(-1.5,-3.3)]);fence([(1.35,-3.35),(2.1,-3.15),(2.9,-2.9),(3.7,-2.55)])
 bx,by=-1.95,-1.55
 # Fußspuren
 
@@ -318,28 +323,10 @@ snowmesh([('b',(.5,1.25,.05),(PX+.9,PY+PRY-.28,sz+.045),(0,0,0))]+[('s',(.2,.2,.
 for k in range(46):
     a=R2.uniform(1.6,3.9);q=R2.uniform(1.03,1.16);x=PX+math.cos(a)*PRX*q;y=PY+math.sin(a)*PRY*q;L_=R2.uniform(.35,.7);cyl(.007,L_,(x,y,gh(x,y)+L_/2-.03),CUT,rot=(R2.uniform(-.18,.18),R2.uniform(-.18,.18),0),seg=4)
     if k%3==0:cyl(.018,.12,(x,y,gh(x,y)+L_*.92),BARK,seg=6)
-VW=mat('dorffenster',(.05,.06,.08),.2,emit=(1,.45,.12))
-WALL=mat('putz',(.30,.22,.16),.85,.2,col2=(.42,.32,.24),noise_scale=2)
-def hut(x,y,rz,w,d,h,s=1):
-    E=bpy.data.objects.new('hut',None);C.objects.link(E);E.location=(x,y,gh(x,y)-.1);E.rotation_euler=(0,0,rz);E.scale=(s,s,s)
-    box((w,d,h),(0,0,h/2),WALL,E,bev=.01);p=.78;ry=(d/2+.28)/math.cos(p);t=h+d/2*math.tan(p)
-    for sg in(-1,1):box((w+.5,ry,.08),(0,sg*(d/2+.28)/2,t-(d/2+.28)/2*math.tan(p)),ROOF,E,(-sg*p,0,0))
-    snowmesh([('b',(w+.6,ry+.1,.24),(0,sg*((d/2+.28)/2+.1),t-(d/2+.28)/2*math.tan(p)+.14),(-sg*p,0,0)) for sg in(-1,1)]+[('s',(w/2+.25,.2,.16),(0,0,t+.14),(0,0,0))],.06,6,.05,E,dscale=.6)
-    for q in(-1,1):
-        me=bmesh.new();vs=[me.verts.new((q*w/2,-d/2,h)),me.verts.new((q*w/2,d/2,h)),me.verts.new((q*w/2,0,t))];me.faces.new(vs);add(bm2(me),'g',WALL,(0,0,0),(0,0,0),E,smooth=False)
-    for k in range(int(w/1.0)):box((.36,.06,.46),(-w/2+.6+k*1.0,-d/2-.01,h*.55),VW,E,bev=0)
-    for q in(-1,1):
-        box((.06,.34,.46),(q*w/2,-.35,h*.55),VW,E,bev=0);box((.06,.3,.36),(q*w/2,0,h+.45),VW,E,bev=0)
-    box((.34,.34,1.0),(w*.25,.2,t+.15),STONE,E);return E
+exec(open('/home/claude/blend/dorf.py').read())
 DORF=[(-8.9,12.0,.45,3.2,2.4,1.7,.92),(-11.6,13.4,-.3,3.0,2.3,1.6,.95),(-14.2,11.4,.35,3.4,2.4,1.7,.9),(-10.2,17.2,.1,3.0,2.3,1.6,1.0),(-16.4,15.6,-.2,3.2,2.4,1.7,1.0)]
-for q in DORF:hut(*q)
-# Kapelle
-kx,ky=-13.4,19.4;E=bpy.data.objects.new('kap',None);C.objects.link(E);E.location=(kx,ky,gh(kx,ky)-.1);E.rotation_euler=(0,0,.35)
-box((1.5,1.5,4.6),(0,0,2.3),WALL,E);cyl(1.12,2.9,(0,0,6.0),ROOF,E,rot=(0,0,math.pi/4),r2=.02,seg=4);snowmesh([('s',(1.0,1.0,.16),(0,0,4.75),(0,0,0))]+[('s',(.95*(1-t),.95*(1-t),.2),(0,0,4.7+2.9*t),(0,0,0)) for t in np.linspace(.05,.95,12)],.06,4,.03,E)
-for z_ in(1.6,3.6):box((.4,.06,.7),(0,-.76,z_),VW,E,bev=0);box((.06,.4,.7),(.76,0,z_),VW,E,bev=0)
-hut(kx+1.9,ky+1.6,.35,3.6,2.4,2.0,1.05)
-for x,y,rz in((-10.2,10.4,0),(-12.8,10.8,0),(-9.9,14.6,0)):
-    z=gh(x,y);cyl(.05,1.5,(x,y,z+.7),IRON,seg=7);ball(.17,(x,y,z+1.5),VW)
+kx,ky=-13.4,19.4   # nur noch fuer die Verteilung der Baeume
+_z=random.getstate();dorf_bauen();random.setstate(_z)
 P2=[]
 for _ in range(30000):
     y=R2.uniform(-7.5,42);lim=.70*(y+17.2)+3;x=R2.uniform(-lim,lim)
@@ -354,7 +341,9 @@ for _ in range(30000):
     if any((x-a)**2+(y-b)**2<(1.55+.02*max(y,0))**2 for a,b in P2):continue
     P2.append((x,y))
     if len(P2)>430:break
-for i,(x,y) in enumerate(P2):(putl if R2.random()<.42 else put)(R2.randrange(5),x,y,R2.uniform(.75,1.3),R2.random()*6.3)
+for i,(x,y) in enumerate(P2):
+    fu=putl if R2.random()<.42 else put;q_=(R2.randrange(5),x,y,R2.uniform(.75,1.3),R2.random()*6.3)
+    if not im_dorf(x,y):fu(*q_)
 for x,y,s_ in((9.2,-3.9,.6),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):put(R2.randrange(4),x,y,s_,R2.random()*6)
 print('Baeume extra',len(P2),flush=True)
 # Schindeln nur fuer das freie Dach, eigener Zufall

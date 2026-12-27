@@ -46,6 +46,14 @@ Muster ist der Winter in `main`: `bilder/winter/`.
 
 Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in `landschaften.json` vorübergehend `monate` ändern.
 
+## Dorf und Arbeiter (Winter, ab 1. Januar 2027)
+
+- `dorf.py`: Haeuser, Kirche, Laternen. `HAEUSER` ist gebaut, `PLAETZE` sind freie Stellen fuer spaeter. Ein neues Haus: Zeile von `PLAETZE` nach `HAEUSER` verschieben. `dorfblick()` in `tal_w.py` haelt den Blick vom Handy aufs Dorf offen.
+- Die Jahreszeiten (`tal_s.py`) laden dieselbe Datei `dorf.py`, der Schnee faellt dort von selbst weg. Der Zaun links endet frueher, damit der Hackplatz frei liegt.
+- `mensch/bauen.py` macht aus MakeHuman-Daten (CC0, PyPI-Paket `anny`) die Datei `mensch/mensch.npz`. `arbeiter.py`: Figur, Kleidung, Werkzeug, Haltung. `bewegung.py`: Schluesselbilder. `szene.py`: Baustellen. `platz.py`: wo sie stehen. `studio.py`: schnelle Probe ohne Tal.
+- Rechnen: `bash rechnen.sh` (4 Kerne, etwa drei Stunden, fertige Bilder der Arbeiter werden uebersprungen), braucht vorher die Berge (`berg.py`) fuer alle Stimmungen. Nur ein Teil: `tal_w.py 1.15 16 mittag-ruhig hack 0,12,30`.
+- Einsetzen: `python3 packen.py /home/claude/mein-depot` schreibt `bilder/winter/dorf` und `ausbau.arbeiter` in `landschaften.json`. `ablauf.json`: Dauer jedes Bildes.
+
 ## Plan je Jahreszeit
 
 **Frühling (1. März bis 31. Mai)**
