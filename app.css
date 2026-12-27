@@ -119,13 +119,17 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 #blase::after{content:"";position:absolute;right:42px;bottom:-6px;width:14px;height:14px;border-radius:3px;background:#fff;transform:rotate(45deg)}
 #blase.an{opacity:1;visibility:visible;transform:none}
 
-/* Lampe: Mitteilungen */
-#lampe{position:relative;float:right;display:grid;place-items:center;width:48px;height:48px;margin:-6px -8px 4px 12px;border-radius:50%;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
-#lampe svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#lampe::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,226,160,.3);box-shadow:0 0 20px 5px rgba(255,220,150,.6);opacity:0;transition:opacity .8s}
-/* Etwas Neues: ein dezenter goldener Schein rund um die Birne, der langsam atmet. Bei reduzierter Bewegung steht er still */
-#lampe.neu{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,217,138,.75)}
-#lampe.neu::before{background:none;box-shadow:0 0 10px 1px rgba(255,205,110,.55),0 0 30px 9px rgba(246,184,76,.38);opacity:1;animation:schein 4.8s ease-in-out infinite}
+/* Glocke: Mitteilungen */
+#glocke{position:relative;float:right;display:grid;place-items:center;width:48px;height:48px;margin:-6px -8px 4px 12px;border-radius:50%;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+/* Metall der Glocke von Licht zu Schatten: silbrig, bei Neuem golden */
+#glocke svg{position:relative;width:29px;height:29px;filter:drop-shadow(0 2px 2px rgba(8,20,48,.4))}
+#glocke .g1{stop-color:#dfe7ee}#glocke .g2{stop-color:#fff}#glocke .g3{stop-color:#e3eaf0}#glocke .g4{stop-color:#97a8b8}
+#glocke.neu .g1{stop-color:#eebd58}#glocke.neu .g2{stop-color:#fff0c4}#glocke.neu .g3{stop-color:#f0c163}#glocke.neu .g4{stop-color:#b0741c}
+#glocke stop{transition:stop-color .8s}
+#glocke::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,226,160,.3);box-shadow:0 0 20px 5px rgba(255,220,150,.6);opacity:0;transition:opacity .8s}
+/* Etwas Neues: ein dezenter goldener Schein rund um die Glocke, der langsam atmet. Bei reduzierter Bewegung steht er still */
+#glocke.neu{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,217,138,.75)}
+#glocke.neu::before{background:none;box-shadow:0 0 10px 1px rgba(255,205,110,.55),0 0 30px 9px rgba(246,184,76,.38);opacity:1;animation:schein 4.8s ease-in-out infinite}
 @keyframes schein{0%,100%{opacity:.5}50%{opacity:1}}
 .tafel a.fertig{display:grid;place-items:center;text-decoration:none}.tafel .zweit{background:none;color:var(--petrol)}
 .tafel .liste{margin-top:18px}.tafel .karte{padding:18px 20px}.tafel .liste+.leise{margin-top:14px}
@@ -274,7 +278,8 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radiu
 .breit .sky{z-index:1;inset:0 auto auto 0;padding:calc(var(--rand) + 12px) 0 0 calc(var(--rand) + 16px)}
 .breit .sky p{font-size:1.25rem}
 .breit .sky h1{max-width:9.5em;margin-top:6px;font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.04;text-shadow:0 2px 30px rgba(8,20,48,.25)}
-.breit #lampe{position:absolute;left:calc(var(--rand) + 16px);top:calc(100vh - var(--rand) - 56px);float:none;margin:0;width:56px;height:56px}
+.breit #glocke svg{width:33px;height:33px}
+.breit #glocke{position:absolute;left:calc(var(--rand) + 16px);top:calc(100vh - var(--rand) - 56px);float:none;margin:0;width:56px;height:56px}
 .breit #gleich{display:block;position:absolute;left:calc(var(--rand) + 86px);top:calc(100vh - var(--rand) - 56px)}
 .breit #gleich a{display:grid;grid-template-columns:auto auto;gap:0 10px;align-content:center;height:56px;padding:0 24px;border-radius:99px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(20,35,45,.16);color:var(--ink);line-height:1.25;text-decoration:none;transition:background .3s}
 .breit #gleich a:hover{background:#fff}

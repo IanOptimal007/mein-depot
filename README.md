@@ -11,7 +11,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
-| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite, unter Wissen und in der Lampe. |
+| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite, unter Wissen und in der Glocke. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
 | `rueckblick` in `inhalt.json` | „Was war in den letzten Wochen?“ bei jeder Anlage. Je Eintrag `datum`, `satz`, `fuer` (ids der Anlagen) und `quelle`, neueste zuerst. Die App zeigt je Anlage die fünf neuesten, nichts älter als 60 Tage. Abends kommt höchstens dazu, was in ein paar Wochen noch wichtig ist. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
@@ -35,19 +35,19 @@ Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status
 - Der Status sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. `heute.text` erschreckt nicht.
 - Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
 - Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
-- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Lampe zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
+- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Glocke zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
 - Das Thema der Woche steht ungelesen direkt darunter, gelesen erst unter den Nachrichten. Dort bleibt es bis zur nächsten Ausgabe.
 - `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
 
-## Lampe
+## Glocke
 
-Die Glühbirne zeigt die Mitteilungen: was sie sich ansehen soll, das Wichtigste zuerst (`mitteilungen` in `app.js`). Die Anlässe sind dieselben wie bei den Mitteilungen aufs Handy (`auswahl` in `werkzeug/melden.py`): Wichtiges aus dem Tagesstatus, ein wichtiger Termin heute, eine Erinnerung, ein geänderter Termin, der Brief. Dazu kommen das Thema der Woche und neue Nachrichten. Ein unruhiger Börsentag und eine neue Jahreszeit führen nur auf die Startseite und stehen deshalb nicht extra in der Lampe. Neuer Anlass in `auswahl`: hier ebenfalls ergänzen.
+Die Glocke oben rechts (am MacBook unten links, früher eine Glühbirne, „Lampe“) zeigt die Mitteilungen: was sie sich ansehen soll, das Wichtigste zuerst (`mitteilungen` in `app.js`). Die Anlässe sind dieselben wie bei den Mitteilungen aufs Handy (`auswahl` in `werkzeug/melden.py`): Wichtiges aus dem Tagesstatus, ein wichtiger Termin heute, eine Erinnerung, ein geänderter Termin, der Brief. Dazu kommen das Thema der Woche und neue Nachrichten. Ein unruhiger Börsentag und eine neue Jahreszeit führen nur auf die Startseite und stehen deshalb nicht extra in der Glocke. Neuer Anlass in `auswahl`: hier ebenfalls ergänzen.
 
-Golden scheint sie nur, wenn etwas Neues da ist. Sonst steht dort „Gerade nichts Neues“ mit den letzten drei Mitteilungen. Gemerkt wird das je Gerät.
+Golden scheint sie nur, wenn etwas Neues da ist. Sonst steht dort „Gerade nichts Neues“ mit den letzten drei Mitteilungen. Gemerkt wird das je Gerät. Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Beim Feuerwerk bleibt die Glocke ruhig, bei reduzierter Bewegung steht der Schein still.
 
 ## Gut oder schlecht
 
-Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, unklar), `fuer` (welche ihrer Anlagen, passend nach „Eher gut für“) und `satz` (warum, höchstens 180 Zeichen). Sie steht auf der Karte, in der Lampe und ganz oben auf der Seite.
+Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, unklar), `fuer` (welche ihrer Anlagen, passend nach „Eher gut für“) und `satz` (warum, höchstens 180 Zeichen). Sie steht auf der Karte, in der Glocke und ganz oben auf der Seite.
 
 - Sie soll ohne Vorwissen sofort verstehen, ob die Nachricht gut für ihre Anlage ist. Den Weg ganz ausschreiben: SpaceX kauft viele Chips, Nvidia nimmt viel Geld ein, ihr gehört ein Stück von Nvidia.
 - Die eigentliche Nachricht gehört in den `titel`, nicht erst in den Text.
@@ -70,10 +70,6 @@ Bei jeder Anlage stehen die Termine, die sie unter `betrifft` nennen. Dafür gel
 ## Prozentzahlen
 
 Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als am Vortag“. Gilt ein anderer Zeitraum, steht er dabei. Die Zahlen meinen immer den Markt, nie das eigene Plus oder Minus im Depot. Die Erklärung dazu steht fest in `app.js` (`soLiestDu`, `VERGLEICH`), `pruefen.py` meldet fehlende Vergleiche.
-
-## Lampe
-
-Die Glühbirne hat einen dezenten goldenen Schein, solange es Nachrichten gibt, die auf diesem Gerät noch nicht gesehen wurden (`#neu`). Neu ist eine Nachricht mit neuer `id` oder neuem `titel`. Nach dem Lesen wird sie ruhig und zeigt wieder den Fakt des Tages (`#fakt`). Beim Feuerwerk bleibt sie ruhig, bei reduzierter Bewegung steht der Schein still.
 
 ## Stimme
 

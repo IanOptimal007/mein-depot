@@ -157,11 +157,11 @@ function haus(b) {
   }
   if (f.schneemann) $('blase').style.bottom = ((1 - f.schneemann[1]) * 100).toFixed(2) + '%';
 }
-/* Glühbirne: führt immer zu den Mitteilungen. Nur bei Neuem hat sie einen dezenten goldenen Schein, beim Feuerwerk bleibt sie ruhig */
+/* Glocke: führt immer zu den Mitteilungen. Nur bei Neuem hat sie einen dezenten goldenen Schein, beim Feuerwerk bleibt sie ruhig */
 function leuchten() {
   const neu = neues().length > 0;
-  $('lampe').classList.toggle('neu', neu && !Wetter.feuer);
-  $('lampe').setAttribute('aria-label', neu ? 'Neue Mitteilungen' : 'Mitteilungen');
+  $('glocke').classList.toggle('neu', neu && !Wetter.feuer);
+  $('glocke').setAttribute('aria-label', neu ? 'Neue Mitteilungen' : 'Mitteilungen');
 }
 
 /* Schnee zum Anfassen (schneehaus.js) läuft immer zusammen mit Winter */
@@ -232,7 +232,7 @@ function faktHeute() {
   return { f, gelesen: false };
 }
 const quelle = q => /^https:\/\//.test(q?.url) ? `<div class="quellen">Quelle<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.name)}</a></div>` : '';
-/* ---------- Mitteilungen in der Lampe ---------- */
+/* ---------- Mitteilungen in der Glocke ---------- */
 /* Neu ist, was sie auf diesem Gerät noch nicht gesehen hat. Ein neuer Titel zählt als neue Nachricht */
 const kennung = n => `${n.id}|${n.titel}`;
 const beobachtet = () => Array.isArray(D?.beobachtet) ? D.beobachtet : [];
@@ -263,7 +263,7 @@ function gesehen(liste) {
   Speicher.merke('gesehen', [...(Speicher.lies('gesehen') || []), ...k].slice(-60));
   leuchten();
 }
-/* Gelesen ist etwas erst, wenn sie die ganze Seite geöffnet hat. Die Überschrift in der Lampe reicht nicht. Neuer Titel oder neues Datum: wieder ungelesen */
+/* Gelesen ist etwas erst, wenn sie die ganze Seite geöffnet hat. Die Überschrift in der Glocke reicht nicht. Neuer Titel oder neues Datum: wieder ungelesen */
 const leseKey = n => `${kennung(n)}|${n.datum || ''}`;
 const istGelesen = n => (Speicher.lies('gelesen') || []).includes(leseKey(n));
 function gelesen(id) {
@@ -272,7 +272,7 @@ function gelesen(id) {
   Speicher.merke('gelesen', [...(Speicher.lies('gelesen') || []), leseKey(n)].slice(-120));
   $('oben').innerHTML = oben(); $('gelesenes').innerHTML = wochenweg(true);
 }
-/* Das Blatt der Lampe: Neues, sonst "Gerade nichts Neues" und die letzten Mitteilungen */
+/* Das Blatt der Glocke: Neues, sonst "Gerade nichts Neues" und die letzten Mitteilungen */
 const NEU_HOECHSTENS = 5;
 function neuBlatt(neu) {
   const knoepfe = '<button type="button" class="fertig zweit" id="bl-zu">Schließen</button>', art = t => t ? `<p class="art">${esc(t)}</p>` : '', zeile = x => x.zeile ? `<p>${esc(x.zeile)}</p>` : '';
@@ -311,7 +311,7 @@ function oeffneBlatt(art) {
 }
 function blattZu() {
   if (!blatt) return;
-  const b = $('blatt'), von = { brief: 'h-post', fakt: 'faktkarte' }[blatt] || 'lampe'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
+  const b = $('blatt'), von = { brief: 'h-post', fakt: 'faktkarte' }[blatt] || 'glocke'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
   const ende = () => { if (!blatt) { b.hidden = true; b.innerHTML = ''; } };
   if (still.matches) ende(); else b.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' }).onfinish = e => { ende(); e.target.cancel(); };
   $(von)?.focus({ preventScroll: true });
