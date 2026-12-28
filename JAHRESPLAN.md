@@ -11,7 +11,7 @@ Der Schuppen gehört zum Kalender: Rohbau im Winter, Dach im Frühling, Heu im S
 
 | Jahreszeit | Schuppen | Arbeit am Platz | Unterwegs | Leute | Stand |
 |---|---|---|---|---|---|
-| Winter, ab 1. Januar 2027 | Rohbau, `schuppen()` in `szene.py` | Holz hacken (`hack`), Bretter annageln (`bau`) | Holzschlitten (`zug`), Frau mit Korb und Laterne (`frau`) | 4 | gerechnet und in der App |
+| Winter, ab 1. Januar 2027 | Rohbau, `schuppen()` in `szene.py` | Holz hacken (`hack`), Bretter annageln (`bau`) | Holzschlitten (`zug`), Frau mit Korb und Laterne (`frau`) | 4 | gerechnet und in der App, für alle ruhigen und unruhigen Tageszeiten |
 | Frühling, ab 1. März | Wände zu, Dach halb gedeckt, `schuppen_jahr(..., 'dach')` | Dach decken (`dachdecker`), Zaun setzen (`zaunbauer`), Beete anlegen (`gaertnerin`) | Bretter tragen (`bretter`), Frau mit Korb (`korb`) | 5 | Modelle und Bewegung fertig, am 28.12.2026 nach Ians Rückmeldung verbessert |
 | Sommer, ab 1. Juni | fertig, Heu darin, `'heu'` | Mähen mit der Sense (`maeher`), Heu rechen (`harkerin`) | Heukarre zum Schuppen (`heukarre`), Frau mit Korb (`korb`) | 4 bis 5 | Modelle und Bewegung fertig, am 28.12.2026 nach Ians Rückmeldung verbessert |
 | Herbst, ab 1. September | voll Brennholz, `'holz'`, Kürbisse davor | Laub harken (`laubharker`), Holz hacken (`hackplatz(x,y,dreh,'erntehelfer',False)`) | Kürbiskarre (`kuerbiskarre`), Frau mit Korb (`korb`) | 4 bis 5 | Modelle und Bewegung fertig, am 28.12.2026 nach Ians Rückmeldung verbessert |
