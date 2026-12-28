@@ -59,7 +59,8 @@ for f in('frau','hack','bau','zug'):
         S=[];le=None if geht else lies(f'{T}{f}/{j}-leer.png')[...,:3].astype(np.float32)
         for i in range(n):
             q=lies(f'{T}{f}/{j}-{i:03d}.png').astype(np.float32);p=q[...,:3];hh,ww=p.shape[:2]
-            if geht:a=np.clip((q[...,3]/255-.045)/.955,0,1)*weich(hh,ww,12)
+            if geht:   # Der Schatten kommt schwarz aus der Rechnung. Im Schnee ist er blau
+                a=np.clip((q[...,3]/255-.045)/.955,0,1)*weich(hh,ww,12);t=np.clip(1-p.max(-1)/12,0,1)[...,None];p=p*(1-t)+np.float32(dict(mittag=(158,98,62),morgen=(140,92,70),abend=(88,46,44),nacht=(52,28,16))[j.split('-')[0]])*t
             else:
                 df=cv2.GaussianBlur(np.abs(p-le).max(-1),(0,0),1.1);lo,hi=(6,15) if 'bewegt' not in j else (5,13);kern=(df>hi*1.3).astype(np.uint8);nz_,lb,stt,_=cv2.connectedComponentsWithStats(kern);gr=1+stt[1:,4].argmax() if nz_>1 else 0;gx,gy,gw,gh_=stt[gr][:4]
                 echt=lambda q:stt[q,4]>25 and (q==gr or stt[q,1]+stt[q,3]>gy+gh_*.62 or df[lb==q].max()>hi*4)   # schwaches Rauschen in Baeumen und Waenden zaehlt nicht
