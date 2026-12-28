@@ -84,3 +84,7 @@ Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in
 - Ab Mitte November Reif am Morgen, am 1. Dezember der erste Schnee. Adventskerzen im Fenster (1. Advent 28.11.2027). Vom 1. bis 24. Dezember geht im Dorf jeden Tag ein Fenster mehr an.
 
 **Qualität:** Keine flachen oder comichaften Dinge. Alles wie im Winter: weiches Licht, Tiefe, weiche Bewegung. Jedes Bild ansehen, bevor es online geht. Bei reduzierter Bewegung steht alles still.
+
+## Schornstein (seit 28.12.2026)
+
+`schornstein.py` baut ihn aus einzelnen Natursteinen, `tal_w.py` und `tal_s.py` lesen es. Im Frühling, Sommer und Herbst liegt von selbst kein Schnee darauf (im Frühling angesehen). Nur diese Stelle neu rechnen: `v/bin/python tal_w.py 1.15 16 <stimmungen> kamin`, danach `python3 kamin.py /home/claude/mein-depot`. `packen.py` setzt ihn bei neuen Dorfbildern mit ein. Rauch: `rauch` in `landschaften.json`, die Öffnung liegt bei 0,6085 und 0,481. Der Rauch beginnt etwas darunter (0,487), weil er erst beim Aufsteigen sichtbar wird.

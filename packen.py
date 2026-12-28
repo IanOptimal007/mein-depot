@@ -2,7 +2,7 @@
 Aufruf: python3 packen.py <mein-depot> [stimmungen] [--nur-bild | --nur-arbeiter]"""
 import sys,os,glob,json,cv2,numpy as np
 from PIL import Image
-D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import sky,zusammen as Z,re
+D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);import sky,zusammen as Z,re,kamin
 P=sys.argv[1].rstrip('/');A=P+'/bilder/winter/';O=A+'dorf/';T=D+'/teile/';arg=[a for a in sys.argv[2:] if a[0]!='-'];nur='--nur-bild' in sys.argv;ohne='--nur-arbeiter' in sys.argv
 for q in('weit','leben','arbeiter'):os.makedirs(O+q,exist_ok=True)
 KASTEN=eval('dict'+re.search(r'KASTEN=dict(\(.*?\));',open(D+'/teile.py').read()).group(1));W,H=2932,1667;PB=W/2.55
@@ -25,6 +25,7 @@ for j in [] if ohne else arg or list(Z.DU)+['nacht-aus']:
     st=.55 if j=='nacht-aus' else 1;alt=lies(A+f'weit/{j}.jpg').astype(np.float32);neu=alt.copy();bg,_=Z.hinten(j,'wi');d=lies(f'{T}dorf/{j}.png').astype(np.float32);h,w=d.shape[:2];x,y=ecke('dorf',h,w);a=d[...,3:]/255
     q=bg[y:y+h,x:x+w];M=ein(neu,'dorf',(d[:q.shape[0],:q.shape[1],:3]*a[:q.shape[0],:q.shape[1]]+q*(1-a[:q.shape[0],:q.shape[1]]))*st,30,False)
     hq=lies(f'{T}hof/{j}.png').astype(np.float32);hq=teich(hq,j);hh_,hw=hq.shape[:2];y_=ecke('hof',hh_,hw)[1];q=bg[y_:y_+hh_,:hw];hq=hq[:q.shape[0]];ha_=hq[...,3:]/255;M=np.maximum(M,ein(neu,'hof',(hq[...,:3]*ha_+q*(1-ha_))*st,30,False,False))
+    M=np.maximum(M,kamin.setze(neu,j))
     cv2.imwrite(O+f'weit/{j}.jpg',Z.fein(neu),JQ)
     x0=round(.8*PB);k=lambda b:cv2.resize(b[:,x0:x0+round(PB)],(1000,1450),interpolation=cv2.INTER_AREA)
     ha=lies(A+f'{j}.jpg').astype(np.float32);m=k(M)[...,None];hn=ha*(1-m)+k(neu)*m;cv2.imwrite(O+f'{j}.jpg',Z.fein(hn),JQ)

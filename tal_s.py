@@ -285,11 +285,8 @@ for k in range(17):
     t=k/16;y=-(Dp/2+OV)+t*(Dp+2*OV);BL.append(ball(.024,(-RW/2-.04,y,top-abs(y)*math.tan(pit)-.14),BULB,H,sub=1))
 # Schornstein
 cx,cy=.80,.30;zt=top+.78
-for k in range(16):
-    z=top-1.0+k*.115
-    for a in range(10):
-        w=a/10*6.283;ball(.082,(cx+math.cos(w)*.19,cy+math.sin(w)*.17,z+random.uniform(-.01,.01)),STONE,H,(1.05,1.0,.72),1)
-cyl(.17,1.5,(cx,cy,top+.0),STONE,H);box((.52,.50,.07),(cx,cy,zt+.03),STONE,H);snowmesh([('b',(.50,.48,.10),(cx,cy,zt+.10),(0,0,0)),('s',(.24,.22,.10),(cx,cy,zt+.14),(0,0,0))],.02,8,.02,H,dscale=.2)
+for _ in range(160):random.uniform(-.01,.01)   # so viele Zufallszahlen brauchte der alte Schornstein, alles danach bleibt gleich
+_z=random.getstate();exec(open('/home/claude/blend/schornstein.py').read());zo=schornstein(cx,cy,top-1.0,top+.74);random.setstate(_z)
 # Holzstapel
 for rw in range(5):
     for k in range(9-rw%2):cyl(random.uniform(.052,.064),.42,(W/2+.34,-.85+k*.125+(rw%2)*.06,.10+rw*.108),LOG,H,(0,math.pi/2,0),seg=9,cap=CUT)
@@ -485,4 +482,4 @@ for j in JOBS:
         M_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=st*wm*(.55 if 'nacht' in j else 1)
     S.view_settings.exposure=.9 if 'nacht' in j else .15
     t=time.time();S.render.filepath=f'/home/claude/blend/saison/{SA}/{j}.png';bpy.ops.render.render(write_still=True);from bpy_extras.object_utils import world_to_camera_view as wv
-    print('Schornstein',tuple(round(q,4) for q in wv(S,co,H.matrix_world@Vector((cx,cy,zt+.2)))));print('FERTIG',j,round(time.time()-t),flush=True)
+    print('Schornstein',tuple(round(q,4) for q in wv(S,co,H.matrix_world@Vector((cx,cy,zo)))));print('FERTIG',j,round(time.time()-t),flush=True)
