@@ -148,7 +148,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 .papier .gez{margin:18px 0 22px}
 .gez{color:var(--petrol)!important;font-weight:600}
 .falte .gez{margin-bottom:18px}
-.nennung{margin-top:28px;font-size:.8125rem;line-height:1.45;color:var(--grau)}.nennung a{color:inherit;white-space:nowrap}
+.nennung{margin-top:28px;font-size:.8125rem;line-height:1.45;color:var(--grau)}.nennung.hinweise{font-size:.875rem}.hinweise+.nennung{margin-top:10px}.nennung a{color:inherit;white-space:nowrap}
 .fertig{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:99px;background:var(--petrol);color:#fff;font-weight:600;text-align:center}
 .falte>div{overflow:hidden;color:var(--grau)}.falte>div p+p{margin-top:8px}.falte b{color:var(--ink);font-weight:600}
 .falte .quellen{margin:10px 0 14px}

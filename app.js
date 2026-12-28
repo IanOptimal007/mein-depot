@@ -466,7 +466,7 @@ const WIRKUNG = {
 };
 const wirkungText = w => `${WIRKUNG[w.lage][0]} für ${w.fuer}`;
 const wirkung = (n, art = 'span') => WIRKUNG[n.wirkung?.lage] ? `<${art} class="wirkung ${n.wirkung.lage}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${WIRKUNG[n.wirkung.lage][1]}</svg></i>${esc(wirkungText(n.wirkung))}</${art}>` : '';
-const wirkungBox = n => WIRKUNG[n.wirkung?.lage] ? `<div class="block box deutung ${n.wirkung.lage}">${wirkung(n, 'h2')}<p>${esc(n.wirkung.satz)}</p><p class="klein">Das ist eine Einschätzung. Der Kurs kann sich trotzdem anders bewegen.</p></div>` : '';
+const wirkungBox = n => WIRKUNG[n.wirkung?.lage] ? `<div class="block box deutung ${n.wirkung.lage}">${wirkung(n, 'h2')}<p>${esc(n.wirkung.satz)}</p></div>` : '';
 const karte = (e, extra = '') => `<a class="karte" href="#${esc(e.id)}"><div class="kopf"><h3>${esc(e.titel)}</h3>${extra}</div>${e.name ? `<p class="name">${esc(e.name)}</p>` : ''}<p>${esc(e.zeile)}</p>${wirkung(e)}</a>`;
 /* Prozente meinen immer den Markt, nie ihr eigenes Ergebnis. Einmal ausführlich unter Anlagen, kurz bei jeder Anlage mit Prozentzahl */
 const VERGLEICH = 'Das ist der Markt allgemein, nicht dein eigenes Plus oder Minus.';
@@ -484,9 +484,9 @@ function weg_(w) {
 /* Zum Beobachten: Themen aus beobachten.json. Eigene Datei, damit die abendliche Aktualisierung sie nicht anfasst */
 const themen = () => Array.isArray(Beob?.themen) ? Beob.themen : [];
 const beobachten = () => themen().length ? `<section class="beobachten" aria-label="Zum Beobachten"><h2>Zum Beobachten</h2><div class="liste">${themen().map(t => karte(t)).join('')}</div></section>` : '';
-/* Einschätzung je Thema aus inhalt.json, von der abendlichen Aktualisierung gepflegt. Der Hinweis darunter steht immer da */
+/* Einschätzung je Thema aus inhalt.json, von der abendlichen Aktualisierung gepflegt. Darunter steht nur "Sprich vor jedem Kauf mit Ian.", der allgemeine Hinweis steht einmal unter Wissen */
 const einschaetzung = id => (D.einschaetzungen || []).find(x => x.thema === id);
-const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was heißt das für dich?</h2><span class="art">${esc(e.lage)}</span><p>${esc(e.fazit)}</p>${firmenListe([{ name: hintergrund ? 'Die gute Seite' : 'Das spricht dafür', was: e.dafuer }, { name: hintergrund ? 'Die schwierige Seite' : 'Das spricht dagegen', was: e.dagegen }, { name: 'Das könnte es ändern', was: e.wende }])}<p class="vorbehalt">Das ist eine Analyse und keine Kaufempfehlung. Es kann auch anders kommen. Sprich vor jedem Kauf mit Ian.</p><p class="klein">Stand: ${datumJahr(e.datum)}</p></div>` : '';
+const einschaetzungBox = (e, hintergrund) => e ? `<div class="block box"><h2>Was heißt das für dich?</h2><span class="art">${esc(e.lage)}</span><p>${esc(e.fazit)}</p>${firmenListe([{ name: hintergrund ? 'Die gute Seite' : 'Das spricht dafür', was: e.dafuer }, { name: hintergrund ? 'Die schwierige Seite' : 'Das spricht dagegen', was: e.dagegen }, { name: 'Das könnte es ändern', was: e.wende }])}<p class="vorbehalt">Sprich vor jedem Kauf mit Ian.</p><p class="klein">Stand: ${datumJahr(e.datum)}</p></div>` : '';
 /* Ein Termin verschwindet von selbst, wenn sein Tag (bis) vorbei ist */
 const firmenListe = l => `<ul class="beob">${l.map(f => `<li><b>${esc(f.name)}</b><span>${esc(f.was)}</span>${f.zahlen && abstand(f.bis) >= 0 ? `<span class="zahlen">${esc(f.zahlen)}</span>` : ''}</li>`).join('')}</ul>`;
 
@@ -556,6 +556,7 @@ function zeichne() {
     <div class="begriffe"><div class="mitbild"><img src="icon-192.png" alt="" width="64" height="64"><h2>${esc(w.handy.titel)}</h2></div>${w.handy.anleitungen.map((a, i) => `<div class="begriff"><button type="button" id="h${i}" aria-expanded="false" aria-controls="g${i}">${esc(a.frage)}</button><div class="falte" id="g${i}"><ol>${a.schritte.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div></div>`).join('')}</div>
     ${Post.einstellung()}
     <p class="stand">Stand: ${esc(D.standText)}</p><p class="liebe">${esc(w.gruss)}</p>
+    <p class="nennung hinweise">Die Nachrichten und Einschätzungen schreibt eine KI. Sie sind keine Kaufempfehlung, und es kann auch anders kommen.</p>
     <p class="nennung">Fuchs: PixelMannen (CC0), Animation: tomkranis (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), glTF: AsoboStudio und scurest, bearbeitet.</p>`;
   zeichneFakten();
 }
