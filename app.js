@@ -474,17 +474,20 @@ const WIRKUNG = {
 const reihe = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} und ${l[l.length - 1]}`;
 const anlagenNamen = ids => ids.map(i => D.anlagen.find(a => a.id === i)?.titel).filter(Boolean);
 const wirkungen = n => (Array.isArray(n.wirkung) ? n.wirkung : []).filter(w => WIRKUNG[w?.lage] && Array.isArray(w.fuer) && anlagenNamen(w.fuer).length);
-const wirkungZeile = (lage, ids, art) => `<${art} class="wirkung w-${lage}"><i aria-hidden="true"><svg viewBox="0 0 24 24">${WIRKUNG[lage][1]}</svg></i><span>${esc(`${WIRKUNG[lage][0]} für ${reihe(anlagenNamen(ids))}`)}</span></${art}>`;
-/* Auf der Karte je Einstufung eine Zeile, auch wenn es dafür verschiedene Gründe gibt */
-const wirkung = (n, art = 'span') => { const l = wirkungen(n); return [...new Set(l.map(w => w.lage))].map(g => wirkungZeile(g, l.filter(w => w.lage === g).flatMap(w => w.fuer), art)).join(''); };
-const wirkungBox = n => wirkungen(n).length ? `<div class="block box deutung">${wirkungen(n).map(w => `<section class="w-${w.lage}">${wirkungZeile(w.lage, w.fuer, 'h2')}<p>${esc(w.satz)}</p></section>`).join('')}</div>` : '';
-const betrifft = namen => namen.length ? `<span class="trifft">Betrifft ${esc(reihe(namen))}</span>` : '';
-const betroffen = n => betrifft(anlagenNamen(wirkungen(n).flatMap(w => w.fuer)));
+const wirkungZeichen = l => `<i aria-hidden="true"><svg viewBox="0 0 24 24">${WIRKUNG[l][1]}</svg></i>`;
+/* Kurz wie in der Tal-App: ab vier Anlagen nur die ersten zwei. Alle stehen auf der Seite der Nachricht */
+const kurz = m => m.length > 3 ? `${m.slice(0, 2).join(', ')} und ${m.length - 2} weitere` : reihe(m);
+const jeLage = n => { const l = wirkungen(n); return [...new Set(l.map(w => w.lage))].map(g => [g, l.filter(w => w.lage === g)]); };
+const wirkung = (n, art = 'span') => jeLage(n).map(([g, l]) => `<${art} class="wirkung w-${g}">${wirkungZeichen(g)}<span>${WIRKUNG[g][0]} für ${esc(kurz(anlagenNamen(l.flatMap(w => w.fuer))))}</span></${art}>`).join('');
+const namenListe = m => `<ul class="namen">${m.map((a, i) => `<li data-lies="${esc(a)}">${i && i === m.length - 1 ? 'und ' : ''}${esc(a)}${i < m.length - 2 ? ',' : ''}</li>`).join(' ')}</ul>`;
+const wirkungBox = n => wirkungen(n).length ? `<div class="block box deutung">${jeLage(n).map(([g, l]) => `<section class="w-${g}"><div class="wirkung">${wirkungZeichen(g)}<h2>${WIRKUNG[g][0]} für</h2></div>${l.map(w => `<div class="weshalb">${namenListe(anlagenNamen(w.fuer))}<p>${esc(w.satz)}</p></div>`).join('')}</section>`).join('')}</div>` : '';
+const betrifft = (namen, art = 'span') => namen.length ? `<${art} class="trifft">Betrifft ${esc(kurz(namen))}</${art}>` : '';
+const betroffen = (n, art) => betrifft(anlagenNamen(wirkungen(n).flatMap(w => w.fuer)), art);
 /* Ändert die Nachricht auf Dauer etwas, oder bewegt sie vor allem kurz die Kurse? */
 const DAUER = { ja: ['Ändert langfristig eher etwas', 'Eher ja.'], nein: ['Ändert langfristig eher nichts', 'Eher nein.'], offen: ['Langfristig noch offen', 'Das ist noch offen.'] };
 const dauer = n => DAUER[n.langfristig?.lage] ? `<span class="wirkung dauer"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span>${DAUER[n.langfristig.lage][0]}</span></span>` : '';
 const dauerBox = n => DAUER[n.langfristig?.lage] ? `<div class="block box"><h2>Ändert das langfristig etwas?</h2><p class="antwort">${DAUER[n.langfristig.lage][1]}</p><p>${esc(n.langfristig.satz)}</p></div>` : '';
-const newsZeilen = n => betroffen(n) + wirkung(n) + dauer(n);
+const newsZeilen = (n, art) => betroffen(n, art) + wirkung(n) + dauer(n);
 const newsKarte = n => `<a class="karte news" href="#${esc(n.id)}">${n.datum ? `<small>${datumJahr(n.datum)}</small>` : ''}<h3>${esc(n.titel)}</h3><p>${esc(n.zeile)}</p>${newsZeilen(n)}</a>`;
 const karte = (e, extra = '') => `<a class="karte" href="#${esc(e.id)}"><div class="kopf"><h3>${esc(e.titel)}</h3>${extra}</div>${e.name ? `<p class="name">${esc(e.name)}</p>` : ''}<p>${esc(e.zeile)}</p></a>`;
 /* Prozente meinen immer den Markt, nie ihr eigenes Ergebnis. Einmal ausführlich unter Anlagen, kurz bei jeder Anlage mit Prozentzahl */
@@ -516,7 +519,7 @@ const STATUS = {
   wissen: ['Gut zu wissen', 'Gut zu wissen.', '<path d="M12 7.500C10.400 6 8 5.500 4 5.500v12c4 0 6.400.5 8 2 1.600-1.500 4-2 8-2v-12c-4 0-6.400.5-8 2zM12 7.500v12"/>'],
   wichtig: ['Wichtig', 'Heute wichtig.', '<path d="M6.500 20.500v-16M6.500 5.500c3.500-2 6.500 1.500 11 0v8c-4.500 1.500-7.500-2-11 0"/>']
 };
-const STUFEN = Object.keys(STATUS), HAKEN = '<path d="M5 12.500l4.500 4.500L19 7.500"/>';
+const STUFEN = Object.keys(STATUS), HAKEN_RUND = '<path d="M7 12.500l3.500 3.500L17 8.500"/>', ZEICHEN_RUND = { wichtig: '<path d="M12 6.5v7M12 17.200v.1"/>', wissen: '<path d="M12 11v6.500M12 7v.1"/>' };
 /* Samstags kommt nichts Neues, deshalb gilt der Freitag auch noch am Sonntag */
 const frisch = () => { const n = -abstand(D.stand); return D.heute.status?.vom === D.stand && (n <= 1 || (n === 2 && heute().getDay() === 0)); };
 function tagesstatus() {
@@ -527,7 +530,7 @@ function tagesstatus() {
   const termin = t && vomTermin >= vonHeute && !(tGelesen && !t.wichtig && n && !nGelesen && s.stufe !== 'ruhig');
   const fertig = termin ? tGelesen : nGelesen && s.stufe !== 'ruhig', mehr = h && abstand(h.bis) > 0 || (termin ? n && s.stufe !== 'ruhig' && !nGelesen : t && !tGelesen);
   const stufe = STUFEN[termin ? vomTermin : vonHeute], vom = `Die Nachrichten sind vom ${datum(D.stand)}.`;
-  /* Gibt es etwas zu lesen, steht es als Karte da, bei "wichtig" dunkel. Dieselbe Nachricht kommt dann unten in der Liste nicht noch einmal */
+  /* Gibt es etwas zu lesen, steht es als Karte da, dunkel wie in der Tal-App. Dieselbe Nachricht kommt dann unten in der Liste nicht noch einmal */
   const x = termin ? t : s && s.stufe !== 'ruhig' && n;
   const titel = fertig ? 'Das hast du schon gelesen.' : s || termin ? STATUS[stufe][1] : vom;
   const text = fertig ? (mehr ? 'Du kannst es hier jederzeit noch einmal ansehen.' : 'Mehr brauchst du heute nicht.') : termin ? (s ? D.heute.text : vom) : s ? D.heute.text : alt() ? 'Frag Ian, wenn du etwas Neues wissen möchtest.' : 'Neuere gibt es gerade nicht.';
@@ -537,9 +540,9 @@ function tagesstatus() {
   if (t) dazu(t.id, t.titel);
   if (h && abstand(h.bis) > 0) dazu(h.ziel, h.text);
   const istTermin = !!x?.betrifft, wohin = istTermin ? 'Mehr zum Termin' : fertig ? 'Noch einmal lesen' : 'Ganze Nachricht lesen';
-  const ziel = x ? `<a class="karte ziel ${stufe === 'wichtig' ? 'dunkel' : 'hell'}" href="#${esc(x.id)}"><h3>${esc(termin ? x.heute : x.titel)}</h3><p>${esc(x.zeile)}</p>${istTermin ? betrifft(x.betrifft.filter(b => !b.startsWith('Nicht')).map(b => b.replace(/^Alle/, 'alle'))) : newsZeilen(x)}<span class="mehrlesen">${wohin}</span></a>` : '';
+  const ziel = x ? `<a class="karte dunkel ziel" href="#${esc(x.id)}"><h3>${esc(termin ? x.heute : x.titel)}</h3><p>${esc(x.zeile)}</p>${istTermin ? betrifft(x.betrifft.filter(b => !b.startsWith('Nicht')).map(b => b.replace(/^Alle/, 'alle')), 'p') : newsZeilen(x, 'p')}<span class="mehrlesen">${wohin}</span></a>` : '';
   statusZiel = x && !termin ? x.id : null;
-  return `<section class="status ${x ? `frei ${fertig ? 'ruhig' : stufe}` : stufe || 'ohne'}" aria-label="So ist es heute">${x ? `<div class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${fertig ? HAKEN : STATUS[stufe][2]}</svg></i><h2>${esc(titel)}</h2></div>`
+  return `<section class="status ${x ? `frei ${fertig ? 'ruhig' : stufe}` : stufe || 'ohne'}" aria-label="So ist es heute">${x ? `<div class="stufe"><svg viewBox="0 0 24 24" aria-hidden="true">${fertig ? HAKEN_RUND : ZEICHEN_RUND[stufe]}</svg><h2>${esc(titel)}</h2></div>`
     : `${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${STATUS[stufe][2]}</svg></i>${STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2>`}${text ? `<p>${esc(text)}</p>` : ''}${ziel}${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
 }
 let statusZiel = null; // Nachricht, die oben schon als Karte steht

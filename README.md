@@ -23,7 +23,7 @@ Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
 ## Tagesstatus
 
-Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status` in `inhalt.json` hat drei Felder: `vom` (gleich wie `stand`), `stufe` und `ziel`. Die Überschriften der Stufen stehen fest in `app.js` (`STATUS`), `heute.text` steht darunter. Bei `wichtig` und `wissen` folgt die Nachricht als Karte, bei `wichtig` dunkel („Heute wichtig.“). Sie steht dann nicht noch einmal in der Liste, und `heute.text` wiederholt sie nicht. Bei `ruhig` sagt `heute.text`, warum.
+Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status` in `inhalt.json` hat drei Felder: `vom` (gleich wie `stand`), `stufe` und `ziel`. Die Überschriften der Stufen stehen fest in `app.js` (`STATUS`), `heute.text` steht darunter. Bei `wichtig` und `wissen` folgt die Nachricht als dunkle Karte. Karten und Einstufungen sind aus der Tal-App übernommen und sollen genauso aussehen. Sie steht dann nicht noch einmal in der Liste, und `heute.text` wiederholt sie nicht. Bei `ruhig` sagt `heute.text`, warum.
 
 | `stufe` | Wann | `ziel` |
 | --- | --- | --- |

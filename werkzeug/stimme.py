@@ -35,10 +35,10 @@ def texte():
     d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); T = json.load(open(os.path.join(W, 'werkzeug', 'fest.json'), encoding='utf-8'))
     for n in d['nachrichten'] + (d.get('beobachtet') or []): T += [n[k] for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')]
     LAGE = {'gut': 'Eher gut', 'schlecht': 'Eher schlecht', 'gemischt': 'Gut und schlecht', 'unklar': 'Noch unklar', 'klein': 'Kaum spürbar'}; namen = {a['id']: a['titel'] for a in d['anlagen']}
-    def fuer(lage, ids): l = [namen[i] for i in ids]; return f"{LAGE[lage]} für {', '.join(l[:-1]) + ' und ' + l[-1] if len(l) > 1 else l[0]}"      # genau wie wirkungZeile in app.js
+    def fuer(lage, ids): l = [namen[i] for i in ids]; return f"{LAGE[lage]} für {f'{l[0]}, {l[1]} und {len(l) - 2} weitere' if len(l) > 3 else ', '.join(l[:-1]) + ' und ' + l[-1] if len(l) > 1 else l[0]}"      # genau wie wirkung in app.js
     for n in d['nachrichten'] + (d.get('beobachtet') or []):
         w = n.get('wirkung') or []
-        for e in w: T += [fuer(e['lage'], e['fuer']), e['satz']] + [fuer(e['lage'], [i for x in w if x['lage'] == e['lage'] for i in x['fuer']])]
+        for e in w: T += [LAGE[e['lage']] + ' für', e['satz']] + [fuer(e['lage'], [i for x in w if x['lage'] == e['lage'] for i in x['fuer']])]
         T += [datum(n['datum']), (n.get('langfristig') or {}).get('satz')] + [x for e in n.get('dran') or [] for x in (e['name'], e['satz'])]
     for e in d.get('einschaetzungen') or []: T += [e[k] for k in ('fazit', 'dafuer', 'dagegen', 'wende')]
     for w in d.get('wochenthemen') or []: T += [w[k] for k in ('titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich')] + [x for b in w.get('begriffe') or [] for x in (b['name'], b['was'])]
