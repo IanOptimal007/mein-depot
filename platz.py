@@ -18,7 +18,7 @@ bpy.context.view_layer.update()
 def bildort(p):q=wcv(S,co,Vector(p));return [round(q.x*(B_-A_)+A_,5),round(1-q.y,5)]
 if TEIL in BAHN:
     BA=BAHN[TEIL];zb=gh(BA['x'],BA['y']);GEHT=laeufer(BA['name'],(BA['x'],BA['y'],zb),BA['dreh'],TEIL=='frau')
-if TEIL not in('hof','post','licht'):
+if TEIL not in('hof','teich','post','licht'):
     HOCH=JOBS==['mittag-ruhig'];FERN=9 if HOCH else 15   # Bei tiefer Sonne werfen auch ferne Baeume Schatten bis hierher
     if TEIL=='frau':FERN=28
     # Alles Ferne weglassen, das spart je Bild die halbe Zeit
@@ -79,6 +79,13 @@ def hof_rechnen(j,t):
     else:weg(AXT,True);SK.hide_render=False
     if TEIL=='post':
         for n,l in(('leer',[]),('kasten',MB+FLZU),('brief',MB+FLAUF)):zeig(ALLE,False);zeig(l,True);S.render.filepath=f'{Z_}post/{j}-{n}.png';bpy.ops.render.render(write_still=True)
+        zeig(ALLE,True)   # Umriss des Kastens, damit Laeufer dahinter verschwinden, sein Schatten aber unter ihnen liegt
+        if not os.path.exists(Z_+'post/umriss.png'):
+            nun={o:o.hide_render for o in C.objects}
+            for o in C.objects:
+                if o not in ALLE and o.type!='LIGHT' and o.type!='CAMERA':o.hide_render=True
+            for k_,l in(('umriss',MB+FLZU),('umriss-brief',MB+FLAUF)):zeig(ALLE,False);zeig(l,True);S.render.filepath=f'{Z_}post/{k_}.png';bpy.ops.render.render(write_still=True)
+            for o,v in nun.items():o.hide_render=v
         print('FERTIG post',j,flush=True);return
     if TEIL=='licht':   # Fensterlicht im Haus umgeschaltet
         zeig(ALLE,False);wm=J[j][7];an=.9 if wm==0 else 0

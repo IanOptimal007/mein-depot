@@ -1,6 +1,6 @@
 """Briefkasten mit geschlossener Klappe (MB+FLZU) und mit Brief und Fahne oben (MB+FLAUF). Aus tal_h.py."""
 # Briefkasten
-bpx,bpy_=-.42,-3.95;bz=gh(bpx,bpy_)
+bpx,bpy_=-.41,-4.50;bz=gh(bpx,bpy_)
 BK=bpy.data.objects.new('bk',None);C.objects.link(BK);BK.location=(bpx,bpy_,bz-.05);BK.rotation_euler=(0,0,-.42)
 BRED=mat('briefrot',(.40,.030,.022),.42,.0);PAP=mat('papier',(.93,.89,.80),.75);SIE=mat('siegel',(.55,.02,.02),.4)
 MB=[box((.085,.085,.80),(0,0,.40),LOG,BK)]

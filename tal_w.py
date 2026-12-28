@@ -102,17 +102,31 @@ def grid(x0,x1,y0,y1,nx,ny,f,m,name):
     F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
     me=bpy.data.meshes.new(name);me.from_pydata(V,[],F);return add(me,name,m)
 
-PX,PY,PRX,PRY=-6.1,-1.9,2.05,1.25
-def pond(x,y):
-    a=math.atan2((y-PY)/PRY,(x-PX)/PRX);q=math.hypot((x-PX)/PRX,(y-PY)/PRY);return q/(1+.10*math.sin(a*3+1)+.06*math.sin(a*5+2))
+PX,PY,PRX,PRY=-7.4,-1.9,1.75,1.2
+def tq(x,y,X,Y,A_,B_):
+    a=math.atan2((y-Y)/B_,(x-X)/A_);q=math.hypot((x-X)/A_,(y-Y)/B_);return q/(1+.10*math.sin(a*3+1)+.06*math.sin(a*5+2))
+def pond(x,y):return tq(x,y,PX,PY,PRX,PRY)
+def pond_alt(x,y):return tq(x,y,-6.1,-1.9,2.05,1.25)   # frueherer Platz, nur noch fuer die Verteilung der Baeume und den Boden am Schuppen
 _gh=gh
-PZ=_gh(PX,PY)-.10
+PZA=_gh(-6.1,-1.9)-.10
+# Der Boden ringsum wird auf die Hoehe des Ufers gezogen, so liegt das Eis eben im Schnee und nichts schwebt
+PZ=sum(_gh(PX+math.cos(a/20*math.pi)*PRX*1.1,PY+math.sin(a/20*math.pi)*PRY*1.1) for a in range(40))/40-.13
+STAPEL=0.
 def gh(x,y):
-    h=_gh(x,y)
+    h=_gh(x,y);n=h
     if abs(x-PX)<4 and abs(y-PY)<3:
-        q=pond(x,y);t=min(1,max(0,(q-.92)/.75));t=t*t*(3-2*t);h=(PZ-.10)*(1-t)+h*t
+        q=pond(x,y);u=min(1,max(0,(q-1.25)/1.1));u=u*u*(3-2*u);m=(PZ+.05)*(1-u)+h*u
+        t=min(1,max(0,(q-.88)/.24));t=t*t*(3-2*t);n=(PZ-.12)*(1-t)+m*t
+        if .98<q<1.6:n+=.030*math.sin((q-.98)/.62*math.pi)*(1.+.5*math.sin(3*math.atan2(y-PY,x-PX)))
+    if x>-5 and x<-2.1 and abs(y+1.9)<3:   # am Schuppen bleibt der Boden, wie er war
+        q=pond_alt(x,y);t=min(1,max(0,(q-.92)/.75));t=t*t*(3-2*t);h=(PZA-.10)*(1-t)+h*t
         if .95<q<1.6:h+=.05*math.sin((q-.95)/.65*math.pi)
-    return h
+        k=min(1,(x+5)/.95);k=k*k*(3-2*k);n=n*(1-k)+h*k
+    if x<-3.9 and x>-6.2 and -2.<y<.1:   # ebene Stelle fuer den Bretterstapel
+        k=min(1,max(0,1.55-math.hypot((x+4.62)/.95,(y+1.12)/.85)));k=k*k*(3-2*k);k*=min(1,(-3.9-x)/.4);n=n*(1-k)+STAPEL*k
+    return n
+STAPEL=gh(-3.36+.940*.02-.342*1.32,-.42-.342*.02-.940*1.32)+.015   # Hoehe am Saegebock, siehe schuppen() in szene.py
+print('Hoehen',PZ,PZA,STAPEL,_gh(-7.4,-3.6),flush=True)
 grid(-7,7,-16.5,4,330,480,gh,SN,'vorn')
 grid(-34,-7,-14,4,330,240,gh,SN,'l');grid(7,34,-14,4,330,240,gh,SN,'r');grid(-70,-34,-14,60,60,80,gh,SN,'ll');grid(34,70,-14,60,60,80,gh,SN,'rr')
 EIS=mat('seeeis',(.10,.17,.24),.16,bump=[(1.3,.05),(14,.06)],col2=(.42,.52,.62),noise_scale=1.1)
@@ -305,7 +319,7 @@ for s in(-1,1):cyl(.011,.36,(sx_+s*.32,sy_,z+.68),BARK,rot=(0,s*.95,0),seg=5)
 
 # ---------- Panorama: See, Dorf, mehr Wald
 R2=random.Random(77)
-bm=bmesh.new();bmesh.ops.create_circle(bm,cap_ends=True,segments=96,radius=1);bmesh.ops.scale(bm,vec=(PRX*1.25,PRY*1.25,1),verts=bm.verts);add(bm2(bm),'eis',EIS,(PX,PY,PZ),smooth=False)
+bm=bmesh.new();bmesh.ops.create_circle(bm,cap_ends=True,segments=96,radius=1);bmesh.ops.scale(bm,vec=(PRX*1.18,PRY*1.18,1),verts=bm.verts);add(bm2(bm),'eis',EIS,(PX,PY,PZ),smooth=False)
 snowmesh([('s',(R2.uniform(.2,.6),R2.uniform(.06,.15),.02),(PX+R2.uniform(-1.4,1.4),PY+R2.uniform(-.8,.8),PZ),(0,0,R2.uniform(-.2,.2))) for _ in range(9)],.03,6,.012,dscale=.3)
 # Steg
 sz=PZ+.22
@@ -326,7 +340,7 @@ for _ in range(30000):
     y=R2.uniform(-7.5,42);lim=.70*(y+17.2)+3;x=R2.uniform(-lim,lim)
     if abs(x)<4+max(y,1)*.52+(.9 if y<6 else 0):continue
     if y<3 and abs(x)<5.0:continue
-    if pond(x,y)<1.45:continue
+    if pond_alt(x,y)<1.45:continue
     wk=x/(y+17.2)
     if -.52<wk<-.265 and y<20.5:continue
     if y<-3.4 and abs(x)<8.5:continue
@@ -337,7 +351,8 @@ for _ in range(30000):
     if len(P2)>430:break
 for i,(x,y) in enumerate(P2):
     q_=(R2.randrange(4),x,y,R2.uniform(.75,1.4),R2.random()*6.3)
-    if im_dorf(x,y):[random.uniform(0,1) for _ in range(3)];continue
+    if pond(x,y)<1.30:print('Baum im Teich',x,y,flush=True)
+    if im_dorf(x,y) or pond(x,y)<1.30:[random.uniform(0,1) for _ in range(3)];continue
     put(*q_)
 for x,y,s_ in((6.2,-3.9,.5),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):put(R2.randrange(4),x,y,s_,R2.random()*6)
 print('Baeume extra',len(P2),flush=True)

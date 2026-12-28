@@ -16,12 +16,15 @@ def ein(bild,k,teil,r,links=True,unten=True):
     h,w=teil.shape[:2];x,y=ecke(k,h,w);x=max(0,x);m=weich(h,w,r,links,unten)[...,None];q=bild[y:y+h,x:x+w];m=m[:q.shape[0],:q.shape[1]];bild[y:y+h,x:x+w]=q*(1-m)+teil[:q.shape[0],:q.shape[1]]*m
     d=np.zeros(bild.shape[:2],np.float32);d[y:y+h,x:x+w]=m[...,0];return d
 def webp(p,bgr,a,q=86):Image.fromarray(np.dstack([bgr[...,::-1].clip(0,255).astype(np.uint8),(a*255).clip(0,255).astype(np.uint8)])).save(p,quality=q,method=6)
+def teich(hq,j):
+    """Der Teich liegt seit dem 28.12.2026 weiter links. Nur dieser Teil wurde neu gerechnet und mit weichem Rand in den Hof gesetzt"""
+    t=lies(f'{T}teich/{j}.png').astype(np.float32);h,w=t.shape[:2];y=ecke('teich',h,w)[1]-ecke('hof',*hq.shape[:2])[1];m=weich(h,w,34,False)[...,None];hq[y:y+h,:w]=hq[y:y+h,:w]*(1-m)+t*m;return hq
 himmel=None
 for j in [] if ohne else arg or list(Z.DU)+['nacht-aus']:
     if not all(os.path.exists(f'{T}{q}.png') for q in(f'dorf/{j}',f'hof/{j}')):print('fehlt',j);continue
     st=.55 if j=='nacht-aus' else 1;alt=lies(A+f'weit/{j}.jpg').astype(np.float32);neu=alt.copy();bg,_=Z.hinten(j,'wi');d=lies(f'{T}dorf/{j}.png').astype(np.float32);h,w=d.shape[:2];x,y=ecke('dorf',h,w);a=d[...,3:]/255
     q=bg[y:y+h,x:x+w];M=ein(neu,'dorf',(d[:q.shape[0],:q.shape[1],:3]*a[:q.shape[0],:q.shape[1]]+q*(1-a[:q.shape[0],:q.shape[1]]))*st,30,False)
-    hq=lies(f'{T}hof/{j}.png').astype(np.float32);hh_,hw=hq.shape[:2];y_=ecke('hof',hh_,hw)[1];q=bg[y_:y_+hh_,:hw];hq=hq[:q.shape[0]];ha_=hq[...,3:]/255;M=np.maximum(M,ein(neu,'hof',(hq[...,:3]*ha_+q*(1-ha_))*st,30,False,False))
+    hq=lies(f'{T}hof/{j}.png').astype(np.float32);hq=teich(hq,j);hh_,hw=hq.shape[:2];y_=ecke('hof',hh_,hw)[1];q=bg[y_:y_+hh_,:hw];hq=hq[:q.shape[0]];ha_=hq[...,3:]/255;M=np.maximum(M,ein(neu,'hof',(hq[...,:3]*ha_+q*(1-ha_))*st,30,False,False))
     cv2.imwrite(O+f'weit/{j}.jpg',Z.fein(neu),JQ)
     x0=round(.8*PB);k=lambda b:cv2.resize(b[:,x0:x0+round(PB)],(1000,1450),interpolation=cv2.INTER_AREA)
     ha=lies(A+f'{j}.jpg').astype(np.float32);m=k(M)[...,None];hn=ha*(1-m)+k(neu)*m;cv2.imwrite(O+f'{j}.jpg',Z.fein(hn),JQ)
@@ -33,6 +36,10 @@ for j in [] if ohne else arg or list(Z.DU)+['nacht-aus']:
                 f=f'{T}post/{j}-'
                 if not os.path.exists(f+art+'.png'):print('fehlt',f+art);continue
                 p,le=[lies(f+q+'.png')[...,:3].astype(np.float32) for q in(art,'leer')];df=cv2.GaussianBlur(np.abs(p-le).max(-1),(0,0),1.5);al=np.clip((df-3)/7,0,1);al=cv2.GaussianBlur(cv2.dilate(al,np.ones((3,3))),(0,0),1.)*weich(*al.shape,10)
+                u=lies(T+'post/umriss'+('-brief' if art=='brief' else '')+'.png')[...,3].astype(np.float32)/255;uw=cv2.dilate(cv2.GaussianBlur(u,(0,0),.7),np.ones((3,3)))
+                rand=weich(*al.shape[:2],22);al=al*rand
+                if art=='kasten':webp(O+f'leben/schatten-{j}.webp',p,al)   # liegt unter den Laeufern
+                al=al*np.clip(uw*1.6,0,1);al=np.maximum(al,np.clip((u-.35)/.5,0,1)*rand)
             webp(O+f'leben/{art}-{j}.webp',p,al)
     if j=='mittag-ruhig':   # Himmelsmasken
         for g,wd in((A+'weit/himmel.webp',True),(A+'himmel.webp',False)):
@@ -60,7 +67,7 @@ for f in('frau','hack','bau','zug'):
         for i in range(n):
             q=lies(f'{T}{f}/{j}-{i:03d}.png').astype(np.float32);p=q[...,:3];hh,ww=p.shape[:2]
             if geht:   # Der Schatten kommt schwarz aus der Rechnung. Im Schnee ist er blau
-                a=np.clip((q[...,3]/255-.045)/.955,0,1)*weich(hh,ww,12);t=np.clip(1-p.max(-1)/12,0,1)[...,None];p=p*(1-t)+np.float32(dict(mittag=(158,98,62),morgen=(140,92,70),abend=(88,46,44),nacht=(52,28,16))[j.split('-')[0]])*t
+                a=np.clip((q[...,3]/255-.045)/.955,0,1)*weich(hh,ww,12);a[a<.03]=0;t=np.clip(1-p.max(-1)/12,0,1)[...,None];p=p*(1-t)+np.float32(dict(mittag=(158,98,62),morgen=(140,92,70),abend=(88,46,44),nacht=(52,28,16))[j.split('-')[0]])*t
             else:
                 df=cv2.GaussianBlur(np.abs(p-le).max(-1),(0,0),1.1);lo,hi=(6,15) if 'bewegt' not in j else (5,13);kern=(df>hi*1.3).astype(np.uint8);nz_,lb,stt,_=cv2.connectedComponentsWithStats(kern);gr=1+stt[1:,4].argmax() if nz_>1 else 0;gx,gy,gw,gh_=stt[gr][:4]
                 echt=lambda q:stt[q,4]>25 and (q==gr or stt[q,1]+stt[q,3]>gy+gh_*.62 or df[lb==q].max()>hi*4)   # schwaches Rauschen in Baeumen und Waenden zaehlt nicht
@@ -73,6 +80,8 @@ for f in('frau','hack','bau','zug'):
     for j,S in al.items():blatt(f,j,S,x1,y1,x2,y2,sp)
     lage=[(X+x1)/PF-.8,(Y+y1)/HF,(x2-x1)/PF,(y2-y1)/HF];r=dict(stimmungen=ja,raster=[int(sp),int(x2-x1),int(y2-y1)],**EXTRA[f])
     if geht:
+        if f=='zug':   # kleiner Bogen: Der Schlitten faehrt hinter dem Briefkasten vorbei
+            g=lambda t:(lambda t:t*t*(3-2*t))(min(1,max(0,t)));bd['bahn']=[[q[0],q[1],q[2]-.011*g((q[1]+.16)/.18)*g((.62-q[1])/.18)] for q in bd['bahn']]
         ax,ay=bd['anker'];G=bd.get('mass',1);kl=lambda v:[q*G for q in v];r.update(kasten=rund(kl([lage[0]-ax,lage[1]-ay,*lage[2:]])),ms=n,weg=round(bd['weg'],4),bahn=[rund(q,4) for q in bd['bahn']],mund=[rund(kl([a-ax,b-ay]),4) for a,b in bd['mund']],davor=rund([KASTEN['m'+f][0],KASTEN['m'+f][2],KASTEN['m'+f][1]-KASTEN['m'+f][0],KASTEN['m'+f][3]-KASTEN['m'+f][2]]))
         if bd['lampe']:r['lampe']=[rund(kl([a-ax,b-ay]),4) for a,b in bd['lampe']]
         m=cv2.resize(lies(f'{T}m{f}.png')[...,3],None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA);Image.fromarray(np.dstack([m*0]*3+[m])).save(O+f'arbeiter/{f}-davor.webp',quality=60,method=6)
