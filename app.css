@@ -280,7 +280,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radiu
 .breit .sky h1{max-width:9.5em;margin-top:6px;font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.04;text-shadow:0 2px 30px rgba(8,20,48,.25)}
 .breit #glocke svg{width:33px;height:33px}
 .breit #glocke{position:absolute;left:calc(var(--rand) + 16px);top:calc(100vh - var(--rand) - 56px);float:none;margin:0;width:56px;height:56px}
-.breit #gleich{display:block;position:absolute;left:calc(var(--rand) + 86px);top:calc(100vh - var(--rand) - 56px)}
+.breit #gleich{display:block;width:max-content;position:absolute;left:calc(var(--rand) + 86px);top:calc(100vh - var(--rand) - 56px)}
 .breit #gleich a{display:grid;grid-template-columns:auto auto;gap:0 10px;align-content:center;height:56px;padding:0 24px;border-radius:99px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(20,35,45,.16);color:var(--ink);line-height:1.25;text-decoration:none;transition:background .3s}
 .breit #gleich a:hover{background:#fff}
 .breit #gleich small{grid-column:1/3;font-size:.8125rem;color:var(--grau)}
@@ -307,7 +307,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radiu
 .breit #haus>button{cursor:pointer}
 .breit #blase{right:auto;left:70%;width:max-content;max-width:280px}.breit #blase::after{right:auto;left:42px}
 .breit #meldung{bottom:34px}
-.breit .tafel{max-width:480px}
+.breit .tafel{max-width:480px}.breit #bl-zu{position:sticky;bottom:-24px;z-index:1}.breit #bl-zu.zweit{background:#fff;border-radius:0}
 /* Erster Start am MacBook */
 .breit #nachtboden{display:none!important}
 .breit.start .boden{transform:translateX(calc(100% + 60px))}.breit.hoch .boden{transform:none}

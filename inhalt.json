@@ -892,7 +892,7 @@
       "titel": "MSCI World",
       "name": "iShares Core MSCI World",
       "imDepot": "ISHSIII-CORE MSCI WLD DLA",
-      "zeile": "Nichts Eigenes. Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
+      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -961,7 +961,7 @@
       "titel": "Multi-Asset",
       "name": "Amundi Multi-Asset Portfolio",
       "imDepot": "AMU.MU.AS.PTF U.ETF DIST",
-      "zeile": "Nichts Eigenes gefunden. Höhere Zinsen bremsen eher die Anleihen.",
+      "zeile": "Keine eigene Nachricht. Höhere Zinsen bremsen eher die Anleihen.",
       "was": "Eine fertige Mischung: vor allem Aktien aus aller Welt, dazu Anleihen und einige Rohstoffe. Eine Anleihe ist Geld, das man einem Staat oder einer Firma leiht. Einmal im Jahr wird die Mischung wieder geradegerückt.",
       "achten": "Steigen die Zinsen, fallen meist die Kurse der Anleihen. Dafür bringen neue Anleihen später mehr Zinsen.",
       "quellen": [
@@ -1400,7 +1400,7 @@
       "titel": "Eine kurze, gute Woche",
       "absaetze": [
         "Es war eine kurze Woche an der Börse, und sie lief gut. Der DAX stieg an allen drei Handelstagen. Der S&P 500 schloss am 24. Dezember 1,8 Prozent höher als am Ende der Vorwoche.",
-        "Geholfen hat der Handelsfrieden: Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle. Das ist gut für viele Firmen in deinen ETFs. Bei Nvidia ging es auf und ab. Trump sagte am 24. Dezember, dass er das strenge Chip-Gesetz unterschreiben will. SpaceX will laut einem Bericht sehr viele Chips kaufen, bestätigt ist das nicht.",
+        "Geholfen hat der Handelsfrieden: Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle. Das ist gut für viele Firmen in deinen ETFs. Bei Nvidia ging es auf und ab. Trump will das strenge Chip-Gesetz doch nicht unterschreiben. Er stoppt es aber auch nicht, deshalb soll es trotzdem gelten. SpaceX will laut einem Bericht sehr viele Chips kaufen, bestätigt ist das nicht.",
         "Am 28. Dezember öffnen die Börsen wieder. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Am selben Abend zeigt die US-Notenbank, worüber sie im Dezember gesprochen hat. Um Silvester können Kurse stärker schwanken. Das ist normal. Komm gut ins neue Jahr!"
       ],
       "gruss": "Dein Tal"
