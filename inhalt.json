@@ -1,19 +1,108 @@
 {
-  "stand": "2026-12-27",
-  "standText": "27. Dezember 2026, abends",
+  "stand": "2026-12-28",
+  "standText": "28. Dezember 2026, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Die Börse öffnet wieder.",
+    "ueberschrift": "Die Börse blieb ruhig.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Nimm dir kurz Zeit zum Lesen. Seit dem 28. Dezember wird an der Börse wieder gehandelt.",
+    "text": "An der Börse gab es am 28. Dezember nur kleine Bewegungen. Eine Nachricht kannst du in Ruhe lesen, wenn du Zeit hast.",
     "hinweis": null,
     "status": {
-      "vom": "2026-12-27",
-      "stufe": "wichtig",
-      "ziel": "n-chips"
+      "vom": "2026-12-28",
+      "stufe": "wissen",
+      "ziel": "n-kuba"
     }
   },
   "nachrichten": [
+    {
+      "id": "n-kuba",
+      "datum": "2026-12-28",
+      "titel": "Die USA haben ein Ziel in Kuba angegriffen",
+      "zeile": "Die Kurse haben sich dadurch kaum bewegt.",
+      "wirkung": [
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Kuba ist für die großen Firmen darin kaum ein Markt. Der S&P 500 schloss am 28. Dezember nur 0,2 Prozent tiefer als am Handelstag davor."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "Der DAX gab nach der Meldung nur kurz nach. Am Ende schloss er sogar etwas höher als am Handelstag davor."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "Bleibt es bei diesem einen Angriff, dürften deine Anlagen wenig davon merken. Wie es zwischen den USA und Kuba weitergeht, ist offen."
+      },
+      "passiert": "Die USA haben am frühen Morgen des 28. Dezember eine Werft im Hafen von Havanna bombardiert. Das ist die Hauptstadt von Kuba. Trump sagt, dort seien Drohnen und Raketen gewesen, die die USA bedrohen. Kubas Präsident weist das zurück. Nach seinen Angaben wurde ein Mensch verletzt. China und viele andere Länder haben den Angriff kritisiert.",
+      "kette": [
+        {
+          "was": "Die USA greifen ein Ziel in Kuba an",
+          "warum": "Trump spricht von einer Bedrohung durch Drohnen und Raketen. Kuba bestreitet das."
+        },
+        {
+          "was": "An der Börse werden manche vorsichtig",
+          "warum": "Niemand weiß, ob der Streit größer wird. Solche Unsicherheit drückt oft kurz auf die Kurse."
+        },
+        {
+          "was": "Einzelne Firmen spüren es direkt",
+          "warum": "Zum Beispiel Reedereien mit Kreuzfahrten in der Karibik. Ihre Aktien fielen stärker als der Rest."
+        },
+        {
+          "was": "Deine ETFs merken wenig",
+          "warum": "Darin stecken sehr viele Firmen aus vielen Branchen. Mit Kuba haben die meisten kaum zu tun."
+        }
+      ],
+      "dran": [
+        {
+          "name": "Royal Caribbean",
+          "satz": "Die Firma bietet Kreuzfahrten an, auch in der Karibik. Aktien solcher Firmen standen am 28. Dezember bis zu rund 3 Prozent tiefer als am Handelstag davor."
+        },
+        {
+          "name": "Rheinmetall",
+          "satz": "Rheinmetall baut Waffen und steckt in deinem DAX-ETF. Die Aktie schloss am 28. Dezember 3,2 Prozent höher als am Handelstag davor."
+        }
+      ],
+      "fuerDich": "So eine Nachricht klingt beunruhigend. Für deine Anlagen hat sich dadurch am 28. Dezember kaum etwas geändert. Du musst nichts tun.",
+      "fest": "Trump sagte am 28. Dezember, dass vorerst keine weiteren Angriffe geplant sind. Später sagte er aber auch, die Sache sei noch nicht beendet. Schlägt Kuba zurück, wollen die USA antworten. Bis zum frühen Abend des 28. Dezember gab es keinen Gegenschlag. Trump hat Gespräche mit Kuba angekündigt.",
+      "einschaetzung": "Ob die Gespräche zustande kommen, ist offen. Kubas Präsident will laut Al Jazeera nicht unter Zwang verhandeln. Wird der Streit größer, könnten die Kurse stärker schwanken. Zwischen den Feiertagen wird außerdem wenig gehandelt.",
+      "quellen": [
+        {
+          "name": "watson, Liveticker",
+          "url": "https://www.watson.ch/international/liveticker/877330465-us-angriff-auf-kuba-alle-news-im-liveticker"
+        },
+        {
+          "name": "Tagesspiegel",
+          "url": "https://www.tagesspiegel.de/internationales/liveblog/trump-spricht-von-32-bomben-auf-kuba-havanna-weist-us-begrundung-fur-angriff-zuruck-und-will-eskalation-vermeiden-16456344.html"
+        },
+        {
+          "name": "Al Jazeera (Englisch)",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba"
+        },
+        {
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+        },
+        {
+          "name": "ad-hoc-news, DAX",
+          "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-schliesst-am-montag-0-57-prozent-hoeher-bei-26-454-58-punkten/70706903"
+        },
+        {
+          "name": "MS Aktuell, DAX",
+          "url": "https://ms-aktuell.de/welt/dax-weihnachtsrally-28-12-2026/"
+        }
+      ]
+    },
     {
       "id": "n-chips",
       "datum": "2026-12-27",
@@ -90,10 +179,26 @@
           "satz": "ASML aus den Niederlanden baut Maschinen, mit denen Chips hergestellt werden. Auch dafür soll das Gesetz strengere Regeln bringen."
         }
       ],
-      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie schloss am 24. Dezember 0,7 Prozent höher als am Vortag. Seitdem war die Börse zu. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
+      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 28. Dezember stand sie zeitweise mehr als 2 Prozent tiefer als am Handelstag davor. Am Ende schloss sie fast genauso hoch wie davor. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Das Gesetz soll nach mehreren Berichten ab dem 1. Januar gelten. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
-      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Trump selbst sagt, das Gesetz sei unnötig und schade den Beziehungen zu China. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
+      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. Laut aktiencheck kamen zuletzt aber nur noch etwa 2 von 100 Dollar Umsatz von dort. Trump selbst sagt, das Gesetz sei unnötig und schade den Beziehungen zu China. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
       "quellen": [
+        {
+          "name": "Spectrum News, 28. Dezember (Englisch)",
+          "url": "https://spectrumlocalnews.com/nc/triad/politics/2026/12/28/chip-export-controls-to-become-law-without-trump-signature"
+        },
+        {
+          "name": "ARIVA, Börsenschluss New York",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-etwas-unsicherheit-im-12253143"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+        },
+        {
+          "name": "aktiencheck, Nvidia",
+          "url": "https://aktiencheck.de/artikel/warum-faellt-nvidia-aktie-heute-28-dezember-2026"
+        },
         {
           "name": "ARIVA, 27. Dezember",
           "url": "https://ariva.de/news/trump-will-gesetz-zu-chip-exporten-doch-nicht-unterzeichnen-12252294"
@@ -149,6 +254,65 @@
         {
           "name": "FinanceFeeds zu TSMC",
           "url": "https://financefeeds.com/de/tsmc-aktie-fallt-taiex-chip-exportgesetz/"
+        }
+      ]
+    },
+    {
+      "id": "n-dax",
+      "datum": "2026-12-28",
+      "titel": "DAX etwas höher, S&P 500 fast gleich",
+      "zeile": "Ein ruhiger erster Tag nach der Weihnachtspause.",
+      "wirkung": [
+        {
+          "lage": "gut",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "Der DAX schloss den sechsten Handelstag in Folge höher. Das ist erfreulich, sagt aber wenig über die nächsten Monate."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Der S&P 500 hat sich kaum bewegt. Auch der MSCI World hängt stark an den USA."
+        }
+      ],
+      "langfristig": {
+        "lage": "nein",
+        "satz": "Das war ein einzelner Tag mit kleinen Bewegungen. An den Firmen selbst ändert das nichts."
+      },
+      "passiert": "Der DAX schloss am 28. Dezember 0,6 Prozent höher als am Handelstag davor, dem 23. Dezember. So hoch stand er zuletzt Mitte November. Der S&P 500 schloss 0,2 Prozent tiefer als am 24. Dezember. In den USA drückten das Chip-Gesetz und der Angriff auf Kuba etwas auf die Stimmung.",
+      "kette": null,
+      "dran": null,
+      "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Beide haben sich an diesem Tag nur wenig bewegt. Du musst nichts tun.",
+      "fest": "In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres, bis etwa 14 Uhr. In New York wird auch am 31. Dezember gehandelt. Am 1. Januar sind beide Börsen zu. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord vom 6. Oktober.",
+      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Das muss nichts bedeuten.",
+      "quellen": [
+        {
+          "name": "ad-hoc-news, DAX",
+          "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-schliesst-am-montag-0-57-prozent-hoeher-bei-26-454-58-punkten/70706903"
+        },
+        {
+          "name": "MS Aktuell, DAX",
+          "url": "https://ms-aktuell.de/welt/dax-weihnachtsrally-28-12-2026/"
+        },
+        {
+          "name": "ARIVA, Börsenschluss New York",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-etwas-unsicherheit-im-12253143"
+        },
+        {
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+        },
+        {
+          "name": "Plus500, Wochenvorschau (Englisch)",
+          "url": "https://us.plus500.com/en/newsandmarketinsights/28-december-week-ahead-us-chip-export-law-china-fed-minutes"
         }
       ]
     },
@@ -243,174 +407,6 @@
         {
           "name": "Spectrum News (Englisch)",
           "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/23/us-china-trade-truce-july-2027"
-        }
-      ]
-    },
-    {
-      "id": "n-note",
-      "datum": "2026-12-23",
-      "titel": "SpaceX will sehr viele Nvidia-Chips kaufen",
-      "zeile": "Es geht um rund 250 Milliarden Dollar. Bestätigt ist es noch nicht.",
-      "wirkung": [
-        {
-          "lage": "gemischt",
-          "fuer": [
-            "a-nvidia"
-          ],
-          "satz": "Ein so großer Kunde bringt viel Geld. Laut dem Bericht bekommt er aber hohe Rabatte, und Nvidia hängt dann stärker an einem einzigen Käufer."
-        },
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-sp500",
-            "a-world"
-          ],
-          "satz": "Nvidia ist hier eine der größten Firmen, aber nur eine von vielen. Der Kauf ist außerdem nicht bestätigt."
-        }
-      ],
-      "langfristig": {
-        "lage": "offen",
-        "satz": "Käme der Kauf so, würde ein einziger Kunde für Nvidia sehr wichtig. Bestätigt ist er nicht, und Bestellungen können sich ändern."
-      },
-      "passiert": "SpaceX ist die Raketenfirma von Elon Musk. Laut der New York Times will sie im Jahr 2027 für rund 250 Milliarden Dollar Chips bei Nvidia kaufen. Das wäre ungefähr ein Drittel von allem, was Nvidia in dem Jahr voraussichtlich verkauft. SpaceX braucht die Chips für künstliche Intelligenz.",
-      "kette": [
-        {
-          "was": "SpaceX will sehr viele Chips kaufen",
-          "warum": "Die Firma braucht sie für künstliche Intelligenz. Das wäre rund ein Drittel von allem, was Nvidia 2027 voraussichtlich verkauft."
-        },
-        {
-          "was": "Nvidia nimmt mehr Geld ein",
-          "warum": "Fast alle Chips für künstliche Intelligenz bei SpaceX kommen laut dem Bericht von Nvidia."
-        },
-        {
-          "was": "Nvidia hängt mehr an einem Kunden",
-          "warum": "SpaceX bekommt laut dem Bericht hohe Rabatte. Kauft die Firma später weniger, würde Nvidia das deutlich merken."
-        },
-        {
-          "was": "Deine Nvidia-Aktie",
-          "warum": "Dir gehört ein kleines Stück von Nvidia. Hier kommt beides an, das gute Geschäft und das Risiko."
-        },
-        {
-          "was": "Dein S&P 500 und dein MSCI World",
-          "warum": "Auch dort steckt Nvidia drin, mit etwa 5 und 4 von 100 Teilen. Deshalb spürst du es dort nur wenig."
-        }
-      ],
-      "dran": [
-        {
-          "name": "TSMC",
-          "satz": "TSMC stellt die Chips her, die Nvidia verkauft. Bestellt SpaceX mehr, könnte auch TSMC mehr zu tun bekommen. Wie viel, ist nicht bekannt."
-        },
-        {
-          "name": "AMD",
-          "satz": "AMD ist ein Rivale von Nvidia. Laut dem Bericht hat die KI-Firma von Musk 2025 rund 6.000 Chips von AMD getestet. Die Umstellung war aber zu viel Arbeit."
-        },
-        {
-          "name": "SpaceX",
-          "satz": "Mit den Chips kann SpaceX mehr Rechenleistung aufbauen. Der Kauf kostet die Firma aber sehr viel Geld."
-        }
-      ],
-      "fuerDich": "Dir gehört ein kleines Stück von Nvidia. Verkauft die Firma viel, ist das gut für dich. Schwierig sind die hohen Rabatte und dass dann so viel an einem Kunden hängt. Die Aktie schloss am 23. Dezember, dem Tag des Berichts, 4,4 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Du musst nichts tun.",
-      "fest": "Weder Nvidia noch SpaceX haben die Summe bestätigt. Am 22. Dezember hat die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Note sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann. AA- ist weiter eine sehr gute Note. Der Ausblick ist aber negativ, sie könnte also noch einmal sinken.",
-      "einschaetzung": "Laut dem Bericht ist SpaceX schon jetzt der größte Kunde von Nvidia. In manchen Quartalen bekam die Firma mehr Rabatt als alle anderen Kunden zusammen. Wie hoch die Rabatte sind, ist nicht bekannt. Kauft SpaceX am Ende weniger, würde Nvidia das deutlich merken.",
-      "quellen": [
-        {
-          "name": "Yahoo Finance (Englisch)",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-reportedly-plans-buy-250-022911923.html"
-        },
-        {
-          "name": "onvista",
-          "url": "https://www.onvista.de/news/2026/12-23-roundup-aktien-new-york-schluss-weiter-aufwaerts-dow-ueber-50-000-punkten-0-10-26596575"
-        },
-        {
-          "name": "The Next Web (Englisch)",
-          "url": "https://thenextweb.com/news/nvidia-spacex-rebates-discounts-musk-huang-nyt"
-        },
-        {
-          "name": "onvista",
-          "url": "https://www.onvista.de/news/2026/12-23-s-p-senkt-bonitaetsnote-fuer-nvidia-sorgen-ueber-unternehmensfuehrung-0-20-26596247"
-        },
-        {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-nvidia-rebound-dow-50000-december-23-2026"
-        },
-        {
-          "name": "Stock Analysis, Rekord im Oktober (Englisch)",
-          "url": "https://stockanalysis.com/news/nvidia-stock-halves-from-october-record/"
-        }
-      ]
-    },
-    {
-      "id": "n-dax",
-      "datum": "2026-12-24",
-      "titel": "Die Woche endet im Plus",
-      "zeile": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
-      "wirkung": [
-        {
-          "lage": "gut",
-          "fuer": [
-            "a-sp500",
-            "a-world",
-            "a-dax",
-            "a-multi"
-          ],
-          "satz": "Der Handelsfrieden mit China hat den Kursen geholfen. Firmen, die weltweit verkaufen, können damit besser planen. Ein paar gute Tage sagen aber wenig aus."
-        }
-      ],
-      "langfristig": {
-        "lage": "nein",
-        "satz": "Das waren ein paar gute Tage an der Börse. An den Firmen selbst ändern einzelne Tage kaum etwas."
-      },
-      "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
-      "kette": [
-        {
-          "was": "Der Handelsfrieden geht weiter",
-          "warum": "Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle."
-        },
-        {
-          "was": "Firmen können besser planen",
-          "warum": "Viele verkaufen in die ganze Welt. Für sie bleiben die Abgaben vorerst gleich."
-        },
-        {
-          "was": "Die Kurse steigen",
-          "warum": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag, der DAX am 23. Dezember 1,4 Prozent."
-        },
-        {
-          "was": "Deine ETFs steigen mit",
-          "warum": "Ein ETF folgt den Kursen der Firmen, die darin stecken."
-        }
-      ],
-      "dran": null,
-      "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
-      "fest": "Vom 25. bis zum 27. Dezember waren beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
-      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Im Nahen Osten gab es am 26. und 27. Dezember neue Angriffe. Auch das könnte die Kurse bewegen, vor allem beim Öl.",
-      "quellen": [
-        {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
-        },
-        {
-          "name": "The Private Banker (Englisch)",
-          "url": "https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/"
-        },
-        {
-          "name": "ARIVA",
-          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-gewinne-vor-der-12251441"
-        },
-        {
-          "name": "ARIVA",
-          "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
-        },
-        {
-          "name": "CapTrader, Handelstage",
-          "url": "https://www.captrader.com/mediathek/boerse-weihnachten-silvester-2026-handelstage/"
-        },
-        {
-          "name": "Premarket Daily (Englisch)",
-          "url": "https://premarketdaily.com/2026/12/27/week-ahead-fed-minutes-test-sp-500-at-7430-as-chip-bill-awaits-trump/"
-        },
-        {
-          "name": "The Company Chronicle, Wochenende (Englisch)",
-          "url": "https://thecompanychronicle.com/story/weekend-brief-december-27-2026"
         }
       ]
     }
@@ -796,6 +792,10 @@
       ],
       "quellen": [
         {
+          "name": "Spectrum News, 28. Dezember (Englisch)",
+          "url": "https://spectrumlocalnews.com/nc/triad/politics/2026/12/28/chip-export-controls-to-become-law-without-trump-signature"
+        },
+        {
           "name": "ARIVA, 27. Dezember",
           "url": "https://ariva.de/news/trump-will-gesetz-zu-chip-exporten-doch-nicht-unterzeichnen-12252294"
         },
@@ -1093,10 +1093,22 @@
       "titel": "Nvidia",
       "name": "Einzelne Aktie",
       "vielLos": true,
-      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
+      "zeile": "Am 28. Dezember fast genauso hoch wie am Handelstag davor. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
       "achten": "Kommt der große Auftrag von SpaceX wirklich? Das Chip-Gesetz soll ab dem 1. Januar gelten. Wie antwortet China? US-Behörden untersuchen, ob Nvidia Regeln für den Verkauf ins Ausland verletzt hat. Was kommt dabei heraus? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
+        {
+          "name": "ARIVA, Börsenschluss New York",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-etwas-unsicherheit-im-12253143"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+        },
+        {
+          "name": "Spectrum News, 28. Dezember (Englisch)",
+          "url": "https://spectrumlocalnews.com/nc/triad/politics/2026/12/28/chip-export-controls-to-become-law-without-trump-signature"
+        },
         {
           "name": "ARIVA, 27. Dezember",
           "url": "https://ariva.de/news/trump-will-gesetz-zu-chip-exporten-doch-nicht-unterzeichnen-12252294"
@@ -1140,7 +1152,7 @@
       "titel": "MSCI World",
       "name": "iShares Core MSCI World",
       "imDepot": "ISHSIII-CORE MSCI WLD DLA",
-      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
+      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 28. Dezember 0,2 Prozent tiefer als am Handelstag davor.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -1153,8 +1165,8 @@
           "url": "https://live.deutsche-boerse.com/index/msci-world?mic=ARIVA"
         },
         {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
         }
       ]
     },
@@ -1163,17 +1175,21 @@
       "titel": "S&P 500",
       "name": "iShares Core S&P 500",
       "imDepot": "ISHSVII-CORE S+P500 DLACC",
-      "zeile": "Am 24. Dezember 0,7 Prozent höher als am Vortag.",
+      "zeile": "Am 28. Dezember 0,2 Prozent tiefer als am Handelstag davor.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "Am 24. Dezember stand er 1,8 Prozent höher als am Ende der Vorwoche. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
+      "achten": "Er liegt noch etwa 5 Prozent unter seinem Rekord vom 6. Oktober. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
       "quellen": [
         {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-early-trade-truce-december-24-2026"
+          "name": "Yahoo Finance (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
         },
         {
-          "name": "The Private Banker (Englisch)",
-          "url": "https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/"
+          "name": "ARIVA, Börsenschluss New York",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-etwas-unsicherheit-im-12253143"
+        },
+        {
+          "name": "The Company Chronicle (Englisch)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
         }
       ]
     },
@@ -1182,13 +1198,17 @@
       "titel": "DAX",
       "name": "Xtrackers DAX",
       "imDepot": "XTR.DAX 1C",
-      "zeile": "Am 23. Dezember 1,4 Prozent höher als am Vortag. Nach der Weihnachtspause geht es am 28. Dezember weiter.",
+      "zeile": "Am 28. Dezember 0,6 Prozent höher als am Handelstag davor. Das war der sechste Gewinntag in Folge.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
       "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
       "quellen": [
         {
-          "name": "finanzen.ch",
-          "url": "https://www.finanzen.ch/nachrichten/aktien/aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-richtung-rekordhoch-1036852037"
+          "name": "ad-hoc-news, DAX",
+          "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-schliesst-am-montag-0-57-prozent-hoeher-bei-26-454-58-punkten/70706903"
+        },
+        {
+          "name": "MS Aktuell, DAX",
+          "url": "https://ms-aktuell.de/welt/dax-weihnachtsrally-28-12-2026/"
         },
         {
           "name": "Joyn Newstime",
@@ -1668,6 +1688,11 @@
     }
   ],
   "tagebuch": [
+    {
+      "datum": "2026-12-28",
+      "lage": "ruhig",
+      "satz": "Der DAX schloss 0,6 Prozent höher als am Handelstag davor, der S&P 500 0,2 Prozent tiefer. Die USA griffen Kuba an."
+    },
     {
       "datum": "2026-12-24",
       "lage": "ruhig",
