@@ -97,3 +97,19 @@ _z=random.getstate();_c,_s=math.cos(SD),math.sin(SD)
 for (x,y,h),e in(((-1.17,-3.02,None),5),((SX+_c*-.27+_s*.70,SY+_s*-.27-_c*.70,.84),8)):
     z=gh(x,y);z=z+.10 if h is None else gh(SX,SY)+h;lantern((x,y,z),None);l=bpy.data.lights.new('w','POINT');l.color=(1,.55,.22);l.shadow_soft_size=.05;o=bpy.data.objects.new('w',l);C.objects.link(o);o.location=(x,y-.09,z+.02);warm.append((l,e))
 random.setstate(_z)
+if STUFE>1 and TEIL=='hof':   # Leute der spaeteren Stufen, stehend, nur fuer die Vorschau
+    M1.zeigen(True);M2.zeigen(True);[weg(o,False) for o in(AXT,HL,HR,NEUS,HAM)];weg=lambda o,ja:None;laeufer('schlitten',(1.0,BAHN_ZUG,gh(1.0,BAHN_ZUG)),-math.pi/2)(.1)
+    vor={}   # jede Rolle einmal, dann Kopien mit gemeinsamen Netzen, sonst reicht der Speicher nicht
+    for i,(_,x,y,w_,r) in enumerate(bis(LEUTE)):
+        r=r[0]
+        if r not in vor:
+            da=set(bpy.data.objects)
+            if r=='axt':M=arbeiter('zimmermann',(0,0,0),0);M.stelle(sum(hacken(),[])[3])
+            else:laeufer('frau_winter' if r=='korb' else 'schlitten',(0,0,0),0,False)(.12)
+            bpy.context.view_layer.update();vor[r]=[(o,o.matrix_world.copy()) for o in bpy.data.objects if o not in da and o.type=='MESH' and o.data.users>0]
+            for o,_ in vor[r]:
+                o.hide_render=True
+                for m in list(o.modifiers):
+                    if m.type=='SUBSURF':o.modifiers.remove(m)
+        for o,m in vor[r]:
+            k=o.copy();C.objects.link(k);k.parent=None;k.hide_render=False;k.matrix_world=Matrix.Translation((x,y,gh(x,y)))@Matrix.Rotation(g2(w_),4,'Z')@m

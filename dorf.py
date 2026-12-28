@@ -5,7 +5,9 @@ Ein neues Haus entsteht, indem eine Zeile aus PLAETZE nach HAEUSER wandert. Vom 
 HAEUSER=[(-8.9,12.0,.45,3.2,2.4,1.7,.92,0,0),(-11.6,13.4,-.3,3.0,2.3,1.6,.95,1,1),(-14.2,11.4,.35,3.4,2.4,1.7,.90,2,2),(-10.2,17.2,.10,3.0,2.3,1.6,1.0,1,0),(-16.4,15.6,-.2,3.2,2.4,1.7,1.0,0,1),(-5.75,15.2,-.38,3.0,2.3,1.6,.92,2,1)]
 KIRCHE=(-7.1,22.6,.42,1.12)
 PLAETZE=[(-6.3,9.6,.25),(-4.4,19.4,-.2),(-11.9,8.6,.1),(-15.6,8.0,.3),(-13.4,19.4,.35),(-9.9,6.2,-.15)]
-def im_dorf(x,y):return any(math.hypot(x-q[0],y-q[1])<2.7 for q in HAEUSER+PLAETZE) or math.hypot(x-KIRCHE[0],y-KIRCHE[1])<4.6
+exec(open('/home/claude/blend/baukasten.py').read().split("if __name__")[0])   # was in welcher Stufe dazukommt
+NEU_H=[q[1] for q in bis(BAUTEN)]
+def im_dorf(x,y):return any(math.hypot(x-q[0],y-q[1])<2.7 for q in HAEUSER+PLAETZE+NEU_H) or any(math.hypot(x-q[2],y-q[3])<1.3 for q in bis(DINGE)) or any(math.hypot(x-q[1],y-q[2])<.9 for q in bis(LEUTE)) or (STUFE>=PLATZ[0] and math.hypot(x-PLATZ[1],y-PLATZ[2])<PLATZ[3]) or math.hypot(x-KIRCHE[0],y-KIRCHE[1])<4.6
 VW=mat('dorffenster',(.05,.06,.08),.2,emit=(1,.45,.12))
 WALLS=[mat('putz%d'%i,a,.88,.04,bump=[(26,.25),(4,.2)],col2=b,noise_scale=2.2) for i,(a,b) in enumerate((((.62,.57,.49),(.74,.70,.62)),((.60,.47,.31),(.70,.57,.40)),((.54,.50,.47),(.66,.62,.58))))]
 KW=mat('kirchputz',(.68,.65,.59),.88,.0,bump=[(26,.25),(3,.2)],col2=(.80,.77,.71),noise_scale=1.6)
@@ -130,13 +132,59 @@ def laterne(x,y):
     for a in(-1,1):
         for b in(-1,1):box((.02,.02,.24),(x+a*.08,y+b*.08,z+1.52),IRON,bev=0)
     cyl(.15,.10,(x,y,z+1.68),IRON,r2=.02,seg=4,rot=(0,0,math.pi/4));ball(.09,(x,y,z+1.72),SN,sc=(1,1,.5))
+def dach_klein(E,b,t,z,m=None):
+    """Kleines Satteldach auf zwei oder vier Pfosten, First laeuft nach x"""
+    p=.62
+    for q in(-1,1):
+        L=(t/2+.12)/math.cos(p);c=(t/2+.12)/2;box((b+.24,L,.035),(0,q*c,z+(t/2)*math.tan(p)-c*math.tan(p)+.06),m or BRETT,E,(-q*p,0,0),bev=.004)
+    f=z+(t/2)*math.tan(p)+.09;snowmesh([('b',(b+.24,L,.09),(0,q*c,f-c*math.tan(p)+.03),(-q*p,0,0)) for q in(-1,1)],.03,5,.02,E)
+def ding(was,x,y,rz):
+    """Kleine Dinge im Dorf, auf dem Boden und in jeder Jahreszeit brauchbar (Schnee liegt nur im Winter darauf)"""
+    E=bpy.data.objects.new('di',None);C.objects.link(E);E.location=(x,y,gh(x,y));E.rotation_euler=(0,0,rz);r=random.Random(int(x*100+y*10))
+    if was=='brunnen':
+        for l in range(4):
+            for k in range(11):a=(k+.5*(l%2))*6.283/11;box((.20,.13,.125),(.36*math.cos(a),.36*math.sin(a),-.02+l*.125),STONE,E,(r.uniform(-.05,.05),r.uniform(-.05,.05),a+math.pi/2),bev=.025)
+        cyl(.29,.02,(0,0,.30),VW,E,seg=24)
+        for q in(-1,1):box((.07,.07,1.25),(q*.42,0,.62),BRETT,E,bev=.01)
+        cyl(.045,.80,(0,0,.98),LOG,E,(0,math.pi/2,0),seg=10,cap=CUT);cyl(.008,.38,(.06,0,.78),IRON,E,seg=6);cyl(.075,.13,(.06,0,.55),LOG,E,r2=.09,seg=12);dach_klein(E,.95,.75,1.20)
+        snowmesh([('s',(.12,.07,.035),(.36*math.cos(a),.36*math.sin(a),.43),(0,0,a+1.57)) for a in np.linspace(0,5.7,10)],.02,3,.01,E)
+    if was=='stand':
+        for q in(-1,1):
+            for v in(-1,1):box((.06,.06,1.30 if v<0 else 1.45),(q*.62,v*.34,.65),BRETT,E,bev=.008)
+        box((1.36,.50,.05),(0,-.16,.70),BRETT,E);box((1.30,.03,.55),(0,-.38,.42),LAEDEN[r.randrange(3)],E)
+        for i in range(7):   # Tuch aus gewebten Bahnen, haengt vorn leicht durch
+            box((.20,.98,.022),(-.60+i*.20,-.02,1.42),LAEDEN[1] if i%2 else TRIM,E,(.16,0,0),bev=.004);box((.20,.018,.13),(-.60+i*.20,-.51,1.28),LAEDEN[1] if i%2 else TRIM,E,bev=.004)
+        for i in range(4):
+            X=-.48+i*.32;box((.26,.30,.09),(X,-.18,.77),LOG,E,bev=.01)
+            for k in range(7):ball(r.uniform(.030,.042),(X+r.uniform(-.09,.09),-.18+r.uniform(-.10,.10),.84),LAEDEN[(1,0,1,2)[i]] if i<3 else CUT,E)
+        snowmesh([('b',(1.42,.98,.06),(0,-.02,1.47),(.16,0,0))],.03,5,.02,E)
+    if was=='holzstoss':
+        for l in range(6):
+            for k in range(11-(l%2)):cyl(r.uniform(.050,.062),.42,(-.62+k*.122+(l%2)*.06,0,.07+l*.105),LOG,E,(math.pi/2,0,r.uniform(-.03,.03)),cap=CUT,seg=11)
+        for q in(-1,1):box((.06,.06,.80),(q*.74,0,.38),BRETT,E,bev=.008)
+        dach_klein(E,1.45,.55,.74)
+    if was=='bank':
+        for z,v,a in((.36,-.07,0),(.36,.07,0),(.56,.17,1.35),(.70,.19,1.35)):box((1.05,.12,.035),(0,v,z),BRETT,E,(a,0,0),bev=.008)
+        for q in(-1,1):box((.06,.32,.34),(q*.42,.02,.17),STONE,E);box((.045,.05,.42),(q*.42,.20,.55),BRETT,E,(-.12,0,0))
+        snowmesh([('b',(1.0,.24,.05),(0,0,.41),(0,0,0))],.025,4,.015,E)
+    if was=='karren':
+        for q in(-1,1):
+            cyl(.30,.05,(q*.36,0,.30),BRETT,E,(0,math.pi/2,0),seg=20);cyl(.07,.09,(q*.36,0,.30),IRON,E,(0,math.pi/2,0),seg=10);box((.06,1.75,.06),(q*.27,-.25,.42),BRETT,E);box((.03,1.05,.22),(q*.29,.10,.56),LOG,E)
+        box((.56,1.05,.04),(0,.10,.46),BRETT,E)
+        for k in range(9):cyl(.06,.85,(-.18+(k%4)*.125,.10,.54+(k//4)*.11),LOG,E,(math.pi/2,0,0),cap=CUT,seg=10)
+    if was=='baum':   # Dorfbaum: im Winter Tanne mit Lichtern, sonst liest tal_s.py hier eine Linde ein
+        o=bpy.data.objects.new('db',None);o.instance_type='COLLECTION';b=[q for q in bpy.data.objects if q.instance_type=='COLLECTION' and q.instance_collection];o.instance_collection=b[0].instance_collection if b else None;C.objects.link(o);o.location=E.location;o.scale=(.62,.62,.62)
+def stufe_bauen():
+    for _,h in bis(BAUTEN):dorfhaus(*h)
+    for _,w,x,y,rz in bis(DINGE):ding(w,x,y,rz)
 def dorf_bauen():
     for q in HAEUSER:dorfhaus(*q)
+    stufe_bauen()
     kirche(*KIRCHE)
     for p in((-10.2,10.4),(-12.8,10.8),(-7.6,13.4),(-5.3,18.2),(-4.9,12.2)):laterne(*p)
     # Auf jedem freien Platz liegen erst ein paar Balken unter Schnee
     for i,(x,y,rz) in enumerate(PLAETZE):
         z=gh(x,y);c,s=math.cos(rz),math.sin(rz)
-        if i in(0,2):
+        if i in(0,2) and STUFE<2:
             for k in range(5):cyl(.075,1.6,(x-s*(k%3-1)*.17,y+c*(k%3-1)*.17,z+.08+(k//3)*.14),LOG,rot=(0,math.pi/2,rz),cap=CUT,seg=10)
             snowmesh([('s',(.75,.26,.06),(x,y,z+.30),(0,0,rz))],.03,5,.02)

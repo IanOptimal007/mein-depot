@@ -354,7 +354,9 @@ for i,(x,y) in enumerate(P2):
     if pond(x,y)<1.30:print('Baum im Teich',x,y,flush=True)
     if im_dorf(x,y) or pond(x,y)<1.30:[random.uniform(0,1) for _ in range(3)];continue
     put(*q_)
-for x,y,s_ in((6.2,-3.9,.5),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):put(R2.randrange(4),x,y,s_,R2.random()*6)
+for x,y,s_ in((6.2,-3.9,.5),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):
+    if s_<.45 and STUFE>=PLATZ[0]:continue   # hier liegt spaeter der Dorfplatz
+    put(R2.randrange(4),x,y,s_,R2.random()*6)
 print('Baeume extra',len(P2),flush=True)
 # ---------- Kamera, Licht
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);C.objects.link(co);S.camera=co;co.location=(-.1,-17.2,3.15);tgt=Vector((.0,0,3.55));co.rotation_euler=(tgt-co.location).to_track_quat('-Z','Y').to_euler();cam.sensor_fit='VERTICAL';cam.sensor_height=24;cam.lens=33.5;cam.clip_end=300

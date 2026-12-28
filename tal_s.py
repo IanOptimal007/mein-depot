@@ -344,7 +344,9 @@ for _ in range(30000):
 for i,(x,y) in enumerate(P2):
     fu=putl if R2.random()<.42 else put;q_=(R2.randrange(5),x,y,R2.uniform(.75,1.3),R2.random()*6.3)
     if not im_dorf(x,y):fu(*q_)
-for x,y,s_ in((9.2,-3.9,.6),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):put(R2.randrange(4),x,y,s_,R2.random()*6)
+for x,y,s_ in((9.2,-3.9,.6),(7.6,-1.4,.95),(9.9,-3.0,.8),(5.6,.9,.9),(-9.6,-2.6,.9),(-10.4,1.2,1.0),(-8.6,4.6,.42),(-6.9,6.6,.36)):
+    if s_<.45 and STUFE>=PLATZ[0]:continue   # hier liegt spaeter der Dorfplatz
+    put(R2.randrange(4),x,y,s_,R2.random()*6)
 print('Baeume extra',len(P2),flush=True)
 # Schindeln nur fuer das freie Dach, eigener Zufall
 rs=random.Random(9)

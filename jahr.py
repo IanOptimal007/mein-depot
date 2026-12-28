@@ -179,8 +179,8 @@ def maehen_k():
     """Sense: weiter Schwung aus der Huefte von rechts nach links, Blatt immer dicht am Boden"""
     B=[];n=30;ms=[60]*n
     for i in range(n):
-        t=i/n;s=-math.cos(2*math.pi*(t/.44)/2) if t<.44 else math.cos(math.pi*(t-.44)/.56);w=s*.95;heb=.05 if t<.44 else .05+.10*math.sin(math.pi*(t-.44)/.56);Rz=rz(w*.62);P=Rz@A(.17,-.25,1.08);Z=Rz@A(-.20,-1.16,heb);d=nz(Z-P);r=Rz@A(1,.08,0)
-        g=dict(zeug=tuple(P),zeugd=tuple(d),zeugr=tuple(r),hand_l=(tuple(P+d*.42+nz(np.cross(d,r))*-.0),tuple(-d)),hand_r=(tuple(P+d*.86),tuple(-d)),griff_l=1.,griff_r=1.,ell_l=(.7,.6,-.3),ell_r=(-.7,.6,-.3),becken=(.03*s,.02,-.075),beug=.16,dreh=.30*w,neig=.03*s,ruecken=(.24,.34*w,0),kopf=(.20,-.30*w),scheit=0.,ms=ms[i],fuss_l=(.20,-.10,0,.30),fuss_r=(-.20,.06,0,-.35))
+        t=i/n;s=-math.cos(2*math.pi*(t/.44)/2) if t<.44 else math.cos(math.pi*(t-.44)/.56);w=s*.95;heb=.05 if t<.44 else .05+.10*math.sin(math.pi*(t-.44)/.56);Rz=rz(w*.62);P=Rz@A(.17,-.25,1.08);Z=Rz@A(-.14,-1.30,heb+.02);d=nz(Z-P);r=Rz@A(1,.08,0)
+        g=dict(zeug=tuple(P),zeugd=tuple(d),zeugr=tuple(r),hand_l=(tuple(P+d*.42+nz(np.cross(d,r))*-.0),tuple(-d)),hand_r=(tuple(P+d*.86),tuple(-d)),griff_l=1.,griff_r=1.,ell_l=(.7,.6,-.3),ell_r=(-.7,.6,-.3),becken=(.03*s,.03,-.045),beug=.12,dreh=.30*w,neig=.03*s,ruecken=(.24,.34*w,0),kopf=(.20,-.30*w),scheit=0.,ms=ms[i],fuss_l=(.20,-.10,0,.30),fuss_r=(-.20,.06,0,-.35))
         g['hand_l'],g['hand_r']=(tuple(P+d*.10),tuple(-d)),(tuple(P+d*.56),tuple(-d));B.append(g)
     return {str(i):B[i] for i in range(0,30,3)}
 def maehen():return folge('maehen',maehen_k(),[(str(i%30),3,'l',60) for i in range(3,33,3)],'0',60)[1:]
