@@ -10,7 +10,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `drin.json` | Was in den Anlagen steckt (der Wald mit 100 Bäumen). `teile` ergibt zusammen 100. `zusammenhang` ist je Anlage „Was hängt womit zusammen?“: `text` steht offen da, `mehr` zum Aufklappen. Nichts wiederholen, was unter „Worauf achten?“ steht. |
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
-| `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Der Hinweis „keine Kaufempfehlung“ steht fest in `app.js`. Freitags und bei großen Ereignissen erneuert. |
+| `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Darunter steht fest „Sprich vor jedem Kauf mit Ian.“, sonst kein Hinweis (siehe „Hinweise“). Freitags und bei großen Ereignissen erneuert. |
 | `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite, unter Wissen und in der Glocke. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
 | `rueckblick` in `inhalt.json` | „Was war in den letzten Wochen?“ bei jeder Anlage. Je Eintrag `datum`, `satz`, `fuer` (ids der Anlagen) und `quelle`, neueste zuerst. Die App zeigt je Anlage die fünf neuesten, nichts älter als 60 Tage. Abends kommt höchstens dazu, was in ein paar Wochen noch wichtig ist. |
@@ -98,6 +98,10 @@ Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als a
 Steht der Tagesstatus der letzten Aktualisierung auf `wichtig`, geht das vor: „Neues bei Nvidia“ (aus `wirkung.fuer`), darunter `titel` und `zeile` der Nachricht aus `heute.status.ziel` und „Schau mal rein.“ Alle Titel sagen schlicht, worum es geht, ohne Umschreibungen. Tippen öffnet sie direkt. Jede Nachricht wird nur einmal gemeldet, erst ein neuer `titel` zählt wieder als neu. Bei `wissen` und `ruhig` kommt deshalb nichts. Prüfen ohne zu senden: `python3 werkzeug/melden.py morgen --probe`.
 
 Der Schlüssel zum Senden gehört nie in diesen Ordner.
+
+## Hinweise
+
+Dass eine KI die Texte schreibt, dass sie keine Kaufempfehlung sind und dass es anders kommen kann, steht genau einmal: klein ganz unten bei „Wissen“ (`app.js`). Nirgends sonst wiederholen, auch nicht in `inhalt.json` oder `beobachten.json`, `pruefen.py` meldet das als Fehler. Die Texte selbst bleiben vorsichtig und raten nie zum Kaufen oder Verkaufen.
 
 ## Schrift
 

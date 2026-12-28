@@ -5,7 +5,7 @@
       "titel": "Wer baut die Rechenzentren für KI?",
       "zeile": "Fünf Firmen, die dabei helfen.",
       "einleitung": "Künstliche Intelligenz braucht riesige Hallen voller Computer. Das sind Rechenzentren. Diese Firmen bauen sie, versorgen sie mit Strom, kühlen oder vermieten sie.",
-      "hinweis": "Nur zum Beobachten, keine Kaufempfehlung. Ein Teil davon steckt schon in deinen ETFs.",
+      "hinweis": "Ein Teil davon steckt schon in deinen ETFs.",
       "firmen": [
         { "name": "Hochtief", "was": "Baut Rechenzentren.", "zahlen": "Neue Zahlen voraussichtlich Ende Februar 2027.", "bis": "2027-02-28" },
         { "name": "Siemens Energy", "was": "Liefert Technik für den Strom. Der neue Name ist Omterra.", "zahlen": "Neue Zahlen am 11. Februar 2027.", "bis": "2027-02-11" },

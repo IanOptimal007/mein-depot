@@ -201,6 +201,10 @@ if os.path.exists(os.path.join(W, 'beobachten.json')):
             if not q['url'].startswith('https://'): fehler(f'{n}: Quelle ohne https')
         for p, s_ in texte(t):
             if re.search(r'€|\b\d[\d.]*\s?(Euro|EUR)\b', s_): hinweis(f'{n}.{p}: Betrag in Euro?')
+# Der Hinweis steht einmal unter Wissen (app.js), sonst nirgends
+for wo, x in (('inhalt.json', d), ('beobachten.json', lade(os.path.join(W, 'beobachten.json')))):
+    for p, t in texte(x or {}):
+        if not p.endswith('.url') and re.search(r'kein\w* (Kauf|Anlage)(empfehlung|beratung)|(mit|von) (einer |künstlicher |Hilfe von )?(KI|Intelligenz) (erstellt|geschrieben|gemacht)', t, re.I): fehler(f'{wo}/{p}: Hinweis weglassen. Er steht schon klein unten bei Wissen: "{t[:70]}"')
 for t in F: print('FEHLER  ', t)
 for t in H: print('Hinweis ', t)
 print(f'{len(F)} Fehler, {len(H)} Hinweise'); sys.exit(1 if F else 0)
