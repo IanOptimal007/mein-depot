@@ -7,11 +7,12 @@
    mund: Ort des Mundes je Bild, dort entstehen die Atemwolken. */
 const Arbeiter = (() => {
   const R = Math.random, REIHE = ['frau', 'bau', 'hack', 'zug'], MASS = { frau: .56, bau: .80, hack: .94, zug: 1 };
-  let o = {}, c, g, b, h, vor, an = false, letzte = 0, schluessel = '', leute = [], wolken = [], spaene = [], puff = null, schein = null, buehne = null;
+  let o = {}, c, g, b, h, vor, an = false, letzte = 0, schluessel = '', leute = [], wolken = [], spaene = [], puff = null, schein = null, buehne = null, boden = null;
   const lade = s => new Promise(ok => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => ok(null); i.src = s; });
   const zeit = () => o.stimmung.split('-')[0], links = () => o.breit ? -.86 : -.06, rechts = () => o.breit ? 1.8 : 1.06;
   function hole() {                                              // Bilder zur Tageszeit laden, erst dann tauschen
-    const k = `${o.ordner}/${o.stimmung}/${o.breit}`; if (k === schluessel) return; schluessel = k; leute = []; wolken = []; spaene = []; leer();
+    const k = `${o.ordner}/${o.stimmung}/${o.breit}`; if (k === schluessel) return; schluessel = k; leute = []; wolken = []; spaene = []; boden = null; leer();
+    lade(`${o.ordner}/leben/schatten-${o.stimmung}.webp`).then(i => { if (schluessel === k) { boden = i; if (!an) male(0); } });
     for (const [name, p] of Object.entries(o.plan || {})) if (p.stimmungen.includes(o.stimmung))
       Promise.all([lade(`${o.ordner}/arbeiter/${name}-${o.stimmung}.webp`), p.maske ? lade(`${o.ordner}/arbeiter/${p.maske}`) : null]).then(([i, m]) => {
         if (!i || schluessel !== k) return;
@@ -81,6 +82,7 @@ const Arbeiter = (() => {
   }
   function male(dt) {
     leer(); if (!g) return;
+    if (boden) g.drawImage(boden, .36 * b, .70 * h, .24 * b, .20 * h);          // Schatten des Briefkastens liegt unter allen, der Kasten selbst (leben.js) steht davor
     for (const l of leute) {
       if (dt) { weiter(l, dt); l.da = Math.min(1, l.da + dt / 700); }
       if (l.p.bahn) { laeufer(l, dt); continue; }
