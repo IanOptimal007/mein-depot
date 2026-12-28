@@ -59,17 +59,18 @@ def geht_rechnen(j,t):
         if TEIL=='frau':p=GEHT.lampe.matrix_world@Vector((0,0,-.17));GEHT.li.location=p+Vector((.0,-.07,0));lampe.append(bildort(p))
         mund.append(bildort(GEHT.M.ort('head',GEHT.M.mund)));S.render.filepath=f'{Z_}{TEIL}/{j}-{i:03d}.png'
         if not os.path.exists(S.render.filepath) or WAHL:bpy.ops.render.render(write_still=True)
-    if not WAHL:
+    if not WAHL and not(TEIL=='frau' and os.path.exists(f'{Z_}frau/bahn.json')):   # Weg der Frau: danach frauweg.py
         xs=np.linspace(-14,9,47) if TEIL=='zug' else np.linspace(-17,9,53);json.dump(dict(mund=mund,lampe=lampe,anker=bildort((BA['x'],BA['y'],zb)),bahn=[[round(float(x),3),*bildort((x,BA['y'],float(np.mean([gh(x+q,BA['y']) for q in np.linspace(-.5,.5,11)]))))] for x in xs],weg=BA['weg']*BA['sinn'],n=n),open(f'{Z_}{TEIL}/bahn.json','w'))
     print('FERTIG',TEIL,j,n,round(time.time()-t),flush=True)
+from frauweg import frau_y
 def maske_rechnen():
     """Was vor der Bahn steht, verdeckt den Laeufer. Weiss = verdeckt"""
-    y=BAHN[TEIL[1:]]['y'];boden=('vorn','l','r','ll','rr','hinten','spur','eis','berge')
+    y=BAHN[TEIL[1:]]['y'];wo_=lambda o:frau_y(sum((o.matrix_world@Vector(c)).x for c in o.bound_box)/8 if o.type=='MESH' else o.matrix_world.translation.x) if TEIL=='mfrau' else y;boden=('vorn','l','r','ll','rr','hinten','spur','eis','berge')
     for o in list(C.objects):
         if o.type not in('MESH','EMPTY'):continue
         if o.type=='MESH':m=min((o.matrix_world@Vector(c)).y for c in o.bound_box) if TEIL=='mzug' else sum((o.matrix_world@Vector(c)).y for c in o.bound_box)/8
         else:m=o.matrix_world.translation.y
-        if o.name.split('.')[0] in boden or (o.instance_type!='COLLECTION' and o.type=='EMPTY') or m>y:o.hide_render=o.type=='MESH' or o.instance_type=='COLLECTION'
+        if o.name.split('.')[0] in boden or (o.instance_type!='COLLECTION' and o.type=='EMPTY') or m>wo_(o):o.hide_render=o.type=='MESH' or o.instance_type=='COLLECTION'
     S.cycles.samples=6;S.cycles.use_denoising=False;S.render.filepath=f'{Z_}{TEIL}.png';bpy.ops.render.render(write_still=True);print('FERTIG',TEIL,flush=True)
 def hof_rechnen(j,t):
     """Abends und nachts steht an jeder Baustelle eine Laterne. Nachts ist Feierabend, die Axt steckt im Klotz"""

@@ -50,7 +50,7 @@ def blatt(name,j,F,x1,y1,x2,y2,sp):
     for i,(p,a) in enumerate(F):u,v=i%sp*bw,i//sp*bh;B[v:v+bh,u:u+bw]=p[y1:y2,x1:x2]*(a[y1:y2,x1:x2]>0)[...,None];Q[v:v+bh,u:u+bw]=a[y1:y2,x1:x2]
     webp(O+f'arbeiter/{name}-{j}.webp',B,Q,82);print(name,j,B.shape,os.path.getsize(O+f'arbeiter/{name}-{j}.webp')//1000,'KB',flush=True)
 EXTRA=dict(hack=dict(blick=1,treffer=ms['hack']['bis']-1,funke=[.3835,.8120]),bau=dict(blick=-1),
-    zug=dict(blick=-1,takt=62,pause=[26,50],stand=.70,maske='zug-davor.webp'),frau=dict(blick=1,takt=60,pause=[16,34],stand=.15,halt=.42,maske='frau-davor.webp',licht=['morgen-bewegt','mittag-bewegt','abend-ruhig','abend-bewegt','nacht-ruhig','nacht-bewegt']))
+    zug=dict(blick=-1,takt=62,pause=[26,50],stand=.70,maske='zug-davor.webp'),frau=dict(blick=1,takt=60,pause=[14,30],stand=.10,halt=.42,maske='frau-davor.webp',licht=['morgen-bewegt','mittag-bewegt','abend-ruhig','abend-bewegt','nacht-ruhig','nacht-bewegt']))
 for f in('frau','hack','bau','zug'):
     geht=f in('zug','frau');bd=json.load(open(f'{T}{f}/bahn.json')) if geht else None;n=bd['n'] if geht else len(ms[f]['ms']);ja=[j for j in Z.DU if all(os.path.exists(f'{T}{f}/{j}-{i:03d}.png') for i in range(n)) and (geht or os.path.exists(f'{T}{f}/{j}-leer.png'))]
     if not ja:continue
@@ -73,8 +73,8 @@ for f in('frau','hack','bau','zug'):
     for j,S in al.items():blatt(f,j,S,x1,y1,x2,y2,sp)
     lage=[(X+x1)/PF-.8,(Y+y1)/HF,(x2-x1)/PF,(y2-y1)/HF];r=dict(stimmungen=ja,raster=[int(sp),int(x2-x1),int(y2-y1)],**EXTRA[f])
     if geht:
-        ax,ay=bd['anker'];r.update(kasten=rund([lage[0]-ax,lage[1]-ay,*lage[2:]]),ms=n,weg=round(bd['weg'],4),bahn=[rund(q,4) for q in bd['bahn']],mund=[rund([a-ax,b-ay],4) for a,b in bd['mund']],davor=rund([KASTEN['m'+f][0],KASTEN['m'+f][2],KASTEN['m'+f][1]-KASTEN['m'+f][0],KASTEN['m'+f][3]-KASTEN['m'+f][2]]))
-        if bd['lampe']:r['lampe']=[rund([a-ax,b-ay],4) for a,b in bd['lampe']]
+        ax,ay=bd['anker'];G=bd.get('mass',1);kl=lambda v:[q*G for q in v];r.update(kasten=rund(kl([lage[0]-ax,lage[1]-ay,*lage[2:]])),ms=n,weg=round(bd['weg'],4),bahn=[rund(q,4) for q in bd['bahn']],mund=[rund(kl([a-ax,b-ay]),4) for a,b in bd['mund']],davor=rund([KASTEN['m'+f][0],KASTEN['m'+f][2],KASTEN['m'+f][1]-KASTEN['m'+f][0],KASTEN['m'+f][3]-KASTEN['m'+f][2]]))
+        if bd['lampe']:r['lampe']=[rund(kl([a-ax,b-ay]),4) for a,b in bd['lampe']]
         m=cv2.resize(lies(f'{T}m{f}.png')[...,3],None,fx=.6,fy=.6,interpolation=cv2.INTER_AREA);Image.fromarray(np.dstack([m*0]*3+[m])).save(O+f'arbeiter/{f}-davor.webp',quality=60,method=6)
     else:r.update(lage=rund(lage),mund=[rund(q,4) for q in json.load(open(f'{T}{f}/mund.json'))],**ms[f])
     plan[f]=r
