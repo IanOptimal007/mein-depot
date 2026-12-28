@@ -109,7 +109,7 @@ An die Adresse anhängen: `#bild-morgen-ruhig` (morgen, mittag, abend, nacht und
 
 ## Dorf und Arbeiter
 
-Ab dem Tag in `ausbau.ab` (`landschaften.json`, Winter: 1. Januar 2027) zeigt die App die Bilder aus `bilder/winter/dorf`: neue Kirche, schönere Häuser, freie Plätze für später, dazu zwei Arbeiter (`arbeiter.js`). Einer hackt Holz, einer zimmert an einer Holzwand. Ab 20 Uhr ist Feierabend, dann brennen dort nur Laternen. Vorher ansehen: `#bild-mittag-ruhig-dorf`. Die alten Winterbilder braucht nach dem Stichtag niemand mehr außer `dach/`, `vorn.webp` und dem Übergang bis dahin.
+Ab dem Tag in `ausbau.ab` (`landschaften.json`, Winter: 1. Januar 2027) zeigt die App die Bilder aus `bilder/winter/dorf`: neue Kirche, schönere Häuser, freie Plätze für später, dazu vier Leute (`arbeiter.js`): Einer hackt Holz, einer nagelt Bretter an den Schuppen, der neben dem Haus entsteht. Ab und zu zieht jemand einen Holzschlitten vorbei, und hinten geht eine Frau mit Korb ins Dorf. Ab 20 Uhr ist Feierabend, dann brennen dort nur Laternen, und die Frau geht mit ihrer Laterne heim. Bewegung, Atem und Späne zeichnet `arbeiter.js`, der Plan (`ausbau.arbeiter`) kommt aus `packen.py` im Zweig `werkstatt`. Mit „Bewegung reduzieren“ stehen alle still. `ausbau.vorn` und `ausbau.lichterbaum` gelten nur für das neue Bild. Die erste, einfachere Fassung mit zwei Arbeitern liegt im Verlauf (Stand c585c44). Vorher ansehen: `#bild-mittag-ruhig-dorf`. Die alten Winterbilder braucht nach dem Stichtag niemand mehr außer `dach/`, `vorn.webp` und dem Übergang bis dahin.
 
 ## Regeln
 

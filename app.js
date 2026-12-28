@@ -170,7 +170,7 @@ function schneeStart() {
   if (!Wetter.dach) { schneeStop(true); stehbild(); return; }
   steht = '';
   Leben.brief(istBriefUngelesen());
-  Leben.start({ canvas: $('leben'), nacht: Wetter.opt.nacht, klar: !Wetter.opt.sturm, stimmung: `${zeitJetzt()}-${lageJetzt()}`, breit: Wetter.opt.breit, vorn: 'bilder/winter/vorn.webp' });
+  Leben.start({ canvas: $('leben'), nacht: Wetter.opt.nacht, klar: !Wetter.opt.sturm, stimmung: `${zeitJetzt()}-${lageJetzt()}`, breit: Wetter.opt.breit, vorn: bilder(jahreszeit()).vorn });
   SchneeHaus.start({ dach: $('dach'), kante: $('kante'), sturm: Wetter.opt.sturm, nacht: Wetter.opt.nacht, rand: 32, tiefe: 34, ruettel: v => { $('scene').style.transform = v ? `translateX(${v.toFixed(2)}px)` : ''; } });
 }
 function schneeStop(leer) {
@@ -411,7 +411,7 @@ const Intro = {
       ziel.append(i);
     };
     schicht(n, aus, 0); schicht(g, aus, 0);
-    for (const [t, stellen] of [...w.dorflichter.filter(d => pano || d[1][0][0] > 0), ...this.lichter]) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
+    for (const [t, stellen] of [...w.dorflichter.filter(d => pano || d[1][0][0] > 0), ...this.lichter.map(l => w.lichterbaum && l[0] === 3.2 ? [3.2, [w.lichterbaum]] : l)]) { schicht(n, hell, t, stellen); if (!stellen) schicht(g, hell, t); }
     // Alles liegt fertig gemalt unter der dunklen Decke, erst dann geht sie auf: beide Bilder erscheinen im selben Moment
     await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
     if (this.lauf !== lauf) return;
