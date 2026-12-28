@@ -81,6 +81,7 @@ function landschaft() {
   SchneeHaus.bild(Wetter.dach ? `${b.dach}/dach-${name}.webp` : '');
   document.documentElement.style.setProperty('--himmel', h.farbe);
   Leiste.neu(pfad, h.farbe);
+  if (!vorschau) Speicher.merke('himmel', { stunden: j.stunden, farben: Object.fromEntries(Object.keys(j.stunden).map(z => [z, b.himmel[`${z}-${lage}`].farbe])) });
   document.documentElement.style.setProperty('--quer', `url("${new URL(`${b.weit || b.ordner}/${name}.jpg`, document.baseURI)}")`);
   document.querySelectorAll('.band img').forEach(i => { i.src = pfad; });
   const scene = $('scene'), neu = document.createElement('div'), img = new Image();
@@ -98,7 +99,7 @@ function landschaft() {
 }
 /* Die Leiste hinter der Uhr hat immer die Farbe dessen, was direkt darunter steht: Himmel, Bild oder weiße Seite */
 const Leiste = {
-  oben: '#4a4c84', reihe: null, jetzt: '',
+  oben: document.querySelector('meta[name=theme-color]').content, reihe: null, jetzt: '',
   neu(pfad, farbe) {
     this.oben = farbe; this.reihe = null; const i = new Image();
     i.onload = () => {

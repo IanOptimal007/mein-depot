@@ -5,7 +5,17 @@
 <title>Mein Tal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4a4c84">
+<script>
+/* Farbe hinter der Uhr: von Anfang an der Himmel der jetzigen Tageszeit, sonst blitzt oben kurz Lila auf.
+   app.js merkt sich die Farben des letzten Besuchs (himmel), beim ersten Mal gelten die aus dem Winter */
+{
+  let m; try { m = JSON.parse(localStorage.getItem('depot-himmel')); } catch {}
+  if (!m?.farben || !m.stunden) m = { stunden: { morgen: 6, mittag: 10, abend: 16, nacht: 20 }, farben: { morgen: '#427cbe', mittag: '#2369bf', abend: '#4a4c84', nacht: '#0a112d' } };
+  const h = new Date().getHours(), s = m.stunden, f = m.farben[h >= s.nacht || h < s.morgen ? 'nacht' : h >= s.abend ? 'abend' : h >= s.mittag ? 'mittag' : 'morgen'];
+  const t = document.createElement('meta'); t.name = 'theme-color'; t.content = f; document.head.append(t);
+  document.documentElement.style.setProperty('--himmel', f);
+}
+</script>
 <meta name="apple-mobile-web-app-title" content="Mein Tal">
 <meta name="application-name" content="Mein Tal">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -13,7 +23,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="schrift/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift/inter.css">
-<link rel="stylesheet" href="app.css?v=2612860">
+<link rel="stylesheet" href="app.css?v=2612870">
 <script>
 /* Startanimation bei jedem Öffnen der Startseite, sofort dunkel, damit vorher nichts aufblitzt. Den Rest macht Intro in app.js.
    Mitteilungen öffnen #heute oder eine einzelne Seite, dort läuft sie nicht. Neu geladen zählt #heute als Öffnen, außer die App lädt sich selbst neu */
@@ -94,6 +104,6 @@
 <script src="himmel.js?v=2612001"></script>
 <script src="extra.js?v=2612001"></script>
 <script src="post.js?v=2612001"></script>
-<script src="app.js?v=2612860"></script>
+<script src="app.js?v=2612870"></script>
 </body>
 </html>
