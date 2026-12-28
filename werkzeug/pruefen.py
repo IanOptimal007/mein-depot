@@ -34,22 +34,39 @@ if d:
             if 'id' in felder: ids.append(e.get('id'))
             for f in felder:
                 if e.get(f) in (None, '', []) and not (f == 'quellen' and e.get('id') == 't-kauf'): fehler(f'{g}/{n}: "{f}" fehlt oder ist leer')
-    for n in d['nachrichten']:
-        w = n.get('wirkung') or {}; t = str(w.get('satz', ''))
-        if w.get('lage') not in ('gut', 'schlecht', 'gemischt', 'unklar') or not w.get('fuer') or not t or len(t) > 180 or len(w.get('fuer', '')) > 40: fehler(f'nachrichten/{n.get("id")}: wirkung fehlt oder passt nicht. Aufbau nach zeile: {{"lage": gut, schlecht, gemischt oder unklar, "fuer": "deine Nvidia-Aktie" oder "deine ETFs" (steht in der App nach "Eher gut für"), "satz": hoechstens 180 Zeichen, warum das fuer ihre Anlage gut oder schlecht ist, so einfach, dass sie es sofort versteht}}. Regeln stehen in README.md unter "Gut oder schlecht"')
-        if re.search(r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du', t, re.I): fehler(f'nachrichten/{n.get("id")}: wirkung.satz klingt nach Vorhersage oder Empfehlung')
-    ketten = 0
-    for n in d['nachrichten']:
-        w = f'nachrichten/{n.get("id")}'
-        if 'kette' not in n: fehler(f'{w}: "kette" fehlt. Aus dem schreiben, was fuer die Nachricht schon belegt ist, ohne zusaetzliche Suche. Meistens null. Nur bei einer wichtigen Nachricht mit echter Kettenreaktion, die bis zu ihren Anlagen fuehrt: Liste mit 3 bis 5 Schritten {{"was": hoechstens 40 Zeichen, "warum": ein bis drei kurze Saetze, hoechstens 170 Zeichen}}. Unsicheres mit "koennte". Regeln stehen in README.md unter "Kettenreaktion"'); continue
-        k = n['kette']
+    RAT = r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du'; eigene = {a.get('id') for a in d['anlagen']}
+    # Pflicht bei nachrichten, bei beobachtet nur, wenn die Felder da sind
+    for g, n in [('nachrichten', n) for n in d['nachrichten']] + [('beobachtet', n) for n in d.get('beobachtet') or []]:
+        w = f'{g}/{n.get("id")}'; muss = g == 'nachrichten'
+        if muss:
+            x = tag(n.get('datum', ''), w + ': "datum" (Tag des Ereignisses, bei einer neuen Entwicklung deren Tag)')
+            if x and x > dt.date.today(): fehler(f'{w}: Datum liegt in der Zukunft')
+        l = n.get('wirkung')
+        if muss or l:
+            passt = isinstance(l, list) and l and all(isinstance(e, dict) and e.get('lage') in ('gut', 'schlecht', 'gemischt', 'unklar', 'klein') and isinstance(e.get('fuer'), list) and e['fuer'] and isinstance(e.get('satz'), str) and 0 < len(e['satz']) <= 180 for e in l)
+            if not passt: fehler(f'{w}: "wirkung" fehlt oder passt nicht. Es ist eine Liste, die am staerksten betroffene Anlage zuerst: [{{"lage": "gut", "schlecht", "gemischt", "unklar" oder "klein" (kaum spuerbar), "fuer": ids aus anlagen, zum Beispiel ["a-nvidia"], "satz": hoechstens 180 Zeichen, warum das fuer genau diese Anlagen so ist, so einfach, dass sie es sofort versteht}}]. Jede betroffene Anlage einzeln beurteilen, jede genau einmal. Regeln stehen in README.md unter "Gut oder schlecht"')
+            else:
+                ids_ = [i for e in l for i in e['fuer']]
+                if set(ids_) - eigene or len(set(ids_)) != len(ids_): fehler(f'{w}: wirkung.fuer kennt nur {sorted(eigene)}, jede hoechstens einmal')
+                for e in l:
+                    if re.search(RAT, e['satz'], re.I): fehler(f'{w}: wirkung.satz klingt nach Vorhersage oder Empfehlung')
+        l = n.get('langfristig')
+        if muss or l:
+            if not isinstance(l, dict) or l.get('lage') not in ('ja', 'nein', 'offen') or not l.get('satz') or len(l['satz']) > 180: fehler(f'{w}: "langfristig" fehlt oder passt nicht. {{"lage": "ja" (aendert auf Dauer eher etwas), "nein" (bewegt vor allem kurz die Kurse) oder "offen", "satz": der Grund, hoechstens 180 Zeichen, nur Belegtes}}. Regeln stehen in README.md unter "Ändert das langfristig etwas?"')
+            elif re.search(RAT, l['satz'], re.I): fehler(f'{w}: langfristig.satz klingt nach Vorhersage oder Empfehlung')
+        if muss and 'dran' not in n: fehler(f'{w}: "dran" fehlt. Hoechstens drei andere Firmen, die dieselbe Nachricht trifft (Rivalen, Zulieferer, Kunden): [{{"name": "AMD", "satz": hoechstens 180 Zeichen, was sie damit zu tun hat}}], oder null. Regeln stehen in README.md unter "Wer hängt noch dran?"')
+        l = n.get('dran')
+        if l is not None:
+            if not isinstance(l, list) or not 1 <= len(l) <= 3 or any(not isinstance(e, dict) or not e.get('name') or not e.get('satz') or len(e['satz']) > 180 for e in l): fehler(f'{w}: dran braucht 1 bis 3 Eintraege aus name und satz (hoechstens 180 Zeichen) oder null')
+            elif any(re.search(RAT, e['satz'], re.I) for e in l): fehler(f'{w}: dran klingt nach Vorhersage oder Empfehlung')
+        if muss and 'kette' not in n: fehler(f'{w}: "kette" fehlt. Aus dem schreiben, was fuer die Nachricht schon belegt ist, ohne zusaetzliche Suche. Ueberall, wo es wirklich einen Zusammenhang bis zu ihren Anlagen gibt: Liste mit 3 bis 5 Schritten {{"was": hoechstens 40 Zeichen, "warum": ein bis drei kurze Saetze, hoechstens 170 Zeichen}}. Sonst null. Unsicheres mit "koennte". Regeln stehen in README.md unter "So hängt es zusammen"')
+        k = n.get('kette')
         if k is None: continue
-        ketten += 1
         if not isinstance(k, list) or not 3 <= len(k) <= 5: fehler(f'{w}: kette braucht 3 bis 5 Schritte oder null'); continue
         for x in k:
             if not isinstance(x, dict) or not x.get('was') or not x.get('warum') or len(x['was']) > 40 or len(x['warum']) > 170: fehler(f'{w}: Schritt der kette ohne was oder warum, oder zu lang (40 und 170 Zeichen)')
-            elif re.search(r'garantiert|sicher (steigen|fallen)|(ver)?kaufen solltest|solltest du', x['warum'], re.I): fehler(f'{w}: kette klingt nach Vorhersage oder Empfehlung')
-    if ketten > 2: fehler('kette: hoechstens zwei Nachrichten mit Kettenreaktion, sonst null')
+            elif re.search(RAT, x['warum'], re.I): fehler(f'{w}: kette klingt nach Vorhersage oder Empfehlung')
+    if all(n.get('kette', 0) is None for n in d['nachrichten']): hinweis('kette: bei keiner Nachricht ein Zusammenhang? Bitte noch einmal pruefen')
     namen = {a.get('titel') for a in d['anlagen']} | {'Alle deine ETFs', 'Nicht die Nvidia-Aktie'}
     for t in d['termine']:
         if set(t.get('betrifft') or []) - namen: fehler(f'termine/{t.get("id")}: betrifft kennt nur {sorted(namen)}. Danach steht der Termin bei ihren Anlagen unter "Was steht an?", die am staerksten betroffene zuerst')
@@ -66,14 +83,14 @@ if d:
     if len(h.get('ueberschrift', '')) > 28: fehler(f'heute.ueberschrift hat {len(h["ueberschrift"])} Zeichen, erlaubt sind 28')
     if len(h.get('text', '')) > 220: hinweis('heute.text ist lang')
     st = h.get('status') or {}
-    if st.get('vom') != d['stand'] or st.get('stufe') not in ('ruhig', 'wissen', 'wichtig'): fehler('heute.status fehlt oder ist vom Vortag. Jeden Abend neu setzen, ohne zusaetzliche Suche, nur aus den Nachrichten von heute: {"vom": gleich wie stand, "stufe": "ruhig" (nichts Neues, das sie lesen muss), "wissen" (eine Nachricht lohnt sich) oder "wichtig" (selten: trifft mehrere ihrer Anlagen deutlich oder aendert etwas an ihrem Plan), "ziel": id der passenden Nachricht oder des Termins, bei ruhig null}. heute.text steht direkt darunter und sagt in einem Satz, warum. Regeln stehen in README.md unter "Tagesstatus"')
+    if st.get('vom') != d['stand'] or st.get('stufe') not in ('ruhig', 'wissen', 'wichtig'): fehler('heute.status fehlt oder ist vom Vortag. Jeden Abend neu setzen, ohne zusaetzliche Suche, nur aus den Nachrichten von heute: {"vom": gleich wie stand, "stufe": "ruhig" (nichts Neues, das sie lesen muss), "wissen" (eine Nachricht lohnt sich) oder "wichtig" (eine neue Nachricht betrifft eine ihrer Anlagen stark, zum Beispiel ein neues Gesetz oder ein grosser Auftrag bei Nvidia), "ziel": id der passenden Nachricht oder des Termins, bei ruhig null}. Bei ruhig sagt heute.text in einem Satz, warum. Sonst steht die Nachricht als Karte direkt darunter, dann wiederholt heute.text sie nicht. Regeln stehen in README.md unter "Tagesstatus"')
     elif st['stufe'] == 'ruhig':
         if st.get('ziel'): fehler('heute.status: bei ruhig ist ziel null')
         if d['tageslage'] == 'bewegt': fehler('heute.status: an einem bewegten Tag nicht ruhig, sondern wissen oder wichtig')
     elif st.get('ziel') not in {x['id'] for x in d['nachrichten'] + d['termine'] + (d.get('beobachtet') or [])}: fehler('heute.status.ziel zeigt auf keine Nachricht und keinen Termin')
     if st.get('stufe') == 'wichtig': hinweis('heute.status "wichtig" geht am Morgen als Mitteilung aufs Handy, mit titel und zeile des Ziels. Beides muss allein verstaendlich und ruhig sein')
     if re.search(r'(ver)?kaufen|einsteigen|aussteigen', h.get('text', ''), re.I): fehler('heute.text: der Status sagt nur, ob sich das Lesen lohnt, nicht, was sie mit dem Geld machen soll')
-    if st.get('stufe') == 'wichtig' and ((alt or {}).get('heute', {}).get('status') or {}).get('stufe') == 'wichtig': hinweis('heute.status: schon wieder "wichtig". Das soll selten sein')
+    if st.get('stufe') == 'wichtig' and ((alt or {}).get('heute', {}).get('status') or {}).get('stufe') == 'wichtig': hinweis('heute.status: schon gestern "wichtig". Das ist in Ordnung, wenn es heute wirklich etwas Neues gibt, sonst wissen oder ruhig')
     if h.get('hinweis'):
         if h['hinweis'].get('ziel') not in ids: fehler('heute.hinweis.ziel zeigt auf nichts')
         tag(h['hinweis'].get('bis', ''), 'heute.hinweis.bis')

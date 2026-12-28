@@ -34,8 +34,12 @@ def sprich(t):
 def texte():
     d = json.load(open(os.path.join(W, 'inhalt.json'), encoding='utf-8')); T = json.load(open(os.path.join(W, 'werkzeug', 'fest.json'), encoding='utf-8'))
     for n in d['nachrichten'] + (d.get('beobachtet') or []): T += [n[k] for k in ('titel', 'zeile', 'passiert', 'fuerDich', 'fest', 'einschaetzung')]
-    for w in (n.get('wirkung') for n in d['nachrichten']):
-        if w: T += [f"{ {'gut': 'Eher gut', 'schlecht': 'Eher schlecht', 'gemischt': 'Gut und schlecht', 'unklar': 'Noch unklar'}[w['lage']]} für {w['fuer']}", w['satz']]
+    LAGE = {'gut': 'Eher gut', 'schlecht': 'Eher schlecht', 'gemischt': 'Gut und schlecht', 'unklar': 'Noch unklar', 'klein': 'Kaum spürbar'}; namen = {a['id']: a['titel'] for a in d['anlagen']}
+    def fuer(lage, ids): l = [namen[i] for i in ids]; return f"{LAGE[lage]} für {', '.join(l[:-1]) + ' und ' + l[-1] if len(l) > 1 else l[0]}"      # genau wie wirkungZeile in app.js
+    for n in d['nachrichten'] + (d.get('beobachtet') or []):
+        w = n.get('wirkung') or []
+        for e in w: T += [fuer(e['lage'], e['fuer']), e['satz']] + [fuer(e['lage'], [i for x in w if x['lage'] == e['lage'] for i in x['fuer']])]
+        T += [datum(n['datum']), (n.get('langfristig') or {}).get('satz')] + [x for e in n.get('dran') or [] for x in (e['name'], e['satz'])]
     for e in d.get('einschaetzungen') or []: T += [e[k] for k in ('fazit', 'dafuer', 'dagegen', 'wende')]
     for w in d.get('wochenthemen') or []: T += [w[k] for k in ('titel', 'zeile', 'passiert', 'warum', 'folgen', 'fuerDich')] + [x for b in w.get('begriffe') or [] for x in (b['name'], b['was'])]
     for t in d['termine']:
@@ -43,7 +47,7 @@ def texte():
         T += [t[k] for k in ('titel', 'zeile', 'worum', 'gut', 'wenigerGut')] + ([t['tun']] if t.get('tun') else [])
         T.append(f"{TAGE[dt.date.fromisoformat(t['datum']).weekday()]}, {datum(t['datum'])}" + (f", {t['uhrzeit']}" if t.get('uhrzeit') else '') + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
         T.append(datum(t['datum']) + (' (nicht bestätigt)' if t.get('unbestaetigt') else ''))
-    for n in d['nachrichten']: T += [x for k in n.get('kette') or [] for x in (k['was'], k['warum'])]
+    for n in d['nachrichten'] + (d.get('beobachtet') or []): T += [x for k in n.get('kette') or [] for x in (k['was'], k['warum'])]
     for z in json.load(open(os.path.join(W, 'drin.json'), encoding='utf-8')).get('zusammenhang', {}).values(): T += z['text'] + [x for m in z['mehr'] for x in m]
     for g in d.get('geaendert') or []: T += [g['titel'], g['vorher'], g['jetzt'], g['warum'], f"Vorher: {g['vorher']}. Jetzt: {g['jetzt']}."]
     for a in d['anlagen']: T += [a[k] for k in ('titel', 'zeile', 'was', 'achten')]

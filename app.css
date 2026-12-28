@@ -368,12 +368,17 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .vergleich.kurz{margin:16px 0 0;padding:14px 16px;border-radius:16px;font-weight:500;color:var(--petrol)}.vergleich.kurz+.box{margin-top:18px}
 /* Gut oder schlecht für ihre Anlage */
 .wirkung{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;line-height:1.3;color:var(--ton)}
-.wirkung.gut,.deutung.gut{--ton:#1d6b4f;--hell:#e6f2ec}.wirkung.schlecht,.deutung.schlecht{--ton:#9a4326;--hell:#f8ebe5}.wirkung.gemischt,.wirkung.unklar,.deutung.gemischt,.deutung.unklar{--ton:#4d5a62;--hell:#eceff1}
+.w-gut{--ton:#1d6b4f;--hell:#e6f2ec}.w-schlecht{--ton:#9a4326;--hell:#f8ebe5}.w-gemischt,.w-unklar,.w-klein{--ton:#4d5a62;--hell:#eceff1}
 .wirkung i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--ton) 82%,#fff),var(--ton));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 9px -4px var(--ton)}
 .wirkung svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.tafel p.wirkung,.karte .wirkung{color:var(--ton)}
-.block.box.deutung{background:linear-gradient(180deg,#fff,var(--hell));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ton) 20%,transparent),0 12px 26px -18px var(--ton)}
-.deutung .wirkung{margin:0 0 10px;font-size:1.3rem;color:var(--ton)}.deutung .wirkung i{width:34px;height:34px}.deutung .wirkung svg{width:19px;height:19px}
+.tafel p.wirkung,.karte .wirkung{color:var(--ton)}.wirkung+.wirkung{margin-top:10px}
+.block.box.deutung{padding:0;overflow:hidden;background:none;box-shadow:inset 0 0 0 1px var(--linie),0 14px 28px -20px rgba(23,50,61,.6)}
+.deutung section{padding:20px 22px;background:linear-gradient(180deg,#fff,var(--hell));box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ton) 24%,transparent)}
+.deutung .wirkung{align-items:flex-start;margin:0 0 8px;font-size:1.2rem;color:var(--ton)}.deutung .wirkung i{width:32px;height:32px;margin-top:-3px}.deutung .wirkung svg{width:18px;height:18px}
+.wirkung.dauer{--ton:var(--grau);font-weight:500}.wirkung.dauer i{color:inherit;background:none;box-shadow:none}.wirkung.dauer svg{width:24px;height:24px;stroke-width:2}
+.trifft{display:block;margin-top:12px;font-size:1rem;font-weight:600;line-height:1.35;color:var(--petrol)}
+.news small{display:block;margin-bottom:4px;font-size:.9375rem;color:var(--grau)}
+.antwort{font-weight:700}
 .deutung+.block{margin-top:26px}
 /* Eigene Anlagen mit vollem Namen */
 .eigene{margin-bottom:30px}.eigene h2{margin-bottom:14px;font-size:1.4rem;letter-spacing:-.015em}
@@ -387,8 +392,15 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .status svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .status h2+p{margin-top:6px;color:var(--grau)}
 .status .hinweis{margin-top:12px;justify-content:space-between;font-weight:600}.status .hinweis+.hinweis{margin-top:0;border-top:1px solid color-mix(in srgb,var(--ton) 18%,transparent)}
-.status.wichtig{--ton:#17323d;color:#fff;background:linear-gradient(180deg,#24505f,#17323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 30px -18px #17323d}
-.status.wichtig .stufe,.status.wichtig .hinweis{color:#fff}.status.wichtig h2+p{color:#d3dee2}.status.wichtig .stufe i{color:#17323d;background:linear-gradient(180deg,#fff,#d6e2e6)}.status.wichtig .hinweis+.hinweis{border-color:rgba(255,255,255,.2)}
+/* Mit etwas zum Lesen: Überschrift frei, darunter eine Karte, bei "wichtig" dunkel in Petrol */
+.status.wichtig{--ton:#17323d}
+.status.frei{padding:0;border-radius:0;background:none;box-shadow:none}.status.frei .stufe{margin:0 4px}.status.frei .hinweis{padding:0 22px}.status.frei>p{margin:10px 4px 0;color:var(--grau);text-wrap:pretty}
+.status .ziel{margin-top:16px}.status.frei .stufe h2{font-size:1.55rem;color:var(--ink)}
+.ziel.hell{background:linear-gradient(180deg,#fff,var(--hell));box-shadow:inset 0 0 0 1px color-mix(in srgb,#8a5d12 20%,transparent),0 14px 28px -20px #8a5d12}.status.ruhig .ziel.hell{box-shadow:inset 0 0 0 1px color-mix(in srgb,#2f6f78 20%,transparent),0 14px 28px -20px #2f6f78}
+.ziel.dunkel{background:linear-gradient(180deg,#24505f,#17323d);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 30px -18px #17323d}
+.ziel.dunkel .trifft,.ziel.dunkel .wirkung{color:#fff}.ziel.dunkel .wirkung i{color:#17323d;background:linear-gradient(180deg,#fff,#d6e2e6)}.ziel.dunkel .wirkung.dauer i{color:#fff;background:none}
+.mehrlesen{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);font-weight:600;color:var(--petrol)}.dunkel .mehrlesen{color:#fff}
+.mehrlesen::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 /* Was steht an, Zusammenhänge zum Aufklappen, Kettenreaktion */
 .anstehend a{position:relative;display:block;padding-right:26px;color:inherit;text-decoration:none}
 .anstehend a::after{content:"";position:absolute;top:50%;right:4px;width:9px;height:9px;margin-top:-5px;border:solid var(--petrol);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}

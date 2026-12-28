@@ -62,12 +62,12 @@ def schick(titel, text, ziel):
     if weg: schreib('geraete.json', [x for x in g if x['id'] not in weg])
     print(f'geschickt an {ok} von {len(g)}'); return ok
 # Die Titel sagen schlicht, worum es geht. Keine Bilder wie "Licht" oder "Tal", "Mein Tal" steht auf dem Handy von selbst dabei (Wunsch von Ian)
-BEI = {'Nvidia': 'bei Nvidia', 'MSCI World': 'zum MSCI World', 'S&P 500': 'zum S&P 500', 'DAX': 'zum DAX', 'Multi-Asset': 'zum Multi-Asset', 'Dividenden': 'zum Dividenden-ETF', 'Overnight': 'zum Overnight Return',
+BEI = {'a-nvidia': 'bei Nvidia', 'a-world': 'zum MSCI World', 'a-sp500': 'zum S&P 500', 'a-dax': 'zum DAX', 'a-multi': 'zum Multi-Asset', 'a-dividende': 'zum Dividenden-ETF', 'a-overnight': 'zum Overnight Return',
        'b-gold': 'zu Gold', 'b-silber': 'zu Silber', 'b-oel': 'zum Öl', 'b-zinsen': 'zu den Zinsen', 'b-preise': 'zu den Preisen', 'b-rechenzentren': 'zu den Rechenzentren'}
 def neues(n):
     if n.get('thema'): return 'Neues ' + BEI.get(n['thema'], 'zum Beobachten')
-    fuer = (n.get('wirkung') or {}).get('fuer', ''); treffer = [v for k, v in BEI.items() if k in fuer]
-    return 'Neues ' + (treffer[0] if len(treffer) == 1 and 'ETFs' not in fuer else 'zu deinen ETFs' if 'ETF' in fuer and not treffer else 'zu deinen Anlagen')
+    w = n.get('wirkung'); fuer = w[0]['fuer'] if isinstance(w, list) and w else []      # die am staerksten betroffenen Anlagen stehen zuerst
+    return 'Neues ' + (BEI.get(fuer[0], 'zu deinen Anlagen') if len(fuer) == 1 else 'zu deinen ETFs' if fuer and 'a-nvidia' not in fuer else 'zu deinen Anlagen')
 MONATE = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split()
 def wichtiges(d, heute):
     """Stufe "wichtig" im Tagesstatus der letzten Aktualisierung. Gleich lange gueltig wie in app.js (frisch). Neuer Titel = neue Nachricht"""

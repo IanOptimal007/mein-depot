@@ -23,19 +23,19 @@ Vor jedem Veröffentlichen: `python3 werkzeug/pruefen.py <alte inhalt.json>`
 
 ## Tagesstatus
 
-Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status` in `inhalt.json` hat drei Felder: `vom` (gleich wie `stand`), `stufe` und `ziel`. Die Überschriften der Stufen stehen fest in `app.js` (`STATUS`), `heute.text` ist der Satz darunter und sagt, warum.
+Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status` in `inhalt.json` hat drei Felder: `vom` (gleich wie `stand`), `stufe` und `ziel`. Die Überschriften der Stufen stehen fest in `app.js` (`STATUS`), `heute.text` steht darunter. Bei `wichtig` und `wissen` folgt die Nachricht als Karte, bei `wichtig` dunkel („Heute wichtig.“). Sie steht dann nicht noch einmal in der Liste, und `heute.text` wiederholt sie nicht. Bei `ruhig` sagt `heute.text`, warum.
 
 | `stufe` | Wann | `ziel` |
 | --- | --- | --- |
 | `ruhig` | Nichts Neues, das sie lesen muss. Der Normalfall. | `null` |
 | `wissen` | Eine Nachricht lohnt sich, wenn sie Zeit hat. | id der Nachricht oder des Termins |
-| `wichtig` | Selten. Trifft mehrere ihrer Anlagen deutlich oder ändert etwas an ihrem Plan. | id der Nachricht oder des Termins |
+| `wichtig` | Eine neue Nachricht betrifft eine ihrer Anlagen stark (neues Gesetz, großer Auftrag oder Rückschlag, Chefwechsel, ungewöhnlich großer Kurssprung) oder ändert etwas an ihrem Plan. Weder künstlich selten noch aufbauschen. | id der Nachricht oder des Termins |
 
-- Jeden Abend neu setzen, ohne zusätzliche Suche. Im Zweifel die ruhigere Stufe. `pruefen.py` meldet einen Fehler, wenn der Status vom Vortag ist.
+- Jeden Abend neu setzen, ohne zusätzliche Suche. Steht nur eine Kleinigkeit an, gilt die ruhigere Stufe. `pruefen.py` meldet einen Fehler, wenn der Status vom Vortag ist.
 - Der Status sagt nur, ob sich das Lesen lohnt, nie, was sie mit dem Geld machen soll. `heute.text` erschreckt nicht.
 - Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
 - Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
-- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Glocke zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
+- Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Glocke zählt nicht als gelesen. Neue `id` oder neuer `titel`, bei Terminen auch ein neues `datum`: wieder ungelesen.
 - Das Thema der Woche steht direkt darunter, bis sie es gelesen hat. Danach steht es nur noch unter „Wissen“, die nächste Ausgabe erscheint wieder auf der Startseite.
 - `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
 
@@ -56,11 +56,24 @@ Ganz oben auf der Startseite steht ein Satz, was seit dem letzten Öffnen dazuge
 
 ## Gut oder schlecht
 
-Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, unklar), `fuer` (welche ihrer Anlagen, passend nach „Eher gut für“) und `satz` (warum, höchstens 180 Zeichen). Sie steht auf der Karte, in der Glocke und ganz oben auf der Seite.
+Jede Nachricht in `nachrichten` hat `datum` (Tag des Ereignisses, bei einer neuen Entwicklung deren Tag) und `wirkung`, eine Liste. Je Eintrag: `lage`, `fuer` (ids aus `anlagen`) und `satz` (warum, höchstens 180 Zeichen). Beispiel: `{"lage": "schlecht", "fuer": ["a-nvidia"], "satz": "…"}`. Daraus macht die App „Betrifft …“, „Eher schlecht für Nvidia“ und die Gründe ganz oben auf der Seite.
 
-- Sie soll ohne Vorwissen sofort verstehen, ob die Nachricht gut für ihre Anlage ist. Den Weg ganz ausschreiben: SpaceX kauft viele Chips, Nvidia nimmt viel Geld ein, ihr gehört ein Stück von Nvidia.
+- `lage`: `gut`, `schlecht`, `gemischt` (viel auf beiden Seiten), `unklar` (noch offen) oder `klein` („Kaum spürbar für“).
+- Jede Anlage einzeln beurteilen, die am stärksten betroffene zuerst, jede höchstens einmal. Dasselbe kann für Nvidia schlecht und für den MSCI World kaum spürbar sein. Der Satz stimmt für jede genannte Anlage. Nicht betroffene weglassen.
+- Sie soll ohne Vorwissen sofort verstehen, ob die Nachricht gut für ihre Anlage ist. Den Weg ganz ausschreiben: weniger Chips nach China, Nvidia verkauft weniger, ihr gehört ein Stück von Nvidia.
 - Die eigentliche Nachricht gehört in den `titel`, nicht erst in den Text.
-- Ehrlich bleiben: Ist es offen, `unklar`. Spricht viel auf beiden Seiten, `gemischt`. Nie einen steigenden Kurs versprechen, nie zum Kaufen oder Verkaufen raten.
+- Beide Seiten nennen, wenn es sie gibt. Ein großer Auftrag mit hohen Rabatten von einem einzigen Kunden ist `gemischt`, nicht `gut`.
+- Nie einen steigenden Kurs versprechen, nie zum Kaufen oder Verkaufen raten.
+
+Bei `beobachtet` sind `wirkung`, `langfristig`, `kette` und `dran` freiwillig, sinnvoll zum Beispiel bei Zinsen. Fehlt ein Feld, entfällt in der App nur die Zeile.
+
+## Ändert das langfristig etwas?
+
+`langfristig` bei jeder Nachricht: `lage` (`ja`, `nein`, `offen`) und `satz` (der Grund, höchstens 180 Zeichen). Gesetze, lange Verträge und neue Produkte ändern eher etwas, einzelne Börsentage eher nichts. Trifft es nur einen Teil, sagt der Satz, wen („Für Chipfirmen“). Weiß man es nicht, gilt `offen`. Kein Rat, keine Vorhersage.
+
+## Wer hängt noch dran?
+
+`dran` bei jeder Nachricht: höchstens drei andere Firmen, die dieselbe Nachricht trifft, je `name` und `satz`, sonst `null`. Gemeint sind Rivalen, Zulieferer und Kunden, zum Beispiel AMD und TSMC bei Nvidia. Nur Belegtes, ohne zusätzliche Suche, nie als Tipp.
 
 `name` und `imDepot` bei `anlagen` sind die Bezeichnungen aus ihrem Depot. Sie ändern sich nur, wenn Ian eine neue Anlage nennt.
 
@@ -68,13 +81,13 @@ Jede Nachricht in `nachrichten` hat `wirkung`: `lage` (gut, schlecht, gemischt, 
 
 Bei jeder Anlage stehen die Termine, die sie unter `betrifft` nennen. Dafür gelten genau die Namen aus `titel` bei `anlagen`, dazu „Alle deine ETFs“. Vier stehen offen da: zuerst alles mit `wichtig` in den nächsten 60 Tagen, dann Termine, die diese Anlage unter `betrifft` an erster Stelle nennen, dann die nächsten. Der Rest ist zum Aufklappen. Vergangenes verschwindet von selbst.
 
-## Kettenreaktion
+## So hängt es zusammen
 
-`kette` bei jeder Nachricht: meistens `null`, nur bei wichtigen Nachrichten 3 bis 5 Schritte aus `was` und `warum`. Sie zeigt den Weg von der Nachricht bis zu ihren Anlagen, zum Beispiel Chip-Gesetz, weniger Verkauf nach China, Nvidia-Aktie, ETFs, dort kommt nur ein Teil an.
+`kette` bei jeder Nachricht, bei der es wirklich einen Zusammenhang bis zu ihren Anlagen gibt: 3 bis 5 Schritte aus `was` und `warum`. Sie zeigt den Weg von der Nachricht bis zu ihren Anlagen, zum Beispiel Chip-Gesetz, weniger Verkauf nach China, Nvidia-Aktie, ETFs, dort kommt nur ein Teil an.
 
 - Je Schritt ein kurzer Grund, warum er aus dem vorigen folgt. Nur Belegtes, Unsicheres mit „könnte“.
-- Ohne zusätzliche Suche, höchstens zwei Nachrichten zugleich. Gibt es keine echte Kette, `null`.
-- Ändert sich die Lage der Nachricht, die Kette mit anpassen.
+- Ohne zusätzliche Suche. Gibt es keine echte Kette, `null`.
+- Ändert sich die Lage der Nachricht, die Kette mit anpassen. Sie darf `wirkung` nicht widersprechen.
 
 ## Prozentzahlen
 
@@ -99,7 +112,7 @@ Bei jedem Öffnen der Startseite: dunkel, dann gehen im Haus die Lichter an, dan
 
 `post.js` meldet ein Gerät an und gibt die Anmeldung verschlüsselt ab, `sw.js` zeigt die Mitteilung. `werkzeug/melden.py` sammelt die Anmeldungen ein und schickt morgens höchstens eine Mitteilung, wenn es sich lohnt. Die Regeln stehen in `auswahl`.
 
-Steht der Tagesstatus der letzten Aktualisierung auf `wichtig`, geht das vor: „Neues bei Nvidia“ (aus `wirkung.fuer`), darunter `titel` und `zeile` der Nachricht aus `heute.status.ziel` und „Schau mal rein.“ Alle Titel sagen schlicht, worum es geht, ohne Umschreibungen. Tippen öffnet sie direkt. Jede Nachricht wird nur einmal gemeldet, erst ein neuer `titel` zählt wieder als neu. Bei `wissen` und `ruhig` kommt deshalb nichts. Prüfen ohne zu senden: `python3 werkzeug/melden.py morgen --probe`.
+Steht der Tagesstatus der letzten Aktualisierung auf `wichtig`, geht das vor: „Neues bei Nvidia“ (aus dem ersten Eintrag von `wirkung`), darunter `titel` und `zeile` der Nachricht aus `heute.status.ziel` und „Schau mal rein.“ Alle Titel sagen schlicht, worum es geht, ohne Umschreibungen. Tippen öffnet sie direkt. Jede Nachricht wird nur einmal gemeldet, erst ein neuer `titel` zählt wieder als neu. Bei `wissen` und `ruhig` kommt deshalb nichts. Prüfen ohne zu senden: `python3 werkzeug/melden.py morgen --probe`.
 
 Der Schlüssel zum Senden gehört nie in diesen Ordner.
 

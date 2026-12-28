@@ -5,23 +5,53 @@
   "heute": {
     "ueberschrift": "Die Börse öffnet wieder.",
     "titel": "Heute musst du nichts tun.",
-    "text": "Trump unterschreibt das Chip-Gesetz doch nicht, lässt es aber gelten. Das betrifft vor allem Nvidia. Am 28. Dezember wird an der Börse wieder gehandelt.",
+    "text": "Nimm dir kurz Zeit zum Lesen. Seit dem 28. Dezember wird an der Börse wieder gehandelt.",
     "hinweis": null,
     "status": {
       "vom": "2026-12-27",
-      "stufe": "wissen",
+      "stufe": "wichtig",
       "ziel": "n-chips"
     }
   },
   "nachrichten": [
     {
       "id": "n-chips",
+      "datum": "2026-12-27",
       "titel": "Das Chip-Gesetz kommt ohne Trumps Unterschrift",
       "zeile": "Er stoppt es nicht. China droht mit einer Antwort.",
-      "wirkung": {
-        "lage": "schlecht",
-        "fuer": "deine Nvidia-Aktie",
-        "satz": "Mit dem Gesetz könnte Nvidia weniger Chips nach China verkaufen. Weniger Verkäufe sind schlecht für die Firma, an der du beteiligt bist."
+      "wirkung": [
+        {
+          "lage": "schlecht",
+          "fuer": [
+            "a-nvidia"
+          ],
+          "satz": "Mit dem Gesetz könnte Nvidia weniger Chips nach China verkaufen. Weniger Verkäufe sind schlecht für die Firma, an der du beteiligt bist."
+        },
+        {
+          "lage": "schlecht",
+          "fuer": [
+            "a-sp500"
+          ],
+          "satz": "Große Chipfirmen haben hier viel Gewicht. Verkaufen sie weniger nach China, kann das den ganzen ETF ein Stück bremsen."
+        },
+        {
+          "lage": "unklar",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "China könnte als Antwort weniger seltene Erden liefern. Ob und wie stark das deutsche Fabriken trifft, ist offen."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-world"
+          ],
+          "satz": "Chipfirmen sind hier groß, aber nur ein Teil. Die meisten Firmen darin betrifft das Gesetz nicht direkt."
+        }
+      ],
+      "langfristig": {
+        "lage": "ja",
+        "satz": "Ein Gesetz wirkt über Jahre, nicht nur ein paar Tage. Für Chipfirmen könnte China als Kunde kleiner werden. In Kraft ist es noch nicht, aber Trump hält es nicht auf."
       },
       "passiert": "Trump hat am 27. Dezember gesagt, dass er das neue Chip-Gesetz doch nicht unterschreibt. Er stoppt es aber auch nicht. Dann gilt es auch ohne seine Unterschrift. Noch am 24. Dezember wollte er unterschreiben. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. Das chinesische Außenministerium drohte am 24. Dezember mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
       "kette": [
@@ -44,6 +74,20 @@
         {
           "was": "Dort kommt nur ein Teil an",
           "warum": "In beiden ETFs stecken noch Hunderte andere Firmen. Trifft es nur die Chipfirmen, gleichen sie vieles aus."
+        }
+      ],
+      "dran": [
+        {
+          "name": "AMD",
+          "satz": "AMD baut ähnliche Chips wie Nvidia. Das Gesetz gilt für beide. Die Aktie schloss am 22. Dezember 5,8 Prozent tiefer als am Vortag, Nvidia 4,6 Prozent."
+        },
+        {
+          "name": "TSMC",
+          "satz": "TSMC aus Taiwan stellt die Chips für Nvidia her. Verkauft Nvidia weniger, könnte auch TSMC weniger Aufträge bekommen."
+        },
+        {
+          "name": "ASML",
+          "satz": "ASML aus den Niederlanden baut Maschinen, mit denen Chips hergestellt werden. Auch dafür soll das Gesetz strengere Regeln bringen."
         }
       ],
       "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Sie schloss am 24. Dezember 0,7 Prozent höher als am Vortag. Seitdem war die Börse zu. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
@@ -97,20 +141,89 @@
         {
           "name": "Stock Analysis (Englisch)",
           "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
+        },
+        {
+          "name": "24/7 Wall St., 22. Dezember (Englisch)",
+          "url": "https://247wallst.com/investing/2026/12/23/nvidia-fell-4-6-and-amd-dropped-5-8-should-investors-buy-the-ai-chip-sell-off-heading-into-2027/"
+        },
+        {
+          "name": "FinanceFeeds zu TSMC",
+          "url": "https://financefeeds.com/de/tsmc-aktie-fallt-taiex-chip-exportgesetz/"
         }
       ]
     },
     {
       "id": "n-china",
+      "datum": "2026-12-27",
       "titel": "China wartet noch ab",
       "zeile": "Es hat den Handel mit den USA geprüft, sagt aber noch nicht, was es tut.",
-      "wirkung": {
-        "lage": "unklar",
-        "fuer": "fast alle deine Anlagen",
-        "satz": "Vorerst gibt es keine neuen Zölle aus China. Das ist gut für Firmen, die weltweit verkaufen. China kann aber später noch handeln."
+      "wirkung": [
+        {
+          "lage": "unklar",
+          "fuer": [
+            "a-world",
+            "a-sp500",
+            "a-dax",
+            "a-multi"
+          ],
+          "satz": "Viele Firmen darin verkaufen in die ganze Welt. Vorerst gibt es keine neuen Zölle aus China. China kann aber später noch handeln."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-nvidia"
+          ],
+          "satz": "Für Nvidia zählen vor allem die Regeln für Chips. Die sind vom Handelsfrieden getrennt."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-dividende"
+          ],
+          "satz": "Es geht nur um die USA und China. Ruhigerer Handel hilft hier höchstens über Umwege."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "China nennt seine Ergebnisse erst später. Der Handelsfrieden endet im Juli 2027. Eine Lösung auf Dauer gibt es noch nicht."
       },
       "passiert": "China hat am 27. Dezember zwei Untersuchungen zum Handel mit den USA beendet. Es ging um die Frage, ob die USA den Handel mit Technik und mit umweltfreundlichen Produkten behindern. Die Ergebnisse will China erst später nennen. Einen Tag und einen Grund dafür nannte es nicht.",
-      "kette": null,
+      "kette": [
+        {
+          "was": "China nennt noch keine Folgen",
+          "warum": "China hat den Handel mit den USA geprüft. Was es daraus macht, will es erst später sagen."
+        },
+        {
+          "was": "Vorerst keine neuen hohen Zölle",
+          "warum": "Der Handelsfrieden gilt bis zum 10. Juli 2027. So lange verzichten beide Länder auf sehr hohe Zölle."
+        },
+        {
+          "was": "Firmen mit Geschäft in beiden Ländern",
+          "warum": "Wer dort kauft oder verkauft, zahlt vorerst nicht mehr als bisher und kann besser planen."
+        },
+        {
+          "was": "Dein MSCI World und dein S&P 500",
+          "warum": "Viele solcher Firmen stecken darin, zum Beispiel Apple und Amazon."
+        },
+        {
+          "was": "Dein DAX",
+          "warum": "Viele deutsche Firmen verkaufen in die USA und nach China. Ein neuer Streit könnte auch sie treffen."
+        }
+      ],
+      "dran": [
+        {
+          "name": "Apple",
+          "satz": "Apple verkauft auch in China und lässt dort Geräte bauen. Neue hohe Zölle könnten die Firma direkt treffen."
+        },
+        {
+          "name": "Tesla",
+          "satz": "Tesla baut und verkauft auch in China Autos. Bleibt der Handel ruhig, kann die Firma besser planen."
+        },
+        {
+          "name": "Amazon",
+          "satz": "Viele Waren bei Amazon kommen aus China. Höhere Zölle könnten sie in den USA teurer machen."
+        }
+      ],
       "fuerDich": "Für dich ändert sich dadurch erst einmal nichts. Viele Firmen in deinen ETFs verkaufen in die ganze Welt. Für sie ist es gut, wenn der Handel ruhig bleibt.",
       "fest": "Der Handelsfrieden zwischen den USA und China gilt weiter, bis zum 10. Juli 2027. So lange verzichten beide auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern.",
       "einschaetzung": "Der Streit ist aufgeschoben und nicht gelöst. China hatte im März angekündigt, je nach Ergebnis zu reagieren. Auch das neue Chip-Gesetz der USA könnte den Frieden belasten.",
@@ -135,18 +248,70 @@
     },
     {
       "id": "n-note",
+      "datum": "2026-12-23",
       "titel": "SpaceX will sehr viele Nvidia-Chips kaufen",
       "zeile": "Es geht um rund 250 Milliarden Dollar. Bestätigt ist es noch nicht.",
-      "wirkung": {
-        "lage": "gut",
-        "fuer": "deine Nvidia-Aktie",
-        "satz": "Kauft SpaceX so viele Chips, nimmt Nvidia sehr viel Geld ein. Dir gehört ein kleines Stück von Nvidia. Verdient die Firma mehr, ist das gut für dich."
+      "wirkung": [
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-nvidia"
+          ],
+          "satz": "Ein so großer Kunde bringt viel Geld. Laut dem Bericht bekommt er aber hohe Rabatte, und Nvidia hängt dann stärker an einem einzigen Käufer."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Nvidia ist hier eine der größten Firmen, aber nur eine von vielen. Der Kauf ist außerdem nicht bestätigt."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "Käme der Kauf so, würde ein einziger Kunde für Nvidia sehr wichtig. Bestätigt ist er nicht, und Bestellungen können sich ändern."
       },
       "passiert": "SpaceX ist die Raketenfirma von Elon Musk. Laut der New York Times will sie im Jahr 2027 für rund 250 Milliarden Dollar Chips bei Nvidia kaufen. Das wäre ungefähr ein Drittel von allem, was Nvidia in dem Jahr voraussichtlich verkauft. SpaceX braucht die Chips für künstliche Intelligenz.",
-      "kette": null,
-      "fuerDich": "Du besitzt Nvidia-Aktien. Deshalb ist es gut für dich, wenn Nvidia viel verkauft. Die Aktie schloss am 23. Dezember, dem Tag des Berichts, 4,4 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Du musst nichts tun.",
+      "kette": [
+        {
+          "was": "SpaceX will sehr viele Chips kaufen",
+          "warum": "Die Firma braucht sie für künstliche Intelligenz. Das wäre rund ein Drittel von allem, was Nvidia 2027 voraussichtlich verkauft."
+        },
+        {
+          "was": "Nvidia nimmt mehr Geld ein",
+          "warum": "Fast alle Chips für künstliche Intelligenz bei SpaceX kommen laut dem Bericht von Nvidia."
+        },
+        {
+          "was": "Nvidia hängt mehr an einem Kunden",
+          "warum": "SpaceX bekommt laut dem Bericht hohe Rabatte. Kauft die Firma später weniger, würde Nvidia das deutlich merken."
+        },
+        {
+          "was": "Deine Nvidia-Aktie",
+          "warum": "Dir gehört ein kleines Stück von Nvidia. Hier kommt beides an, das gute Geschäft und das Risiko."
+        },
+        {
+          "was": "Dein S&P 500 und dein MSCI World",
+          "warum": "Auch dort steckt Nvidia drin, mit etwa 5 und 4 von 100 Teilen. Deshalb spürst du es dort nur wenig."
+        }
+      ],
+      "dran": [
+        {
+          "name": "TSMC",
+          "satz": "TSMC stellt die Chips her, die Nvidia verkauft. Bestellt SpaceX mehr, könnte auch TSMC mehr zu tun bekommen. Wie viel, ist nicht bekannt."
+        },
+        {
+          "name": "AMD",
+          "satz": "AMD ist ein Rivale von Nvidia. Laut dem Bericht hat die KI-Firma von Musk 2025 rund 6.000 Chips von AMD getestet. Die Umstellung war aber zu viel Arbeit."
+        },
+        {
+          "name": "SpaceX",
+          "satz": "Mit den Chips kann SpaceX mehr Rechenleistung aufbauen. Der Kauf kostet die Firma aber sehr viel Geld."
+        }
+      ],
+      "fuerDich": "Dir gehört ein kleines Stück von Nvidia. Verkauft die Firma viel, ist das gut für dich. Schwierig sind die hohen Rabatte und dass dann so viel an einem Kunden hängt. Die Aktie schloss am 23. Dezember, dem Tag des Berichts, 4,4 Prozent höher als am Vortag. Sie steht aber noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober. Du musst nichts tun.",
       "fest": "Weder Nvidia noch SpaceX haben die Summe bestätigt. Am 22. Dezember hat die Prüffirma S&P die Kreditnote von Nvidia gesenkt, von AA auf AA-. Die Note sagt, wie sicher eine Firma ihre Schulden zurückzahlen kann. AA- ist weiter eine sehr gute Note. Der Ausblick ist aber negativ, sie könnte also noch einmal sinken.",
-      "einschaetzung": "Es gibt auch einen Haken: Nvidia würde stark von einem einzigen Kunden abhängen. Laut dem Bericht bekommt SpaceX außerdem hohe Rabatte. Kauft SpaceX am Ende weniger, würde Nvidia das deutlich merken.",
+      "einschaetzung": "Laut dem Bericht ist SpaceX schon jetzt der größte Kunde von Nvidia. In manchen Quartalen bekam die Firma mehr Rabatt als alle anderen Kunden zusammen. Wie hoch die Rabatte sind, ist nicht bekannt. Kauft SpaceX am Ende weniger, würde Nvidia das deutlich merken.",
       "quellen": [
         {
           "name": "Yahoo Finance (Englisch)",
@@ -176,15 +341,45 @@
     },
     {
       "id": "n-dax",
+      "datum": "2026-12-24",
       "titel": "Die Woche endet im Plus",
       "zeile": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag.",
-      "wirkung": {
-        "lage": "gut",
-        "fuer": "deine ETFs",
-        "satz": "Die Kurse der Firmen in deinen ETFs sind gestiegen. Dann steigen auch deine ETFs."
+      "wirkung": [
+        {
+          "lage": "gut",
+          "fuer": [
+            "a-sp500",
+            "a-world",
+            "a-dax",
+            "a-multi"
+          ],
+          "satz": "Der Handelsfrieden mit China hat den Kursen geholfen. Firmen, die weltweit verkaufen, können damit besser planen. Ein paar gute Tage sagen aber wenig aus."
+        }
+      ],
+      "langfristig": {
+        "lage": "nein",
+        "satz": "Das waren ein paar gute Tage an der Börse. An den Firmen selbst ändern einzelne Tage kaum etwas."
       },
       "passiert": "In den USA wurde am 24. Dezember nur kurz gehandelt. Der S&P 500 schloss 0,7 Prozent höher als am Vortag. Verglichen mit dem Ende der Vorwoche waren es 1,8 Prozent mehr. Geholfen hat vor allem der verlängerte Handelsfrieden mit China. Die Frankfurter Börse hatte zu. Der DAX schloss am 23. Dezember 1,4 Prozent höher als am Vortag. Das war sein fünfter Gewinntag in Folge.",
-      "kette": null,
+      "kette": [
+        {
+          "was": "Der Handelsfrieden geht weiter",
+          "warum": "Die USA und China verzichten bis zum 10. Juli 2027 weiter auf sehr hohe Zölle."
+        },
+        {
+          "was": "Firmen können besser planen",
+          "warum": "Viele verkaufen in die ganze Welt. Für sie bleiben die Abgaben vorerst gleich."
+        },
+        {
+          "was": "Die Kurse steigen",
+          "warum": "Der S&P 500 schloss am 24. Dezember 0,7 Prozent höher als am Vortag, der DAX am 23. Dezember 1,4 Prozent."
+        },
+        {
+          "was": "Deine ETFs steigen mit",
+          "warum": "Ein ETF folgt den Kursen der Firmen, die darin stecken."
+        }
+      ],
+      "dran": null,
       "fuerDich": "Das ist gut für deine ETFs. Ein paar gute Tage sagen aber wenig darüber, wie das nächste Jahr wird.",
       "fest": "Vom 25. bis zum 27. Dezember waren beide Börsen geschlossen. Am 28. Dezember geht es weiter. In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres. Der S&P 500 liegt noch etwa 5 Prozent unter seinem Rekord von Anfang Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Im Nahen Osten gab es am 26. und 27. Dezember neue Angriffe. Auch das könnte die Kurse bewegen, vor allem beim Öl.",
@@ -302,7 +497,60 @@
       "datum": "2026-12-17",
       "titel": "Höhere Zinsen in Europa",
       "zeile": "Die EZB hat am 17. Dezember erhöht, auf 2,75 Prozent.",
+      "wirkung": [
+        {
+          "lage": "gut",
+          "fuer": [
+            "a-overnight"
+          ],
+          "satz": "Der laufende Ertrag folgt dem Zins über Nacht. Steigt der Zins, steigt er mit."
+        },
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "Für viele Firmen werden Kredite teurer. Banken können an höheren Zinsen dagegen oft mehr verdienen."
+        },
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-multi"
+          ],
+          "satz": "Das betrifft den Teil mit Anleihen. Ältere verlieren bei höheren Zinsen meist an Kurs, neue bringen dafür mehr Zinsen."
+        },
+        {
+          "lage": "unklar",
+          "fuer": [
+            "a-dividende"
+          ],
+          "satz": "Banken und Versicherungen haben hier viel Gewicht, und ihr Geschäft hängt an den Zinsen. Der Zins im Euroraum ist aber nur einer von mehreren."
+        }
+      ],
+      "langfristig": {
+        "lage": "ja",
+        "satz": "Der höhere Zins gilt, bis die EZB ihn wieder ändert. So lange wirkt er auf Kredite, Erspartes und Anleihen."
+      },
       "passiert": "Die EZB hat am 17. Dezember ihren wichtigsten Zins von 2,5 auf 2,75 Prozent erhöht. Das gilt seit dem 23. Dezember. Es war die dritte Erhöhung im Jahr 2026.",
+      "kette": [
+        {
+          "was": "Die EZB erhöht den Zins",
+          "warum": "Die Preise im Euroraum steigen schneller, als sie will. Höhere Zinsen sollen das bremsen."
+        },
+        {
+          "was": "Sparen bringt mehr",
+          "warum": "Banken bekommen mehr Zinsen, wenn sie Geld über Nacht verleihen. Davon hat dein Overnight Return etwas."
+        },
+        {
+          "was": "Kredite werden teurer",
+          "warum": "Firmen zahlen mehr für geliehenes Geld. Das kann viele Firmen in deinem DAX bremsen."
+        },
+        {
+          "was": "Ältere Anleihen verlieren an Kurs",
+          "warum": "Neue Anleihen bringen mehr Zinsen, deshalb sind ältere weniger gefragt. Das spürst du in deinem Multi-Asset."
+        }
+      ],
+      "dran": null,
       "fuerDich": "Dein Overnight Return bringt dadurch etwas mehr. Für Aktien und Anleihen sind höhere Zinsen eher eine Bremse.",
       "fest": "Im Euroraum waren die Preise im November 3,7 Prozent höher als ein Jahr davor. Das Ziel der EZB sind 2 Prozent. Am 4. Februar entscheidet sie wieder.",
       "einschaetzung": "Fachleute sind sich nicht einig, ob die Zinsen noch weiter steigen.",
@@ -719,7 +967,7 @@
       "datum": "2027-01-28",
       "wichtig": true,
       "titel": "Euer zweiter Kauf",
-      "zeile": "Die zweite Hälfte, wie besprochen.",
+      "zeile": "Der zweite Kauf, wie besprochen.",
       "heute": "Heute steht euer zweiter Kauf an.",
       "worum": "Du und Ian habt den Kauf auf zwei Termine verteilt. Der erste ist erledigt. Am 28. Januar folgt der zweite, wieder mit MSCI World, S&P 500 und DAX. So hängt nicht alles an einem einzigen Tag.",
       "gut": "Ihr macht es in Ruhe und so, wie ihr es geplant habt.",
