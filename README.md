@@ -91,6 +91,10 @@ Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als a
 - `winter.js` Schneefall und Rauch, `schneehaus.js` Schnee zum Anfassen, `leben.js` Fensterlicht, Briefkasten, Fuchs, Sternschnuppe, `himmel.js` Polarlicht, Vögel, Schlitten, `feuerwerk.js` Silvester
 - `bilder/winter`: Handybilder 1000 x 1450. Die 3D-Quellen liegen im Zweig `werkstatt`. `bilder/winter/weit`: Panorama, 2,55 Handybilder breit. Das Handybild liegt darin deckungsgleich ab 0,8 Breiten von links.
 
+## Startanimation
+
+Bei jedem Öffnen der Startseite: dunkel, dann gehen im Haus die Lichter an, danach kommt die Tageszeit (`Intro` in `app.js`, rund 4 Sekunden). Kein Text darauf. Antippen überspringt sie. Sie läuft nicht bei „Bewegung reduzieren“, beim Öffnen über Mitteilungen (`#heute` oder eine einzelne Seite) und wenn die App sich mit neuem Stand selbst neu lädt, außer nach mehr als vier Stunden Pause. Die Bedingung steht in `index.html`. `theme-color` und den Hintergrund von `html` am Handy dabei nie dunkel setzen, sonst bleibt am iPhone oben womöglich ein schwarzer Balken. Ansehen: `#willkommen`.
+
 ## Mitteilungen
 
 `post.js` meldet ein Gerät an und gibt die Anmeldung verschlüsselt ab, `sw.js` zeigt die Mitteilung. `werkzeug/melden.py` sammelt die Anmeldungen ein und schickt morgens höchstens eine Mitteilung, wenn es sich lohnt. Die Regeln stehen in `auswahl`.

@@ -13,7 +13,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="schrift/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift/inter.css">
-<link rel="stylesheet" href="app.css?v=2612803">
+<link rel="stylesheet" href="app.css?v=2612860">
+<script>
+/* Startanimation bei jedem Öffnen der Startseite, sofort dunkel, damit vorher nichts aufblitzt. Den Rest macht Intro in app.js.
+   Mitteilungen öffnen #heute oder eine einzelne Seite, dort läuft sie nicht. Neu geladen zählt #heute als Öffnen, außer die App lädt sich selbst neu */
+{
+  let ohne = false; try { ohne = !!sessionStorage.getItem('ohne-start'); sessionStorage.removeItem('ohne-start'); } catch {}
+  const h = location.hash, neu = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if ((h === '#willkommen' || (!ohne && (h === '' || h === '#' || (h === '#heute' && neu)))) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('start');
+}
+</script>
 </head>
 <body>
 <div id="app">
@@ -85,6 +94,6 @@
 <script src="himmel.js?v=2612001"></script>
 <script src="extra.js?v=2612001"></script>
 <script src="post.js?v=2612001"></script>
-<script src="app.js?v=2612854"></script>
+<script src="app.js?v=2612860"></script>
 </body>
 </html>
