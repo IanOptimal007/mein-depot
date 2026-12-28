@@ -298,7 +298,7 @@ function gelesen(id) {
   const n = [...D.nachrichten, ...beobachtet(), ...wochenthemen(), ...D.termine].find(x => x.id === id);
   if (!n || istGelesen(n)) return;
   Speicher.merke('gelesen', [...(Speicher.lies('gelesen') || []), leseKey(n)].slice(-120));
-  $('oben').innerHTML = oben(); $('gelesenes').innerHTML = wochenweg(true); zeichneBesuch();
+  $('oben').innerHTML = oben(); zeichneBesuch();
 }
 /* Das Blatt der Glocke: Neues, sonst "Gerade nichts Neues" und die letzten Mitteilungen */
 function neuBlatt(neu) {
@@ -519,17 +519,17 @@ function tagesstatus() {
   return `<section class="status ${fertig && !(termin && t.wichtig) ? 'ruhig' : stufe || 'ohne'}" aria-label="So ist es heute">${stufe ? `<p class="stufe"><i aria-hidden="true"><svg viewBox="0 0 24 24">${fertig ? HAKEN : STATUS[stufe][2]}</svg></i>${fertig ? 'Schon gelesen' : STATUS[stufe][0]}</p>` : ''}<h2>${esc(titel)}</h2><p>${esc(text)}</p>${wege.map(w => `<a class="hinweis" href="#${esc(w[0])}"><span>${esc(w[1])}</span></a>`).join('')}</section>`;
 }
 
-/* Thema der Woche: bleibt bis zur nächsten Ausgabe auf der Startseite. Ungelesen direkt unter dem Status, gelesen erst unter den Nachrichten. Fällt eine Ausgabe aus, längstens zwei Wochen */
-function wochenweg(schonGelesen) {
+/* Thema der Woche: steht auf der Startseite direkt unter dem Status, bis sie es gelesen hat. Danach nur noch unter Wissen. Fällt eine Ausgabe aus, längstens zwei Wochen */
+function wochenweg() {
   const w = wochenthemen().find(x => -abstand(x.datum) < 14);
-  return w && istGelesen(w) === schonGelesen ? `<a class="wochenweg" href="#${esc(w.id)}"><span><small>Thema der Woche</small><b>${esc(w.titel)}</b></span></a>` : '';
+  return w && !istGelesen(w) ? `<a class="wochenweg" href="#${esc(w.id)}"><span><small>Thema der Woche</small><b>${esc(w.titel)}</b></span></a>` : '';
 }
-const oben = () => tagesstatus() + wochenweg(false);
+const oben = () => tagesstatus() + wochenweg();
 
 function zeichne() {
   const k = kommende();
   $('heute-karte').innerHTML = `<div id="besuch" class="besuch" hidden></div><div id="oben">${oben()}</div>
-    <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div><div id="gelesenes">${wochenweg(true)}</div>
+    <div class="liste">${D.nachrichten.map(n => karte(n)).join('')}</div>
     ${Post.frage(Speicher.lies('bescheid'))}${Extra.tagebuch(D.tagebuch)}<p class="stand">Stand: ${esc(D.standText)}</p><p class="schluss" id="schluss">${schluss()}</p>`;
   zeichneBesuch();
   if ($('tb-mehr')) $('tb-mehr').onclick = () => { Extra.alleTage(); zeichne(); };

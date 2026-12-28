@@ -11,7 +11,7 @@ Eine ruhige Seite für Handy und MacBook. Sie läuft unter https://ianoptimal007
 | `beobachten.json` | Bereich „Zum Beobachten“ unter Anlagen. Neues Thema: Eintrag in `themen` ergänzen, mit `firmen` oder mit `abschnitte` (Titel, Text, `punkte`). `zahlen` ist der nächste Termin einer Firma und verschwindet nach dem Tag `bis`. Wird abends nicht angefasst. |
 | `beobachtet` in `inhalt.json` | Neueste Nachricht je Thema zum Beobachten, zum Beispiel Gold. Die abendliche Aktualisierung ersetzt sie nur, wenn wirklich etwas passiert ist, höchstens eine am Tag. |
 | `einschaetzungen` in `inhalt.json` | Je Thema zum Beobachten: `lage`, `fazit`, was dafür und dagegen spricht. Darunter steht fest „Sprich vor jedem Kauf mit Ian.“, sonst kein Hinweis (siehe „Hinweise“). Freitags und bei großen Ereignissen erneuert. |
-| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite, unter Wissen und in der Glocke. |
+| `wochenthemen` in `inhalt.json` | Thema der Woche: das wichtigste Ereignis, mit Einzelheiten und Erklärung. Erscheint ab seinem Sonntag auf der Startseite (bis sie es gelesen hat), unter Wissen und in der Glocke. |
 | `briefe` in `inhalt.json` | Der Wochenrückblick ist der Brief mit dem Datum vom Sonntag. Er wird am Freitagabend geschrieben und liegt ab Sonntag im Briefkasten. |
 | `rueckblick` in `inhalt.json` | „Was war in den letzten Wochen?“ bei jeder Anlage. Je Eintrag `datum`, `satz`, `fuer` (ids der Anlagen) und `quelle`, neueste zuerst. Die App zeigt je Anlage die fünf neuesten, nichts älter als 60 Tage. Abends kommt höchstens dazu, was in ein paar Wochen noch wichtig ist. |
 | `jahre.json` | Börsenjahre seit 1970. Neues Jahr hinten anhängen. |
@@ -36,7 +36,7 @@ Ganz oben auf der Startseite steht, ob sich das Lesen heute lohnt. `heute.status
 - Steht am selben Tag ein Termin an, zeigt die App ihn von selbst, mindestens als `wissen`, bei `wichtig: true` als `wichtig`.
 - Ist der Stand älter als ein Tag (sonntags zwei), zeigt die App keine Stufe, nur das Datum der Nachrichten.
 - Hat sie die passende Nachricht oder den Termin auf diesem Gerät geöffnet, steht dort „Schon gelesen“. Der Eintrag in der Glocke zählt nicht als gelesen. Neue `id`, neuer `titel` oder neues `datum`: wieder ungelesen.
-- Das Thema der Woche steht ungelesen direkt darunter, gelesen erst unter den Nachrichten. Dort bleibt es bis zur nächsten Ausgabe.
+- Das Thema der Woche steht direkt darunter, bis sie es gelesen hat. Danach steht es nur noch unter „Wissen“, die nächste Ausgabe erscheint wieder auf der Startseite.
 - `heute.titel` wird hier nicht mehr gezeigt, bleibt aber für die Kopie der App erhalten.
 
 ## Glocke
