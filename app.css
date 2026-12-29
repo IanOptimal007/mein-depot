@@ -432,3 +432,11 @@ section.bescheid div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}sectio
 .wochenweg::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 .wochenweg small,.wochenweg b{display:block}.wochenweg small{font-size:1rem;color:var(--grau)}.wochenweg b{font-weight:600}
 .breit .wochenweg:hover b{text-decoration:underline}
+/* Anmerkungen auf den Nachrichtenkarten klein halten: zuerst zählt der Text (Ian, 29.12.2026) */
+.karte .trifft{margin-top:12px;font-size:.8125rem;font-weight:500}
+.karte .wirkung{gap:7px;margin-top:6px;font-size:.8125rem;font-weight:500}
+.karte .wirkung i{width:16px;height:16px}
+.karte .wirkung svg{width:10px;height:10px}
+.karte .wirkung.dauer svg{width:16px;height:16px}
+.karte.news>p{color:var(--ink)}
+.karte.dunkel>p:not(.trifft){color:#fff}
