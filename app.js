@@ -127,6 +127,17 @@ const Leiste = {
   setze() {
     if (Intro.an) return; const f = this.farbe(); if (f === this.jetzt) return; this.jetzt = f;
     document.querySelector('meta[name=theme-color]').content = f; document.documentElement.style.backgroundColor = breit() ? '' : f; document.documentElement.style.setProperty('--leiste', f);
+    this.melde();
+  },
+  /* iOS liest die Farbe nur neu, wenn oben ein festes Element dazukommt oder verschwindet. Eine geänderte Farbe allein merkt es nicht:
+     Nachts geöffnet blieb der Streifen am Mittag fast schwarz. Darum wird das Band bei jeder neuen Farbe ausgetauscht, höchstens alle 200 ms */
+  uhr: 0,
+  melde() { if (!this.uhr && !breit()) this.uhr = setTimeout(() => { this.uhr = 0; this.tausche(); }, 200); },
+  tausche() {
+    const alt = $('uhrband'), neu = alt.cloneNode(), f = this.jetzt || this.oben; neu.style.backgroundColor = f;
+    // Ganz oben und auf Weiß ist der Ton derselbe wie darunter: Dort zwei Bilder lang wirklich gemalt, das erkennt iOS am sichersten
+    neu.classList.toggle('voll-da', !Intro.an && !blatt && (scrollY <= 2 || f === '#ffffff'));
+    alt.replaceWith(neu); requestAnimationFrame(() => requestAnimationFrame(() => neu.classList.remove('voll-da')));
   }
 };
 const band = () => `<div class="band" aria-hidden="true"><img alt="" src="${esc(bild)}"></div>`;
@@ -341,7 +352,7 @@ function oeffneBlatt(art) {
 function blattZu() {
   if (!blatt) return;
   const b = $('blatt'), von = { brief: 'h-post', fakt: 'faktkarte' }[blatt] || 'glocke'; blatt = false; Extra.stopp(); hintergrund(false); $('nav').inert = false;
-  const ende = () => { if (!blatt) { b.hidden = true; b.innerHTML = ''; } };
+  const ende = () => { if (!blatt) { b.hidden = true; b.innerHTML = ''; Leiste.melde(); } };
   if (still.matches) ende(); else b.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' }).onfinish = e => { ende(); e.target.cancel(); };
   $(von)?.focus({ preventScroll: true });
   Wetter.pruefe();
@@ -790,6 +801,8 @@ function auffrischen() {
   Wetter.pruefe();
 }
 document.addEventListener('visibilitychange', auffrischen);
+// Zurück in der App: Farbe hinter der Uhr immer neu melden, auch wenn sie gleich geblieben ist
+for (const [o, e] of [[document, 'visibilitychange'], [window, 'pageshow']]) o.addEventListener(e, () => { if (D && !document.hidden) { Leiste.setze(); Leiste.melde(); } });
 /* War die App lange im Hintergrund, lädt sie sich neu, sobald neue Nachrichten da sind. Nie, während sie gerade liest */
 /* Nach mehr als vier Stunden Pause auch dann, wenn etwas offen ist: Sonst führt die Mitteilung am Morgen in die alten Nachrichten */
 let geladen = Date.now(), verlassen = Date.now();
