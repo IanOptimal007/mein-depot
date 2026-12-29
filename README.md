@@ -101,7 +101,7 @@ Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als a
 
 - `app.js`, `app.css`: Seiten und Gestaltung. Ab 960 Pixel Breite gilt die Klasse `breit` (MacBook).
 - `extra.js`: Wald, Jahre, Tagebuch, Vorlesen
-- `winter.js` Schneefall und Rauch, `schneehaus.js` Schnee zum Anfassen, `leben.js` Fensterlicht, Briefkasten, Fuchs, Sternschnuppe, `himmel.js` Polarlicht, Vögel, Schlitten, `feuerwerk.js` Silvester
+- `winter.js` Schneefall und Rauch, `schneehaus.js` Schnee zum Anfassen, `leben.js` Fensterlicht, Briefkasten, Fuchs, Sternschnuppe, `himmel.js` Polarlicht, Vögel, Schlitten, `feuerwerk.js` Silvester (siehe „Feuerwerk“)
 - `bilder/winter`: Handybilder 1000 x 1450. Die 3D-Quellen liegen im Zweig `werkstatt`. `bilder/winter/weit`: Panorama, 2,55 Handybilder breit. Das Handybild liegt darin deckungsgleich ab 0,8 Breiten von links.
 
 ## Startanimation
@@ -130,7 +130,15 @@ An die Adresse anhängen: `#bild-morgen-ruhig` (morgen, mittag, abend, nacht und
 
 ## Dorf und Arbeiter
 
-Ab dem Tag in `ausbau.ab` (`landschaften.json`, Winter: 1. Januar 2027) zeigt die App die Bilder aus `bilder/winter/dorf`: neue Kirche, schönere Häuser, freie Plätze für später, dazu vier Leute (`arbeiter.js`): Einer hackt Holz, einer nagelt Bretter an den Schuppen, der neben dem Haus entsteht. Ab und zu zieht jemand einen Holzschlitten vorbei, und hinten geht eine Frau mit Korb ins Dorf. Ab 20 Uhr ist Feierabend, dann brennen dort nur Laternen, und die Frau geht mit ihrer Laterne heim. Bewegung, Atem und Späne zeichnet `arbeiter.js`, der Plan (`ausbau.arbeiter`) kommt aus `packen.py` im Zweig `werkstatt`. Mit „Bewegung reduzieren“ stehen alle still. `ausbau.vorn` und `ausbau.lichterbaum` gelten nur für das neue Bild. Die erste, einfachere Fassung mit zwei Arbeitern liegt im Verlauf (Stand c585c44). Vorher ansehen: `#bild-mittag-ruhig-dorf`. Die alten Winterbilder braucht nach dem Stichtag niemand mehr außer `dach/`, `vorn.webp` und dem Übergang bis dahin.
+Ab dem Tag in `ausbau.ab` (`landschaften.json`, Winter: 31. Dezember 2026, von Ian so gewünscht, damit das Dorf beim Feuerwerk da ist) zeigt die App die Bilder aus `bilder/winter/dorf`: neue Kirche, schönere Häuser, freie Plätze für später, dazu vier Leute (`arbeiter.js`): Einer hackt Holz, einer nagelt Bretter an den Schuppen, der neben dem Haus entsteht. Ab und zu zieht jemand einen Holzschlitten vorbei, und hinten geht eine Frau mit Korb ins Dorf. Ab 20 Uhr ist Feierabend, dann brennen dort nur Laternen, und die Frau geht mit ihrer Laterne heim. Bewegung, Atem und Späne zeichnet `arbeiter.js`, der Plan (`ausbau.arbeiter`) kommt aus `packen.py` im Zweig `werkstatt`. Mit „Bewegung reduzieren“ stehen alle still. `ausbau.vorn` und `ausbau.lichterbaum` gelten nur für das neue Bild. Die erste, einfachere Fassung mit zwei Arbeitern liegt im Verlauf (Stand c585c44). Vorher ansehen: `#bild-mittag-ruhig-dorf`. Die alten Winterbilder braucht nach dem Stichtag niemand mehr außer `dach/`, `vorn.webp` und dem Übergang bis dahin.
+
+## Feuerwerk
+
+Läuft an Tagen mit `feuerwerk: true` (`tage.json`), abends und nachts, nur mit den Dorfbildern (`ausbau.feuer` in `landschaften.json`). Drei Leinwände in `index.html`: `feuer-fern` liegt hinter den Bergen, `feuer-nah` hinter Bäumen, Dorf und Haus, `feuer-licht` ist der Widerschein. `feuer/licht.jpg` enthält acht in 3D gerechnete Graubilder (oben Tal, unten Berge, je vier Lichter von links nach rechts). `feuerwerk.js` färbt sie passend zu Ort und Farbe jeder Explosion ein. Sie kommen aus `feuerlicht.py` und `feuerpacken.py` im Zweig `werkstatt` und müssen neu gerechnet werden, wenn sich Dorf oder Berge ändern.
+
+- Neun Sorten stehen in `SORTEN`, was wann kommt und wie lange dazwischen Ruhe ist, in `regie`. In der ersten Stunde des Jahres sind die Pausen kürzer.
+- Hinter der Überschrift ist es zarter, damit sie lesbar bleibt. Kommt ein Gerät nicht nach, sinken Auflösung und Zahl der Funken von selbst.
+- Bei „Bewegung reduzieren“ gibt es kein Feuerwerk. Ansehen: `#tag-silvester`.
 
 ## Regeln
 
