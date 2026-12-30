@@ -1,19 +1,92 @@
 {
-  "stand": "2026-12-29",
-  "standText": "29. Dezember 2026, abends",
+  "stand": "2026-12-30",
+  "standText": "30. Dezember 2026, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Die Börse blieb ruhig.",
+    "ueberschrift": "Das Jahr geht ruhig zu Ende",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 29. Dezember gab es an der Börse nur kleine Bewegungen. Es kam nichts dazu, das du lesen musst.",
+    "text": "Am 30. Dezember gab es an der Börse normale Bewegungen. Eine Nachricht lohnt sich, wenn du Zeit hast.",
     "hinweis": null,
     "status": {
-      "vom": "2026-12-29",
-      "stufe": "ruhig",
-      "ziel": null
+      "vom": "2026-12-30",
+      "stufe": "wissen",
+      "ziel": "n-protokoll"
     }
   },
   "nachrichten": [
+    {
+      "id": "n-protokoll",
+      "datum": "2026-12-30",
+      "titel": "US-Zinsen dürften weiter steigen",
+      "zeile": "Das halten fast alle in der US-Notenbank für wahrscheinlich.",
+      "wirkung": [
+        {
+          "lage": "schlecht",
+          "fuer": [
+            "a-nvidia",
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Höhere Zinsen machen Kredite für Firmen teurer. Das kann Aktien bremsen, vor allem von Technikfirmen, die gerade viel Geld ausgeben."
+        },
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-multi"
+          ],
+          "satz": "Steigen die Zinsen, verlieren ältere Anleihen meist an Wert. Neue Anleihen bringen dafür mehr Zinsen."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "Es kommt darauf an, wie schnell die Preise in den USA steigen. Beschlossen ist noch keine weitere Erhöhung."
+      },
+      "passiert": "Die US-Notenbank hat am 30. Dezember das Protokoll ihrer Sitzung vom 8. und 9. Dezember gezeigt. Das ist eine Mitschrift. Darin steht: Fast alle Mitglieder halten weitere Zinserhöhungen für wahrscheinlich nötig. Der Grund sind die Preise in den USA. Sie steigen immer noch zu schnell.",
+      "kette": [
+        {
+          "was": "Die Preise in den USA steigen stark",
+          "warum": "Die US-Notenbank möchte, dass die Preise nur um etwa 2 Prozent im Jahr steigen. Gerade ist es deutlich mehr."
+        },
+        {
+          "was": "Die Zinsen könnten weiter steigen",
+          "warum": "Mit höheren Zinsen will sie den Anstieg der Preise bremsen. Kredite werden dadurch teurer."
+        },
+        {
+          "was": "Firmen zahlen mehr für Kredite",
+          "warum": "Dann bleibt ihnen weniger Gewinn. Das trifft vor allem Firmen, die gerade viel bauen und kaufen."
+        },
+        {
+          "was": "Deine Aktien-ETFs und Nvidia",
+          "warum": "Weniger Gewinn kann die Kurse bremsen. Viele an der Börse rechnen aber schon mit höheren Zinsen."
+        }
+      ],
+      "dran": null,
+      "fuerDich": "Das betrifft vor allem deine Anlagen mit US-Firmen, also S&P 500, MSCI World und Nvidia. Überraschend kam es nicht. Dein Plan ist auf viele Jahre angelegt, und in so langer Zeit steigen und fallen Zinsen immer wieder. Du musst nichts tun.",
+      "fest": "Der Zins in den USA liegt seit Dezember bei 4 bis 4,25 Prozent. Am 30. Dezember wurde nichts Neues beschlossen. Die nächste Entscheidung fällt am 27. Januar.",
+      "einschaetzung": "Wie viele Schritte kommen, ist offen. Einige wenige Mitglieder halten auch größere Schritte für möglich, falls die Preise zu schnell weiter steigen. Unsicher ist auch, ob billigere Energie den Anstieg der Preise bremst.",
+      "quellen": [
+        {
+          "name": "Stock Analysis, Bericht der US-Notenbank (Englisch)",
+          "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
+        },
+        {
+          "name": "WACH, Bericht der US-Notenbank (Englisch)",
+          "url": "https://wach.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
+        },
+        {
+          "name": "Yahoo Finance, Bericht der US-Notenbank (Englisch)",
+          "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
+        },
+        {
+          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+        },
+        {
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+        }
+      ]
+    },
     {
       "id": "n-chips",
       "datum": "2026-12-27",
@@ -90,17 +163,17 @@
           "satz": "ASML aus den Niederlanden baut Maschinen, mit denen Chips hergestellt werden. Auch dafür soll das Gesetz strengere Regeln bringen."
         }
       ],
-      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 29. Dezember schloss sie 1,2 Prozent tiefer als am Vortag. Für Nvidia ist das eine normale Bewegung. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
+      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 30. Dezember schloss sie 2,5 Prozent tiefer als am Vortag. Für Nvidia ist das eine normale Bewegung. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Das Gesetz soll nach mehreren Berichten ab dem 1. Januar gelten. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
-      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. In seinem Ausblick für das laufende Quartal rechnet Nvidia aber schon ohne Umsatz mit Rechenzentrums-Chips in China. Trump selbst sagt, das Gesetz sei unnötig und schade den Beziehungen zu China. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand.",
+      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. In seinem Ausblick für das laufende Quartal rechnet Nvidia aber schon ohne Umsatz mit Rechenzentrums-Chips in China. Trump selbst sagt, das Gesetz sei unnötig und schade den Beziehungen zu China. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand. Firmen in China bauen außerdem eigene Chips. Eine davon, Moore Threads, hat am 29. Dezember einen neuen Chip für künstliche Intelligenz gezeigt.",
       "quellen": [
         {
-          "name": "CP24 mit AP, Börsenschluss (Englisch)",
-          "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
         },
         {
-          "name": "ARIVA, Börsenschluss New York 29. Dezember",
-          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-ki-und-chip-sorgen-lasten-12253931"
+          "name": "Fortune (Englisch)",
+          "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect"
         },
         {
           "name": "Invezz, Nvidia (Englisch)",
@@ -173,6 +246,65 @@
         {
           "name": "FinanceFeeds zu TSMC",
           "url": "https://financefeeds.com/de/tsmc-aktie-fallt-taiex-chip-exportgesetz/"
+        }
+      ]
+    },
+    {
+      "id": "n-dax",
+      "datum": "2026-12-30",
+      "titel": "Der DAX schließt das Jahr höher ab",
+      "zeile": "Er steht rund 8,5 Prozent höher als am Ende des Jahres 2025.",
+      "wirkung": [
+        {
+          "lage": "gut",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "Der DAX schloss den achten Handelstag in Folge höher. Das ist erfreulich, sagt aber wenig über das neue Jahr."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Der S&P 500 schloss 0,8 Prozent tiefer als am Vortag. Das ist eine normale Bewegung. Auch der MSCI World hängt stark an den USA."
+        }
+      ],
+      "langfristig": {
+        "lage": "nein",
+        "satz": "Das ist ein Rückblick auf das Jahr und auf einzelne Tage. An den Firmen selbst ändert das nichts."
+      },
+      "passiert": "Der DAX schloss am 30. Dezember 0,4 Prozent höher als am Vortag. Es war sein letzter Handelstag im Jahr 2026. Er steht jetzt rund 8,5 Prozent höher als am Ende des Jahres 2025. Der S&P 500 schloss am 30. Dezember 0,8 Prozent tiefer als am Vortag, den dritten Handelstag in Folge tiefer. In den USA ging es um höhere Zinsen und um strengere Regeln für künstliche Intelligenz und Chips.",
+      "kette": null,
+      "dran": null,
+      "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Die 8,5 Prozent meinen den DAX im ganzen Jahr 2026. Du bist erst seit Kurzem dabei, deshalb steht in deinem Depot eine andere Zahl. Du musst nichts tun.",
+      "fest": "In Frankfurt wird erst am 4. Januar wieder gehandelt. In New York ist auch der 31. Dezember ein Handelstag. Am 1. Januar sind beide Börsen zu. Der DAX liegt etwa 1,5 Prozent unter seinem Rekord vom November, der S&P 500 rund 6 Prozent unter seinem Rekord vom 6. Oktober.",
+      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Das muss nichts bedeuten.",
+      "quellen": [
+        {
+          "name": "onvista, DAX",
+          "url": "https://www.onvista.de/news/2026/12-30-dax-beendet-2026-mit-jahresplus-von-8-5-prozent-0-20-26598431"
+        },
+        {
+          "name": "MS Aktuell, DAX",
+          "url": "https://ms-aktuell.de/welt/dax-2026-jahresbilanz-30-12-2026/"
+        },
+        {
+          "name": "aktiencheck, DAX",
+          "url": "https://aktiencheck.de/artikel/dax-jahresschluss-2026-26585-punkte-nach-acht-gewinntagen-traegt-die-rally-2027"
+        },
+        {
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+        },
+        {
+          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+        },
+        {
+          "name": "Plus500, Wochenvorschau (Englisch)",
+          "url": "https://us.plus500.com/en/newsandmarketinsights/28-december-week-ahead-us-chip-export-law-china-fed-minutes"
         }
       ]
     },
@@ -274,155 +406,6 @@
         {
           "name": "MS Aktuell, DAX",
           "url": "https://ms-aktuell.de/welt/dax-weihnachtsrally-28-12-2026/"
-        }
-      ]
-    },
-    {
-      "id": "n-dax",
-      "datum": "2026-12-29",
-      "titel": "DAX etwas höher, S&P 500 fast gleich",
-      "zeile": "Auch der 29. Dezember war ein ruhiger Tag.",
-      "wirkung": [
-        {
-          "lage": "gut",
-          "fuer": [
-            "a-dax"
-          ],
-          "satz": "Der DAX schloss den siebten Handelstag in Folge höher. Das ist erfreulich, sagt aber wenig über die nächsten Monate."
-        },
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-sp500",
-            "a-world"
-          ],
-          "satz": "Der S&P 500 schloss 0,3 Prozent tiefer als am Vortag, das ist wenig. Auch der MSCI World hängt stark an den USA."
-        }
-      ],
-      "langfristig": {
-        "lage": "nein",
-        "satz": "Das waren einzelne Tage mit kleinen Bewegungen. An den Firmen selbst ändert das nichts."
-      },
-      "passiert": "Der DAX schloss am 29. Dezember 0,15 Prozent höher als am Vortag. So hoch stand er zuletzt Mitte November. Der S&P 500 schloss 0,3 Prozent tiefer als am Vortag. In den USA gaben vor allem große Technikfirmen und Chipfirmen nach. Viele denken dort an das Chip-Gesetz, das ab dem 1. Januar gelten soll.",
-      "kette": null,
-      "dran": null,
-      "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Beide Börsen haben sich am 29. Dezember nur wenig bewegt. Du musst nichts tun.",
-      "fest": "In Frankfurt ist der 30. Dezember der letzte Handelstag des Jahres, bis etwa 14 Uhr. In New York wird auch am 31. Dezember gehandelt. Am 1. Januar sind beide Börsen zu. Der S&P 500 liegt noch gut 5 Prozent unter seinem Rekord vom 6. Oktober.",
-      "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Das muss nichts bedeuten.",
-      "quellen": [
-        {
-          "name": "finanzen.net, DAX",
-          "url": "https://www.finanzen.net/nachricht/aktien/aktien-frankfurt-schluss-jahresendrally-auf-sparflamme-16136916"
-        },
-        {
-          "name": "MS Aktuell, DAX",
-          "url": "https://ms-aktuell.de/welt/dax-aktuell-schluss-29-12-2026/"
-        },
-        {
-          "name": "ARIVA, Börsenschluss New York 29. Dezember",
-          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-ki-und-chip-sorgen-lasten-12253931"
-        },
-        {
-          "name": "CP24 mit AP, Börsenschluss (Englisch)",
-          "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
-        },
-        {
-          "name": "Plus500, Wochenvorschau (Englisch)",
-          "url": "https://us.plus500.com/en/newsandmarketinsights/28-december-week-ahead-us-chip-export-law-china-fed-minutes"
-        }
-      ]
-    },
-    {
-      "id": "n-china",
-      "datum": "2026-12-27",
-      "titel": "China wartet noch ab",
-      "zeile": "Es hat den Handel mit den USA geprüft, sagt aber noch nicht, was es tut.",
-      "wirkung": [
-        {
-          "lage": "unklar",
-          "fuer": [
-            "a-world",
-            "a-sp500",
-            "a-dax",
-            "a-multi"
-          ],
-          "satz": "Viele Firmen darin verkaufen in die ganze Welt. Vorerst gibt es keine neuen Zölle aus China. China kann aber später noch handeln."
-        },
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-nvidia"
-          ],
-          "satz": "Für Nvidia zählen vor allem die Regeln für Chips. Die sind vom Handelsfrieden getrennt."
-        },
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-dividende"
-          ],
-          "satz": "Es geht nur um die USA und China. Ruhigerer Handel hilft hier höchstens über Umwege."
-        }
-      ],
-      "langfristig": {
-        "lage": "offen",
-        "satz": "China nennt seine Ergebnisse erst später. Der Handelsfrieden endet im Juli 2027. Eine Lösung auf Dauer gibt es noch nicht."
-      },
-      "passiert": "China hat am 27. Dezember zwei Untersuchungen zum Handel mit den USA beendet. Es ging um die Frage, ob die USA den Handel mit Technik und mit umweltfreundlichen Produkten behindern. Die Ergebnisse will China erst später nennen. Einen Tag und einen Grund dafür nannte es nicht.",
-      "kette": [
-        {
-          "was": "China nennt noch keine Folgen",
-          "warum": "China hat den Handel mit den USA geprüft. Was es daraus macht, will es erst später sagen."
-        },
-        {
-          "was": "Vorerst keine neuen hohen Zölle",
-          "warum": "Der Handelsfrieden gilt bis zum 10. Juli 2027. So lange verzichten beide Länder auf sehr hohe Zölle."
-        },
-        {
-          "was": "Firmen mit Geschäft in beiden Ländern",
-          "warum": "Wer dort kauft oder verkauft, zahlt vorerst nicht mehr als bisher und kann besser planen."
-        },
-        {
-          "was": "Dein MSCI World und dein S&P 500",
-          "warum": "Viele solcher Firmen stecken darin, zum Beispiel Apple und Amazon."
-        },
-        {
-          "was": "Dein DAX",
-          "warum": "Viele deutsche Firmen verkaufen in die USA und nach China. Ein neuer Streit könnte auch sie treffen."
-        }
-      ],
-      "dran": [
-        {
-          "name": "Apple",
-          "satz": "Apple verkauft auch in China und lässt dort Geräte bauen. Neue hohe Zölle könnten die Firma direkt treffen."
-        },
-        {
-          "name": "Tesla",
-          "satz": "Tesla baut und verkauft auch in China Autos. Bleibt der Handel ruhig, kann die Firma besser planen."
-        },
-        {
-          "name": "Amazon",
-          "satz": "Viele Waren bei Amazon kommen aus China. Höhere Zölle könnten sie in den USA teurer machen."
-        }
-      ],
-      "fuerDich": "Für dich ändert sich dadurch erst einmal nichts. Viele Firmen in deinen ETFs verkaufen in die ganze Welt. Für sie ist es gut, wenn der Handel ruhig bleibt.",
-      "fest": "Der Handelsfrieden zwischen den USA und China gilt weiter, bis zum 10. Juli 2027. So lange verzichten beide auf sehr hohe Zölle gegeneinander. Zölle sind Abgaben auf Waren aus anderen Ländern.",
-      "einschaetzung": "Der Streit ist aufgeschoben und nicht gelöst. China hatte im März angekündigt, je nach Ergebnis zu reagieren. Auch das neue Chip-Gesetz der USA könnte den Frieden belasten.",
-      "quellen": [
-        {
-          "name": "onvista, 27. Dezember",
-          "url": "https://www.onvista.de/news/2026/12-27-china-haelt-ergebnisse-zu-us-handelshemmnissen-vorerst-zurueck-0-10-26597286"
-        },
-        {
-          "name": "aktiencheck, China und USA",
-          "url": "https://aktiencheck.de/artikel/china-untersuchungen-us-handelspraxis"
-        },
-        {
-          "name": "Joyn Newstime",
-          "url": "https://newstime.joyn.de/themen/politik/trump-verlaengert-pause-im-handelsstreit-mit-china-um-sechs-monate-236965"
-        },
-        {
-          "name": "Spectrum News (Englisch)",
-          "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/23/us-china-trade-truce-july-2027"
         }
       ]
     }
@@ -765,33 +748,6 @@
   ],
   "termine": [
     {
-      "id": "t-protokoll",
-      "datum": "2026-12-30",
-      "uhrzeit": "20:00 Uhr",
-      "titel": "Bericht der US-Notenbank",
-      "zeile": "Worüber hat sie im Dezember gesprochen?",
-      "heute": "Heute Abend zeigt die US-Notenbank, worüber sie im Dezember gesprochen hat.",
-      "worum": "Die US-Notenbank hat am 9. Dezember die Zinsen erhöht. Jetzt veröffentlicht sie das Protokoll dazu. Das ist eine Mitschrift der Sitzung. Neue Zinsen werden an diesem Tag nicht beschlossen.",
-      "gut": "Es steht nichts Überraschendes darin. Dann bleibt es meist ruhig.",
-      "wenigerGut": "Viele in der Notenbank wollen die Zinsen schnell weiter erhöhen. Das könnte Aktien und Anleihen bremsen.",
-      "betrifft": [
-        "S&P 500",
-        "MSCI World",
-        "Nvidia",
-        "Multi-Asset"
-      ],
-      "quellen": [
-        {
-          "name": "finanzen.at, Wochenvorschau",
-          "url": "https://www.finanzen.at/nachrichten/aktien/wochenvorschau-28-dezember-2026-bis-3-januar-2027-53-kw-1036851983"
-        },
-        {
-          "name": "Regards of Wall Street (Englisch)",
-          "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
-        }
-      ]
-    },
-    {
       "id": "t-chips",
       "datum": "2027-01-01",
       "unbestaetigt": true,
@@ -807,6 +763,10 @@
         "MSCI World"
       ],
       "quellen": [
+        {
+          "name": "Fortune (Englisch)",
+          "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect"
+        },
         {
           "name": "Spectrum News, 28. Dezember (Englisch)",
           "url": "https://spectrumlocalnews.com/nc/triad/politics/2026/12/28/chip-export-controls-to-become-law-without-trump-signature"
@@ -958,7 +918,7 @@
       "titel": "US-Notenbank entscheidet",
       "zeile": "Es geht um die Zinsen in den USA.",
       "heute": "Heute Abend entscheidet die US-Notenbank über die Zinsen.",
-      "worum": "Die US-Notenbank, kurz Fed, trifft sich am 26. und 27. Januar. Ihr Zins liegt bei 4 bis 4,25 Prozent. Viele an der Börse erwarten eine Erhöhung. Entschieden ist nichts.",
+      "worum": "Die US-Notenbank, kurz Fed, trifft sich am 26. und 27. Januar. Ihr Zins liegt bei 4 bis 4,25 Prozent. Viele an der Börse erwarten eine Erhöhung. Auch in der Fed halten fast alle weitere Schritte für wahrscheinlich nötig. Entschieden ist nichts.",
       "gut": "Die Fed macht, was die meisten erwarten, und erklärt es ruhig.",
       "wenigerGut": "Sie erhöht stärker oder kündigt mehr Schritte an als gedacht. Dann können Aktien und Anleihen fallen.",
       "betrifft": [
@@ -975,6 +935,10 @@
         {
           "name": "finanzwissen.de",
           "url": "https://finanzwissen.de/news/fed-zinsentscheid-dezember-2026-zinserhoehung/"
+        },
+        {
+          "name": "Stock Analysis, Bericht der US-Notenbank (Englisch)",
+          "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
         }
       ]
     },
@@ -1109,17 +1073,13 @@
       "titel": "Nvidia",
       "name": "Einzelne Aktie",
       "vielLos": true,
-      "zeile": "Am 29. Dezember 1,2 Prozent tiefer als am Vortag. Sie steht noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
+      "zeile": "Am 30. Dezember 2,5 Prozent tiefer als am Vortag. Sie steht noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
       "achten": "Kommt der große Auftrag von SpaceX wirklich? Das Chip-Gesetz soll ab dem 1. Januar gelten. Wie antwortet China? US-Behörden untersuchen, ob Nvidia Regeln für den Verkauf ins Ausland verletzt hat. Was kommt dabei heraus? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
         {
-          "name": "CP24 mit AP, Börsenschluss (Englisch)",
-          "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
-        },
-        {
-          "name": "ARIVA, Börsenschluss New York 29. Dezember",
-          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-ki-und-chip-sorgen-lasten-12253931"
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
         },
         {
           "name": "Spectrum News, 28. Dezember (Englisch)",
@@ -1168,7 +1128,7 @@
       "titel": "MSCI World",
       "name": "iShares Core MSCI World",
       "imDepot": "ISHSIII-CORE MSCI WLD DLA",
-      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 29. Dezember 0,3 Prozent tiefer als am Vortag.",
+      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 30. Dezember 0,8 Prozent tiefer als am Vortag.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
@@ -1181,8 +1141,8 @@
           "url": "https://live.deutsche-boerse.com/index/msci-world?mic=ARIVA"
         },
         {
-          "name": "CP24 mit AP, Börsenschluss (Englisch)",
-          "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
         }
       ]
     },
@@ -1191,17 +1151,17 @@
       "titel": "S&P 500",
       "name": "iShares Core S&P 500",
       "imDepot": "ISHSVII-CORE S+P500 DLACC",
-      "zeile": "Am 29. Dezember 0,3 Prozent tiefer als am Vortag.",
+      "zeile": "Am 30. Dezember 0,8 Prozent tiefer als am Vortag.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "Er liegt noch gut 5 Prozent unter seinem Rekord vom 6. Oktober. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
+      "achten": "Er liegt noch rund 6 Prozent unter seinem Rekord vom 6. Oktober. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
       "quellen": [
         {
-          "name": "CP24 mit AP, Börsenschluss (Englisch)",
-          "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
         },
         {
-          "name": "ARIVA, Börsenschluss New York 29. Dezember",
-          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-ki-und-chip-sorgen-lasten-12253931"
+          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
         }
       ]
     },
@@ -1210,17 +1170,21 @@
       "titel": "DAX",
       "name": "Xtrackers DAX",
       "imDepot": "XTR.DAX 1C",
-      "zeile": "Am 29. Dezember 0,15 Prozent höher als am Vortag. Das war der siebte Gewinntag in Folge.",
+      "zeile": "Am 30. Dezember 0,4 Prozent höher als am Vortag. Das war der achte Gewinntag in Folge und der letzte Handelstag 2026.",
       "was": "Ein ETF mit den 40 größten deutschen Börsenfirmen. Er sorgt dafür, dass bei dir nicht alles an den USA hängt.",
       "achten": "Viele dieser Firmen verkaufen in die ganze Welt. Deshalb hilft es, dass der Handelsfrieden zwischen den USA und China bis zum 10. Juli 2027 verlängert ist. Würde China weniger seltene Erden liefern, könnte das auch deutsche Fabriken treffen.",
       "quellen": [
         {
-          "name": "finanzen.net, DAX",
-          "url": "https://www.finanzen.net/nachricht/aktien/aktien-frankfurt-schluss-jahresendrally-auf-sparflamme-16136916"
+          "name": "onvista, DAX",
+          "url": "https://www.onvista.de/news/2026/12-30-dax-beendet-2026-mit-jahresplus-von-8-5-prozent-0-20-26598431"
         },
         {
           "name": "MS Aktuell, DAX",
-          "url": "https://ms-aktuell.de/welt/dax-aktuell-schluss-29-12-2026/"
+          "url": "https://ms-aktuell.de/welt/dax-2026-jahresbilanz-30-12-2026/"
+        },
+        {
+          "name": "aktiencheck, DAX",
+          "url": "https://aktiencheck.de/artikel/dax-jahresschluss-2026-26585-punkte-nach-acht-gewinntagen-traegt-die-rally-2027"
         },
         {
           "name": "Joyn Newstime",
@@ -1243,11 +1207,15 @@
       "imDepot": "AMU.MU.AS.PTF U.ETF DIST",
       "zeile": "Keine eigene Nachricht. Höhere Zinsen bremsen eher die Anleihen.",
       "was": "Eine fertige Mischung: vor allem Aktien aus aller Welt, dazu Anleihen und einige Rohstoffe. Eine Anleihe ist Geld, das man einem Staat oder einer Firma leiht. Einmal im Jahr wird die Mischung wieder geradegerückt.",
-      "achten": "Steigen die Zinsen, fallen meist die Kurse der Anleihen. Dafür bringen neue Anleihen später mehr Zinsen.",
+      "achten": "Steigen die Zinsen, fallen meist die Kurse der Anleihen. Dafür bringen neue Anleihen später mehr Zinsen. Die US-Notenbank hält weitere Erhöhungen im Jahr 2027 für wahrscheinlich.",
       "quellen": [
         {
           "name": "Amundi (PDF)",
           "url": "https://www.amundietf.de/pdfDocuments/Amundi_Verm%C3%B6gensaufbau_Multi-Asset_Portfolio_UCITS_ETF_September_2026.pdf"
+        },
+        {
+          "name": "WACH, Bericht der US-Notenbank (Englisch)",
+          "url": "https://wach.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
         }
       ]
     },
@@ -1296,6 +1264,31 @@
   ],
   "rueckblick": [
     {
+      "datum": "2026-12-30",
+      "satz": "Die US-Notenbank hat ihren Zins am 9. Dezember erhöht. Fast alle dort halten weitere Schritte für wahrscheinlich nötig.",
+      "fuer": [
+        "a-world",
+        "a-sp500",
+        "a-nvidia",
+        "a-multi"
+      ],
+      "quelle": {
+        "name": "WACH, Bericht der US-Notenbank (Englisch)",
+        "url": "https://wach.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
+      }
+    },
+    {
+      "datum": "2026-12-30",
+      "satz": "Der DAX stieg acht Handelstage in Folge. Das Jahr 2026 beendete er rund 8,5 Prozent höher als das Jahr 2025.",
+      "fuer": [
+        "a-dax"
+      ],
+      "quelle": {
+        "name": "MS Aktuell, DAX",
+        "url": "https://ms-aktuell.de/welt/dax-2026-jahresbilanz-30-12-2026/"
+      }
+    },
+    {
       "datum": "2026-12-27",
       "satz": "Trump unterschreibt das Chip-Gesetz nicht, stoppt es aber auch nicht. Es soll starke Computerchips von China fernhalten.",
       "fuer": [
@@ -1315,17 +1308,6 @@
       "quelle": {
         "name": "Yahoo Finance (Englisch)",
         "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-reportedly-plans-buy-250-022911923.html"
-      }
-    },
-    {
-      "datum": "2026-12-23",
-      "satz": "Der DAX stieg fünf Tage in Folge, zusammen um rund 6 Prozent. Davor war er deutlich gefallen.",
-      "fuer": [
-        "a-dax"
-      ],
-      "quelle": {
-        "name": "ARIVA",
-        "url": "https://www.ariva.de/news/roundup-aktien-frankfurt-schluss-weihnachtsrally-treibt-dax-12250792"
       }
     },
     {
@@ -1422,19 +1404,6 @@
       "quelle": {
         "name": "Stock-World",
         "url": "https://www.stock-world.de/vaneck-dividend-leaders-etf-ex-tag-heute-zahlung-am-9-dezember/"
-      }
-    },
-    {
-      "datum": "2026-12-09",
-      "satz": "Die US-Notenbank hat ihren Zins leicht erhöht, zum zweiten Mal im Jahr 2026.",
-      "fuer": [
-        "a-world",
-        "a-sp500",
-        "a-multi"
-      ],
-      "quelle": {
-        "name": "Virginia Business (Englisch)",
-        "url": "https://virginiabusiness.com/sp-500-finishes-about-flat-after-fed-raises-rates-flags-more-hikes/"
       }
     },
     {
@@ -1700,6 +1669,11 @@
     }
   ],
   "tagebuch": [
+    {
+      "datum": "2026-12-30",
+      "lage": "ruhig",
+      "satz": "Der DAX schloss 0,4 Prozent höher als am Vortag, der S&P 500 0,8 Prozent tiefer. In den USA ging es um höhere Zinsen."
+    },
     {
       "datum": "2026-12-29",
       "lage": "ruhig",
