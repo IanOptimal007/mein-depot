@@ -46,7 +46,7 @@ Muster ist der Winter in `main`: `bilder/winter/`.
 
 Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in `landschaften.json` vorübergehend `monate` ändern.
 
-## Dorf und Arbeiter (Winter, ab 1. Januar 2027)
+## Dorf und Arbeiter (Winter, ab 31. Dezember 2026)
 
 - `dorf.py`: Haeuser, Kirche, Laternen. `HAEUSER` ist gebaut, `PLAETZE` sind freie Stellen fuer spaeter. Ein neues Haus: Zeile von `PLAETZE` nach `HAEUSER` verschieben. `dorfblick()` in `tal_w.py` haelt den Blick vom Handy aufs Dorf offen.
 - Die Jahreszeiten (`tal_s.py`) laden dieselbe Datei `dorf.py`, der Schnee faellt dort von selbst weg. Der Zaun links faellt weg, dort stehen Schuppen und Hackplatz.
@@ -92,3 +92,11 @@ Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in
 ## Ausschnitt am Handy
 
 `handyschnitt.py` schneidet die Handybilder (`bilder/winter/dorf/handy`) 0,09 Handybreiten weiter links aus den weiten Bildern, damit der Schuppen ganz zu sehen ist. Nach jeder Änderung an Winterbildern, Himmelsmaske oder Feuerwerkslicht laufen lassen, als letzten Schritt.
+## Feuerwerk (seit 29.12.2026)
+
+`feuerlicht.py` rechnet, wie Raketen Tal und Berge beleuchten, `feuerpacken.py` macht daraus `bilder/winter/dorf/feuer/` (`licht.jpg`, `vorn.webp`, breit unter `weit/`). Neu rechnen, wenn sich Dorf, Baeume oder Berge aendern. Vorher muss `berg/h.npy` da sein (`hoehe.py`).
+
+```
+mkdir -p feuer; v/bin/python feuerlicht.py tal .575 20 & v/bin/python feuerlicht.py berge .575 12; wait     # etwa 3 Minuten mit 4 Kernen
+python3 feuerpacken.py /home/claude/mein-depot
+```
