@@ -88,3 +88,7 @@ Ansehen: Adresse mit `#bild-morgen-ruhig` usw. Eine andere Jahreszeit testen: in
 ## Schornstein (seit 28.12.2026)
 
 `schornstein.py` baut ihn aus einzelnen Natursteinen, `tal_w.py` und `tal_s.py` lesen es. Im Frühling, Sommer und Herbst liegt von selbst kein Schnee darauf (im Frühling angesehen). Nur diese Stelle neu rechnen: `v/bin/python tal_w.py 1.15 16 <stimmungen> kamin`, danach `python3 kamin.py /home/claude/mein-depot`. `packen.py` setzt ihn bei neuen Dorfbildern mit ein. Rauch: `rauch` in `landschaften.json`, die Öffnung liegt bei 0,6085 und 0,481. Der Rauch beginnt etwas darunter (0,487), weil er erst beim Aufsteigen sichtbar wird.
+
+## Ausschnitt am Handy
+
+`handyschnitt.py` schneidet die Handybilder (`bilder/winter/dorf/handy`) 0,09 Handybreiten weiter links aus den weiten Bildern, damit der Schuppen ganz zu sehen ist. Nach jeder Änderung an Winterbildern, Himmelsmaske oder Feuerwerkslicht laufen lassen, als letzten Schritt.
