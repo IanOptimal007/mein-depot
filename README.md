@@ -108,6 +108,10 @@ Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als a
 
 Bei jedem Öffnen der Startseite: dunkel, dann gehen im Haus die Lichter an, danach kommt die Tageszeit (`Intro` in `app.js`, rund 4 Sekunden). Kein Text darauf. Antippen überspringt sie. Sie läuft nicht bei „Bewegung reduzieren“, beim Öffnen über Mitteilungen (`#heute` oder eine einzelne Seite) und wenn die App sich mit neuem Stand selbst neu lädt, außer nach mehr als vier Stunden Pause. Die Bedingung steht in `index.html`. `theme-color` und den Hintergrund von `html` am Handy dabei nie dunkel setzen, sonst bleibt am iPhone oben womöglich ein schwarzer Balken. Beide haben schon vor dem ersten Bild die Himmelsfarbe der Tageszeit (Skript in `index.html`), eine feste Farbe dort blitzt beim Start auf. iOS ab 26 liest die Farbe vom obersten festen Element (`#uhrband`) und nur dann neu, wenn eines dazukommt oder verschwindet. Deshalb tauscht `Leiste.melde` das Band bei jeder neuen Farbe aus. Das Band nicht entfernen. Ansehen: `#willkommen`.
 
+## Testseite
+
+`test.html` probiert aus, ob das Bild vom Tal am iPhone bis hinter die Uhr gehen kann (`test.css`, `test.js`, `test-vorab.js`, `test-manifest.json`, `test-icon.png`). Sie benutzt die Dateien und Inhalte der echten App, hat aber eigenen Speicher und keine Mitteilungen. Entscheidet Ian sich dafür oder dagegen, kommen die Dateien weg. Ändert sich der Aufbau von `index.html`, hier mitziehen.
+
 ## Mitteilungen
 
 `post.js` meldet ein Gerät an und gibt die Anmeldung verschlüsselt ab, `sw.js` zeigt die Mitteilung. `werkzeug/melden.py` sammelt die Anmeldungen ein und schickt morgens höchstens eine Mitteilung, wenn es sich lohnt. Die Regeln stehen in `auswahl`.
