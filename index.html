@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mein Tal</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
 /* Farbe hinter der Uhr: von Anfang an der Himmel der jetzigen Tageszeit, sonst blitzt oben kurz Lila auf.
@@ -16,6 +16,8 @@
   document.documentElement.style.setProperty('--himmel', f);
 }
 </script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mein Tal">
 <meta name="application-name" content="Mein Tal">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -23,7 +25,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="schrift/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schrift/inter.css">
-<link rel="stylesheet" href="app.css?v=2612916">
+<link rel="stylesheet" href="app.css?v=2613102">
 <script>
 /* Startanimation bei jedem Öffnen der Startseite, sofort dunkel, damit vorher nichts aufblitzt. Den Rest macht Intro in app.js.
    Mitteilungen öffnen #heute oder eine einzelne Seite, dort läuft sie nicht. Neu geladen zählt #heute als Öffnen, außer die App lädt sich selbst neu */
@@ -35,7 +37,7 @@
 </script>
 </head>
 <body>
-<div id="uhrband" aria-hidden="true"></div>
+<div class="uhrband" aria-hidden="true"></div>
 <div id="app">
   <main id="main">
     <section class="view" id="v-heute" aria-label="Heute">
@@ -107,6 +109,6 @@
 <script src="himmel.js?v=2612001"></script>
 <script src="extra.js?v=2612001"></script>
 <script src="post.js?v=2612001"></script>
-<script src="app.js?v=2612916"></script>
+<script src="app.js?v=2613102"></script>
 </body>
 </html>
