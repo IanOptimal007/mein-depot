@@ -108,6 +108,10 @@ Bei jeder Kursbewegung steht, womit verglichen wird: „0,7 Prozent höher als a
 
 Bei jedem Öffnen der Startseite: dunkel, dann gehen im Haus die Lichter an, danach kommt die Tageszeit (`Intro` in `app.js`, rund 4 Sekunden). Kein Text darauf. Antippen überspringt sie. Sie läuft nicht bei „Bewegung reduzieren“, beim Öffnen über Mitteilungen (`#heute` oder eine einzelne Seite) und wenn die App sich mit neuem Stand selbst neu lädt, außer nach mehr als vier Stunden Pause. Die Bedingung steht in `index.html`. Ansehen: `#willkommen`.
 
+### Ausschnitt am Handy
+
+Mit dem Dorf zeigt das Handy einen Ausschnitt, der 0,09 Handybreiten weiter links beginnt, sonst wäre der Schuppen angeschnitten. Die Bilder dazu liegen in `bilder/winter/dorf/handy`, der Wert steht in `ausbau.handy.schub` (`landschaften.json`). Leute, Rauch, Dach, Tippflächen, Feuerwerk und Startanimation rücken um denselben Wert mit (`schub` in den Skripten, `--schub` im CSS). Ändern sich die Winterbilder, `handyschnitt.py` im Zweig `werkstatt` laufen lassen. Zurück zum alten Ausschnitt: `handy` in `landschaften.json` herausnehmen.
+
 ## Hinter der Uhr am iPhone
 
 Der Streifen hinter Uhr und Akku zeigt immer den Himmel der Tageszeit, auch beim Scrollen und während der Startanimation. iOS ab 26 beachtet `theme-color` nicht. Es nimmt die Farbe von einem festen, deckenden Element am oberen Rand (`.uhrband`) und liest sie nur beim Laden neu, oder wenn dort eins dazukommt oder verschwindet. Darum:
