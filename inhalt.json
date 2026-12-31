@@ -1,89 +1,119 @@
 {
-  "stand": "2026-12-30",
-  "standText": "30. Dezember 2026, abends",
+  "stand": "2026-12-31",
+  "standText": "31. Dezember 2026, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Das Jahr geht ruhig zu Ende",
+    "ueberschrift": "Die Börsen machen Pause",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 30. Dezember gab es an der Börse normale Bewegungen. Eine Nachricht lohnt sich, wenn du Zeit hast.",
+    "text": "Am 1. Januar sind die Börsen zu, die Kurse stehen also still. Eine Nachricht lohnt sich, wenn du Zeit hast.",
     "hinweis": null,
     "status": {
-      "vom": "2026-12-30",
+      "vom": "2026-12-31",
       "stufe": "wissen",
-      "ziel": "n-protokoll"
+      "ziel": "n-iran"
     }
   },
   "nachrichten": [
     {
-      "id": "n-protokoll",
-      "datum": "2026-12-30",
-      "titel": "US-Zinsen dürften weiter steigen",
-      "zeile": "Das halten fast alle in der US-Notenbank für wahrscheinlich.",
+      "id": "n-iran",
+      "datum": "2026-12-31",
+      "titel": "Sorge um den Iran macht Öl teurer",
+      "zeile": "Die Kurse in den USA gaben am letzten Handelstag etwas nach.",
       "wirkung": [
         {
           "lage": "schlecht",
           "fuer": [
-            "a-nvidia",
             "a-sp500",
             "a-world"
           ],
-          "satz": "Höhere Zinsen machen Kredite für Firmen teurer. Das kann Aktien bremsen, vor allem von Technikfirmen, die gerade viel Geld ausgeben."
+          "satz": "Teures Öl kostet viele Firmen Geld, zum Beispiel Fluglinien. Außerdem steigen dann oft die Preise, und die Zinsen bleiben eher hoch."
+        },
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-dividende"
+          ],
+          "satz": "Hier stecken viele Energiefirmen drin. Sie können an teurem Öl mehr verdienen. Andere Firmen darin zahlen dafür mehr für Energie."
         },
         {
           "lage": "gemischt",
           "fuer": [
             "a-multi"
           ],
-          "satz": "Steigen die Zinsen, verlieren ältere Anleihen meist an Wert. Neue Anleihen bringen dafür mehr Zinsen."
+          "satz": "Aktien und ältere Anleihen haben es bei teurem Öl eher schwer. Der kleine Teil mit Rohstoffen kann davon etwas haben."
+        },
+        {
+          "lage": "unklar",
+          "fuer": [
+            "a-dax"
+          ],
+          "satz": "Frankfurt hatte am 31. Dezember zu. Wie der DAX darauf antwortet, zeigt sich erst am 4. Januar."
         }
       ],
       "langfristig": {
         "lage": "offen",
-        "satz": "Es kommt darauf an, wie schnell die Preise in den USA steigen. Beschlossen ist noch keine weitere Erhöhung."
+        "satz": "Bisher prüft Trump die Angriffe nur. Bleibt es ruhig, kann der Ölpreis auch wieder sinken. Wird der Krieg größer, könnte Energie länger teuer bleiben."
       },
-      "passiert": "Die US-Notenbank hat am 30. Dezember das Protokoll ihrer Sitzung vom 8. und 9. Dezember gezeigt. Das ist eine Mitschrift. Darin steht: Fast alle Mitglieder halten weitere Zinserhöhungen für wahrscheinlich nötig. Der Grund sind die Preise in den USA. Sie steigen immer noch zu schnell.",
+      "passiert": "Laut New York Times überlegt Trump, den Iran wieder stärker anzugreifen. Öl der Sorte Brent kostete deshalb am 31. Dezember rund 90 Dollar je Fass, etwa 7 Prozent mehr als am Vortag. Der S&P 500 schloss 0,9 Prozent tiefer als am Vortag. Auch die Zinsen für Geld, das man dem amerikanischen Staat leiht, stiegen.",
       "kette": [
         {
-          "was": "Die Preise in den USA steigen stark",
-          "warum": "Die US-Notenbank möchte, dass die Preise nur um etwa 2 Prozent im Jahr steigen. Gerade ist es deutlich mehr."
+          "was": "Trump prüft neue Angriffe auf den Iran",
+          "warum": "Seit Ende Februar gibt es dort Krieg. Zuletzt galt eine brüchige Waffenruhe."
         },
         {
-          "was": "Die Zinsen könnten weiter steigen",
-          "warum": "Mit höheren Zinsen will sie den Anstieg der Preise bremsen. Kredite werden dadurch teurer."
+          "was": "Öl wird teurer",
+          "warum": "Am Iran liegt die Meerenge von Hormus. Durch sie fährt normalerweise etwa ein Fünftel des Öls der Welt."
         },
         {
-          "was": "Firmen zahlen mehr für Kredite",
-          "warum": "Dann bleibt ihnen weniger Gewinn. Das trifft vor allem Firmen, die gerade viel bauen und kaufen."
+          "was": "Firmen und Kunden zahlen mehr",
+          "warum": "Teures Öl macht Fliegen, Transport und vieles andere teurer. Dann könnten auch die Zinsen weiter steigen."
         },
         {
-          "was": "Deine Aktien-ETFs und Nvidia",
-          "warum": "Weniger Gewinn kann die Kurse bremsen. Viele an der Börse rechnen aber schon mit höheren Zinsen."
+          "was": "Deine Aktien-ETFs geben etwas nach",
+          "warum": "Höhere Kosten können die Gewinne drücken. In deinen ETFs stecken aber Firmen aus vielen Branchen, nicht alle trifft es."
         }
       ],
-      "dran": null,
-      "fuerDich": "Das betrifft vor allem deine Anlagen mit US-Firmen, also S&P 500, MSCI World und Nvidia. Überraschend kam es nicht. Dein Plan ist auf viele Jahre angelegt, und in so langer Zeit steigen und fallen Zinsen immer wieder. Du musst nichts tun.",
-      "fest": "Der Zins in den USA liegt seit Dezember bei 4 bis 4,25 Prozent. Am 30. Dezember wurde nichts Neues beschlossen. Die nächste Entscheidung fällt am 27. Januar.",
-      "einschaetzung": "Wie viele Schritte kommen, ist offen. Einige wenige Mitglieder halten auch größere Schritte für möglich, falls die Preise zu schnell weiter steigen. Unsicher ist auch, ob billigere Energie den Anstieg der Preise bremst.",
+      "dran": [
+        {
+          "name": "Delta",
+          "satz": "Eine große Fluglinie aus den USA. Kerosin wird aus Öl gemacht. Die Aktie schloss am 31. Dezember 3,3 Prozent tiefer als am Vortag."
+        },
+        {
+          "name": "Carnival",
+          "satz": "Die Firma bietet Kreuzfahrten an, und Schiffe brauchen viel Treibstoff. Die Aktie schloss am 31. Dezember 4 Prozent tiefer als am Vortag."
+        }
+      ],
+      "fuerDich": "0,9 Prozent an einem Tag sind für den S&P 500 eine normale Bewegung. Im Alltag könntest du teures Öl beim Tanken und Heizen merken. Dein Plan ist auf viele Jahre angelegt. Du musst nichts tun.",
+      "fest": "Nach Angaben von Trump war am 31. Dezember noch nichts entschieden. Der Iran sagt, er sei auf einen Krieg vorbereitet. Am 1. Januar sind die Börsen in Frankfurt und New York zu. Am 4. Januar wird wieder gehandelt.",
+      "einschaetzung": "Ob es neue Angriffe gibt, weiß niemand. Der Iran meldet auch brennende Tanker bei Hormus. Unabhängig bestätigt war das am 31. Dezember nicht. Katar und Oman versuchen zu vermitteln. Am 4. Januar können die Kurse stärker schwanken, in beide Richtungen.",
       "quellen": [
         {
-          "name": "Stock Analysis, Bericht der US-Notenbank (Englisch)",
-          "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
+          "name": "Global Oil Shock, Ölpreis 31. Dezember (Englisch)",
+          "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/"
         },
         {
-          "name": "WACH, Bericht der US-Notenbank (Englisch)",
-          "url": "https://wach.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
+          "name": "MS Aktuell, Ölpreis 31. Dezember",
+          "url": "https://ms-aktuell.de/welt/oelpreis-silvester-iran-31-12-2026/"
         },
         {
-          "name": "Yahoo Finance, Bericht der US-Notenbank (Englisch)",
-          "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
+          "name": "MS Aktuell, Tanker bei Hormus",
+          "url": "https://ms-aktuell.de/welt/iran-tankerbraende-hormus-31-12-2026/"
         },
         {
-          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
         },
         {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+          "name": "ARIVA, Börsenschluss New York 31. Dezember",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-verluste-am-letzten-12255321"
+        },
+        {
+          "name": "The Motley Fool, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+        },
+        {
+          "name": "Yahoo Finance, Börse am 31. Dezember (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
         }
       ]
     },
@@ -91,7 +121,7 @@
       "id": "n-chips",
       "datum": "2026-12-27",
       "titel": "Das Chip-Gesetz kommt ohne Trumps Unterschrift",
-      "zeile": "Er stoppt es nicht. China droht mit einer Antwort.",
+      "zeile": "Es soll ab dem 1. Januar gelten. China droht mit einer Antwort.",
       "wirkung": [
         {
           "lage": "schlecht",
@@ -126,7 +156,7 @@
         "lage": "ja",
         "satz": "Ein Gesetz wirkt über Jahre, nicht nur ein paar Tage. Für Chipfirmen könnte China als Kunde kleiner werden. In Kraft ist es noch nicht, aber Trump hält es nicht auf."
       },
-      "passiert": "Trump hat am 27. Dezember gesagt, dass er das neue Chip-Gesetz doch nicht unterschreibt. Er stoppt es aber auch nicht. Dann gilt es auch ohne seine Unterschrift. Noch am 24. Dezember wollte er unterschreiben. Das Gesetz soll leistungsstarke Computerchips von China fernhalten. Das chinesische Außenministerium drohte am 24. Dezember mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
+      "passiert": "Trump hat am 27. Dezember gesagt, dass er das neue Chip-Gesetz nicht unterschreibt. Er stoppt es aber auch nicht. Deshalb wird es nach Angaben von CBS News am 1. Januar trotzdem Gesetz. Es soll die stärksten Computerchips von China fernhalten. Das chinesische Außenministerium drohte am 24. Dezember mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
       "kette": [
         {
           "was": "Das Chip-Gesetz",
@@ -163,13 +193,25 @@
           "satz": "ASML aus den Niederlanden baut Maschinen, mit denen Chips hergestellt werden. Auch dafür soll das Gesetz strengere Regeln bringen."
         }
       ],
-      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 30. Dezember schloss sie 2,5 Prozent tiefer als am Vortag. Für Nvidia ist das eine normale Bewegung. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
-      "fest": "Das Gesetz soll nach mehreren Berichten ab dem 1. Januar gelten. Laut einem Fachbericht gelten erste Regeln sofort, wenn das Gesetz in Kraft ist. Andere folgen erst nach Monaten.",
-      "einschaetzung": "Nvidia könnte dadurch weniger nach China verkaufen. In seinem Ausblick für das laufende Quartal rechnet Nvidia aber schon ohne Umsatz mit Rechenzentrums-Chips in China. Trump selbst sagt, das Gesetz sei unnötig und schade den Beziehungen zu China. Laut einem Bericht vom 23. Dezember überlegt China, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Ob es so kommt, weiß niemand. Firmen in China bauen außerdem eigene Chips. Eine davon, Moore Threads, hat am 29. Dezember einen neuen Chip für künstliche Intelligenz gezeigt.",
+      "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 31. Dezember schloss sie 1,3 Prozent tiefer als am Vortag. Für Nvidia ist das eine normale Bewegung. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
+      "fest": "Laut einem Fachbericht gelten erste Regeln sofort: Für die stärksten Chips gibt es keine Erlaubnis mehr, und Strafen werden höher. Andere Regeln folgen erst in den Monaten danach. Etwas schwächere Chips wie der H200 von Nvidia dürfen laut CBS News weiter verkauft werden.",
+      "einschaetzung": "CBS News schreibt, dass das Gesetz die Gewinne von Nvidia wohl kaum trifft. Denn Nvidia rechnet in diesem Quartal schon ohne Umsatz mit Rechenzentren in China. Unsicher ist, was China macht. Laut einem Bericht vom 23. Dezember überlegt das Land, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Dazu kommt neuer Streit: Trump hat am 30. Dezember auch ein Gesetz gegen Autos aus China unterschrieben. China hat das am 31. Dezember scharf kritisiert.",
       "quellen": [
         {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+          "name": "CBS News, 30. Dezember (Englisch)",
+          "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+        },
+        {
+          "name": "FinanceFeeds, 31. Dezember (Englisch)",
+          "url": "https://financefeeds.com/nvidia-stock-chip-export-law-what-changes-friday/"
+        },
+        {
+          "name": "PBS, Verbot chinesischer Autos (Englisch)",
+          "url": "https://pbs.org/newshour/politics/trump-signs-bill-banning-chinese-autos-from-u-s-for-at-least-15-years-handing-a-win-to-u-s-automakers"
+        },
+        {
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
         },
         {
           "name": "Fortune (Englisch)",
@@ -250,6 +292,156 @@
       ]
     },
     {
+      "id": "n-protokoll",
+      "datum": "2026-12-30",
+      "titel": "US-Zinsen dürften weiter steigen",
+      "zeile": "Das halten fast alle in der US-Notenbank für wahrscheinlich.",
+      "wirkung": [
+        {
+          "lage": "schlecht",
+          "fuer": [
+            "a-nvidia",
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Höhere Zinsen machen Kredite für Firmen teurer. Das kann Aktien bremsen, vor allem von Technikfirmen, die gerade viel Geld ausgeben."
+        },
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-multi"
+          ],
+          "satz": "Steigen die Zinsen, verlieren ältere Anleihen meist an Wert. Neue Anleihen bringen dafür mehr Zinsen."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "Es kommt darauf an, wie schnell die Preise in den USA steigen. Beschlossen ist noch keine weitere Erhöhung."
+      },
+      "passiert": "Die US-Notenbank hat am 30. Dezember das Protokoll ihrer Sitzung vom 8. und 9. Dezember gezeigt. Das ist eine Mitschrift. Darin steht: Fast alle Mitglieder halten weitere Zinserhöhungen für wahrscheinlich nötig. Der Grund sind die Preise in den USA. Sie steigen immer noch zu schnell.",
+      "kette": [
+        {
+          "was": "Die Preise in den USA steigen stark",
+          "warum": "Die US-Notenbank möchte, dass die Preise nur um etwa 2 Prozent im Jahr steigen. Gerade ist es deutlich mehr."
+        },
+        {
+          "was": "Die Zinsen könnten weiter steigen",
+          "warum": "Mit höheren Zinsen will sie den Anstieg der Preise bremsen. Kredite werden dadurch teurer."
+        },
+        {
+          "was": "Firmen zahlen mehr für Kredite",
+          "warum": "Dann bleibt ihnen weniger Gewinn. Das trifft vor allem Firmen, die gerade viel bauen und kaufen."
+        },
+        {
+          "was": "Deine Aktien-ETFs und Nvidia",
+          "warum": "Weniger Gewinn kann die Kurse bremsen. Viele an der Börse rechnen aber schon mit höheren Zinsen."
+        }
+      ],
+      "dran": null,
+      "fuerDich": "Das betrifft vor allem deine Anlagen mit US-Firmen, also S&P 500, MSCI World und Nvidia. Überraschend kam es nicht. Dein Plan ist auf viele Jahre angelegt, und in so langer Zeit steigen und fallen Zinsen immer wieder. Du musst nichts tun.",
+      "fest": "Der Zins in den USA liegt seit Dezember bei 4 bis 4,25 Prozent. Am 30. Dezember wurde nichts Neues beschlossen. Die nächste Entscheidung fällt am 27. Januar.",
+      "einschaetzung": "Wie viele Schritte kommen, ist offen. Einige wenige Mitglieder halten auch größere Schritte für möglich, falls die Preise zu schnell weiter steigen. Unsicher ist auch, ob billigere Energie den Anstieg der Preise bremst.",
+      "quellen": [
+        {
+          "name": "Stock Analysis, Bericht der US-Notenbank (Englisch)",
+          "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
+        },
+        {
+          "name": "WACH, Bericht der US-Notenbank (Englisch)",
+          "url": "https://wach.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
+        },
+        {
+          "name": "Yahoo Finance, Bericht der US-Notenbank (Englisch)",
+          "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
+        },
+        {
+          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+        },
+        {
+          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
+          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+        }
+      ]
+    },
+    {
+      "id": "n-kupfer",
+      "datum": "2026-12-30",
+      "titel": "Die USA verlangen einen Zoll auf Kupfer",
+      "zeile": "15 Prozent ab dem 1. Januar 2027, 30 Prozent ab 2028.",
+      "wirkung": [
+        {
+          "lage": "gemischt",
+          "fuer": [
+            "a-sp500",
+            "a-world"
+          ],
+          "satz": "Firmen, die Kupfer brauchen, zahlen in den USA wohl mehr. Firmen, die dort Kupfer abbauen, können dagegen mehr verdienen."
+        },
+        {
+          "lage": "klein",
+          "fuer": [
+            "a-nvidia"
+          ],
+          "satz": "Nvidia verkauft Chips, kein Kupfer. In Rechenzentren stecken aber viele Kabel. Der Bau könnte für die Kunden von Nvidia etwas teurer werden."
+        }
+      ],
+      "langfristig": {
+        "lage": "offen",
+        "satz": "Der Zoll soll 2028 sogar steigen. Ob einzelne Länder Ausnahmen bekommen und wie viel davon bei den Preisen ankommt, ist offen."
+      },
+      "passiert": "Trump hat am Abend des 30. Dezember einen Zoll auf reines Kupfer angeordnet. Ein Zoll ist eine Abgabe auf Waren aus anderen Ländern. Er beträgt 15 Prozent ab dem 1. Januar 2027 und 30 Prozent ab dem 1. Januar 2028. Die USA wollen weniger vom Ausland abhängen und mehr Kupfer selbst herstellen.",
+      "kette": [
+        {
+          "was": "Die USA verlangen einen Zoll auf Kupfer",
+          "warum": "Wer Kupfer in die USA bringt, muss dafür eine Abgabe zahlen. Fast die Hälfte kommt aus Chile."
+        },
+        {
+          "was": "Kupfer wird in den USA teurer",
+          "warum": "Am 31. Dezember lag der Preis dort zeitweise rund 10 Prozent höher als am Vortag."
+        },
+        {
+          "was": "Manche Firmen zahlen mehr",
+          "warum": "Kupfer steckt in Kabeln, Autos und elektrischen Geräten. Die Hersteller könnten ihre Preise erhöhen."
+        },
+        {
+          "was": "In deinen ETFs gleicht sich vieles aus",
+          "warum": "Dort stecken Firmen, die Kupfer brauchen, und Firmen, die es verkaufen."
+        }
+      ],
+      "dran": [
+        {
+          "name": "Freeport-McMoRan",
+          "satz": "Die Firma baut Kupfer ab, auch in den USA. Die Aktie schloss am 31. Dezember rund 12,5 Prozent höher als am Vortag."
+        }
+      ],
+      "fuerDich": "Du hast kein Kupfer gekauft. In deinen ETFs sind nur einzelne Firmen direkt betroffen. Merken könntest du es eher, wenn Geräte mit viel Kupfer teurer werden. Du musst nichts tun.",
+      "fest": "Der Zoll gilt für reines Kupfer, das in die USA kommt. Kupfer, das noch im Gestein steckt, ist laut einem Bericht ausgenommen.",
+      "einschaetzung": "Ein Zoll von 15 Prozent heißt nicht, dass Kupfer um 15 Prozent teurer wird. Das sagt eine Fachfrau der Bank ING. In den USA liegen noch große Vorräte. Ein Fachmann erwartet, dass Chile und andere Länder um Ausnahmen bitten.",
+      "quellen": [
+        {
+          "name": "Yahoo Finance, Zoll auf Kupfer (Englisch)",
+          "url": "https://finance.yahoo.com/economy/policy/articles/trump-signs-proclamation-imposing-15-025544416.html"
+        },
+        {
+          "name": "StockTitan, 31. Dezember (Englisch)",
+          "url": "https://stocktitan.net/articles/stock-market-today-live-december-31-2026"
+        },
+        {
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+        },
+        {
+          "name": "ARIVA, Börsenschluss New York 31. Dezember",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-verluste-am-letzten-12255321"
+        },
+        {
+          "name": "The Motley Fool, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+        }
+      ]
+    },
+    {
       "id": "n-dax",
       "datum": "2026-12-30",
       "titel": "Der DAX schließt das Jahr höher ab",
@@ -263,25 +455,37 @@
           "satz": "Der DAX schloss den achten Handelstag in Folge höher. Das ist erfreulich, sagt aber wenig über das neue Jahr."
         },
         {
-          "lage": "klein",
+          "lage": "gut",
           "fuer": [
             "a-sp500",
             "a-world"
           ],
-          "satz": "Der S&P 500 schloss 0,8 Prozent tiefer als am Vortag. Das ist eine normale Bewegung. Auch der MSCI World hängt stark an den USA."
+          "satz": "Der S&P 500 beendete das Jahr 2026 rund 6 Prozent höher als das Jahr 2025. Auch der MSCI World hängt stark an den USA."
         }
       ],
       "langfristig": {
         "lage": "nein",
-        "satz": "Das ist ein Rückblick auf das Jahr und auf einzelne Tage. An den Firmen selbst ändert das nichts."
+        "satz": "Das ist ein Rückblick auf das Jahr. An den Firmen selbst ändert das nichts, und über das neue Jahr sagt es wenig."
       },
-      "passiert": "Der DAX schloss am 30. Dezember 0,4 Prozent höher als am Vortag. Es war sein letzter Handelstag im Jahr 2026. Er steht jetzt rund 8,5 Prozent höher als am Ende des Jahres 2025. Der S&P 500 schloss am 30. Dezember 0,8 Prozent tiefer als am Vortag, den dritten Handelstag in Folge tiefer. In den USA ging es um höhere Zinsen und um strengere Regeln für künstliche Intelligenz und Chips.",
+      "passiert": "Der DAX schloss am 30. Dezember 0,4 Prozent höher als am Vortag. Es war sein letzter Handelstag im Jahr 2026. Er steht jetzt rund 8,5 Prozent höher als am Ende des Jahres 2025. In New York endete das Jahr einen Tag später. Der S&P 500 steht rund 6 Prozent höher als am Ende des Jahres 2025. Das war sein schwächstes Jahr seit 2022. Nvidia steht rund 28 Prozent tiefer als am Ende des Jahres 2025.",
       "kette": null,
       "dran": null,
-      "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Die 8,5 Prozent meinen den DAX im ganzen Jahr 2026. Du bist erst seit Kurzem dabei, deshalb steht in deinem Depot eine andere Zahl. Du musst nichts tun.",
-      "fest": "In Frankfurt wird erst am 4. Januar wieder gehandelt. In New York ist auch der 31. Dezember ein Handelstag. Am 1. Januar sind beide Börsen zu. Der DAX liegt etwa 1,5 Prozent unter seinem Rekord vom November, der S&P 500 rund 6 Prozent unter seinem Rekord vom 6. Oktober.",
+      "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Die Zahlen meinen das ganze Jahr 2026. Du bist erst seit Kurzem dabei, deshalb steht in deinem Depot eine andere Zahl. Du musst nichts tun.",
+      "fest": "Am 1. Januar sind beide Börsen zu. In Frankfurt und New York wird am 4. Januar wieder gehandelt. Der DAX liegt etwa 1,5 Prozent unter seinem Rekord vom November, der S&P 500 mehr als 6 Prozent unter seinem Rekord vom 6. Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Das muss nichts bedeuten.",
       "quellen": [
+        {
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+        },
+        {
+          "name": "Investing.com, Nvidia 2026 (Englisch)",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-closes-2026-down-28-erases-13-trillion-in-value-5109100"
+        },
+        {
+          "name": "The Motley Fool, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+        },
         {
           "name": "onvista, DAX",
           "url": "https://www.onvista.de/news/2026/12-30-dax-beendet-2026-mit-jahresplus-von-8-5-prozent-0-20-26598431"
@@ -295,10 +499,6 @@
           "url": "https://aktiencheck.de/artikel/dax-jahresschluss-2026-26585-punkte-nach-acht-gewinntagen-traegt-die-rally-2027"
         },
         {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
-        },
-        {
           "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
           "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
         },
@@ -307,110 +507,38 @@
           "url": "https://us.plus500.com/en/newsandmarketinsights/28-december-week-ahead-us-chip-export-law-china-fed-minutes"
         }
       ]
-    },
-    {
-      "id": "n-kuba",
-      "datum": "2026-12-28",
-      "titel": "Die USA haben ein Ziel in Kuba angegriffen",
-      "zeile": "Die Kurse haben sich dadurch kaum bewegt.",
-      "wirkung": [
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-sp500",
-            "a-world"
-          ],
-          "satz": "Kuba ist für die großen Firmen darin kaum ein Markt. Der S&P 500 schloss am 28. Dezember nur 0,2 Prozent tiefer als am Handelstag davor."
-        },
-        {
-          "lage": "klein",
-          "fuer": [
-            "a-dax"
-          ],
-          "satz": "Der DAX gab nach der Meldung nur kurz nach. Am Ende schloss er sogar etwas höher als am Handelstag davor."
-        }
-      ],
-      "langfristig": {
-        "lage": "offen",
-        "satz": "Bleibt es bei diesem einen Angriff, dürften deine Anlagen wenig davon merken. Wie es zwischen den USA und Kuba weitergeht, ist offen."
-      },
-      "passiert": "Die USA haben am frühen Morgen des 28. Dezember eine Werft im Hafen von Havanna bombardiert. Das ist die Hauptstadt von Kuba. Trump sagt, dort seien Drohnen und Raketen gewesen, die die USA bedrohen. Kubas Präsident weist das zurück. Nach seinen Angaben wurde ein Mensch verletzt. Kuba hat danach die offiziellen Beziehungen zu den USA abgebrochen. China und viele andere Länder haben den Angriff kritisiert.",
-      "kette": [
-        {
-          "was": "Die USA greifen ein Ziel in Kuba an",
-          "warum": "Trump spricht von einer Bedrohung durch Drohnen und Raketen. Kuba bestreitet das."
-        },
-        {
-          "was": "An der Börse werden manche vorsichtig",
-          "warum": "Niemand weiß, ob der Streit größer wird. Solche Unsicherheit drückt oft kurz auf die Kurse."
-        },
-        {
-          "was": "Einzelne Firmen spüren es direkt",
-          "warum": "Zum Beispiel Reedereien mit Kreuzfahrten in der Karibik. Ihre Aktien fielen stärker als der Rest."
-        },
-        {
-          "was": "Deine ETFs merken wenig",
-          "warum": "Darin stecken sehr viele Firmen aus vielen Branchen. Mit Kuba haben die meisten kaum zu tun."
-        }
-      ],
-      "dran": [
-        {
-          "name": "Royal Caribbean",
-          "satz": "Die Firma bietet Kreuzfahrten an, auch in der Karibik. Aktien solcher Firmen standen am 28. Dezember bis zu rund 3 Prozent tiefer als am Handelstag davor."
-        },
-        {
-          "name": "Rheinmetall",
-          "satz": "Rheinmetall baut Waffen und steckt in deinem DAX-ETF. Die Aktie schloss am 28. Dezember 3,2 Prozent höher als am Handelstag davor."
-        }
-      ],
-      "fuerDich": "So eine Nachricht klingt beunruhigend. An deinen Anlagen war davon am 28. und 29. Dezember kaum etwas zu merken. Du musst nichts tun.",
-      "fest": "Trump sagte am 28. Dezember, dass vorerst keine weiteren Angriffe geplant sind. Er nannte den Angriff aber auch eine erste Phase. Schlägt Kuba zurück, wollen die USA antworten. Kubas Präsident will laut einem Bericht vom 29. Dezember nicht zurückschlagen. Trump hat Gespräche angekündigt. Kubas Außenminister sagt, es gebe keinen Kontakt.",
-      "einschaetzung": "Ob die Gespräche zustande kommen, ist offen. Kubas Präsident will laut Al Jazeera nicht unter Zwang verhandeln. Wird der Streit größer, könnten die Kurse stärker schwanken. Zwischen den Feiertagen wird außerdem wenig gehandelt.",
-      "quellen": [
-        {
-          "name": "t-online",
-          "url": "https://www.t-online.de/nachrichten/ausland/internationale-politik/id_101595292/kuba-trump-kuendigt-gespraeche-an-und-droht-mit-weiteren-angriffen.html"
-        },
-        {
-          "name": "Seoul Economic Daily (Englisch)",
-          "url": "https://en.sedaily.com/world/2026/12/29/trump-calls-cuba-strikes-phase-one-cuba-vows-to-defend"
-        },
-        {
-          "name": "Yahoo News (Englisch)",
-          "url": "https://www.yahoo.com/news/politics/articles/donald-trump-calls-cuba-operation-081811749.html"
-        },
-        {
-          "name": "watson, Liveticker",
-          "url": "https://www.watson.ch/international/liveticker/877330465-us-angriff-auf-kuba-alle-news-im-liveticker"
-        },
-        {
-          "name": "Tagesspiegel",
-          "url": "https://www.tagesspiegel.de/internationales/liveblog/trump-spricht-von-32-bomben-auf-kuba-havanna-weist-us-begrundung-fur-angriff-zuruck-und-will-eskalation-vermeiden-16456344.html"
-        },
-        {
-          "name": "Al Jazeera (Englisch)",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba"
-        },
-        {
-          "name": "Yahoo Finance (Englisch)",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
-        },
-        {
-          "name": "The Company Chronicle (Englisch)",
-          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
-        },
-        {
-          "name": "ad-hoc-news, DAX",
-          "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-schliesst-am-montag-0-57-prozent-hoeher-bei-26-454-58-punkten/70706903"
-        },
-        {
-          "name": "MS Aktuell, DAX",
-          "url": "https://ms-aktuell.de/welt/dax-weihnachtsrally-28-12-2026/"
-        }
-      ]
     }
   ],
   "beobachtet": [
+    {
+      "id": "n-oel",
+      "thema": "b-oel",
+      "datum": "2026-12-31",
+      "titel": "Öl wurde deutlich teurer",
+      "zeile": "Am 31. Dezember kostete es etwa 7 Prozent mehr als am Vortag.",
+      "passiert": "Ein Fass Öl der Sorte Brent kostete am 31. Dezember rund 90 Dollar, etwa 7 Prozent mehr als am Vortag. Laut New York Times überlegt Trump, den Iran wieder stärker anzugreifen. Der Preis liegt damit rund 48 Prozent höher als am Ende des Jahres 2025. An Heiligabend war Öl aber etwa genauso teuer.",
+      "fuerDich": "Du hast kein Öl gekauft. Nur in deinem Multi-Asset steckt ein kleiner Anteil Rohstoffe. Im Alltag spürst du den Ölpreis eher beim Tanken und Heizen.",
+      "fest": "Seit Ende Februar gibt es Krieg im Iran. Ende März kostete ein Fass Öl zeitweise rund 120 Dollar. Nach Angaben von Trump war am 31. Dezember über neue Angriffe noch nichts entschieden.",
+      "einschaetzung": "Neue Angriffe könnten Öl noch teurer machen. Beruhigt sich die Lage, kann der Preis auch wieder sinken. Einige Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Sicher ist nichts davon.",
+      "quellen": [
+        {
+          "name": "Global Oil Shock, Ölpreis 31. Dezember (Englisch)",
+          "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/"
+        },
+        {
+          "name": "MS Aktuell, Ölpreis 31. Dezember",
+          "url": "https://ms-aktuell.de/welt/oelpreis-silvester-iran-31-12-2026/"
+        },
+        {
+          "name": "aktiencheck, Öl",
+          "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
+        },
+        {
+          "name": "Wikipedia, Folgen des Iran-Kriegs (Englisch)",
+          "url": "https://en.wikipedia.org/wiki/Economic_impact_of_the_2026_Iran_war"
+        }
+      ]
+    },
     {
       "id": "n-gold",
       "thema": "b-gold",
@@ -441,27 +569,6 @@
         {
           "name": "finanzen.at, Rekord im Januar (Englisch)",
           "url": "https://www.finanzen.at/nachrichten/aktien/gold-extends-record-rally-on-dollar-weakness-1035760326"
-        }
-      ]
-    },
-    {
-      "id": "n-oel",
-      "thema": "b-oel",
-      "datum": "2026-12-23",
-      "titel": "Öl wurde etwas billiger",
-      "zeile": "Am 23. Dezember kostete es 3,5 Prozent weniger als am Vortag.",
-      "passiert": "Am 23. Dezember kostete Öl 3,5 Prozent weniger als am Vortag. Trump hatte einen sofortigen Angriff auf den Iran ausgeschlossen. Ein Fass Brent kostete am 24. Dezember rund 90 Dollar. Das ist trotzdem fast die Hälfte mehr als zu Beginn des Jahres.",
-      "fuerDich": "An deinen Anlagen merkst du davon wenig. Im Alltag spürst du den Ölpreis eher beim Tanken und Heizen.",
-      "fest": "Seit Ende Februar gibt es Krieg im Iran. Ende März kostete ein Fass Öl zeitweise rund 120 Dollar. Durch die Meerenge von Hormus fährt normalerweise etwa ein Fünftel des Öls der Welt.",
-      "einschaetzung": "Angriffe auf Tanker sorgen weiter für Unruhe. Einige Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Das würde den Preis eher drücken. Sicher ist das nicht.",
-      "quellen": [
-        {
-          "name": "aktiencheck, Öl",
-          "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
-        },
-        {
-          "name": "Wikipedia, Folgen des Iran-Kriegs (Englisch)",
-          "url": "https://en.wikipedia.org/wiki/Economic_impact_of_the_2026_Iran_war"
         }
       ]
     },
@@ -623,13 +730,21 @@
     },
     {
       "thema": "b-oel",
-      "datum": "2026-12-25",
+      "datum": "2026-12-31",
       "lage": "Eher ungünstig",
-      "fazit": "Im Moment spricht mehr dagegen als dafür. Der Preis ist nach dem Krieg im Iran schon hoch. Viele Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Dann würde der Preis eher fallen.",
-      "dafuer": "Wird es im Nahen Osten wieder schlimmer, kann der Preis schnell steigen. Vorhersehen kann das niemand.",
-      "dagegen": "Die Bank Goldman Sachs rechnet damit, dass ein Fass Ende 2027 etwa 78 Dollar kostet. Am 24. Dezember 2026 waren es rund 90 Dollar.",
+      "fazit": "Im Moment spricht mehr dagegen als dafür. Der Preis ist durch den Krieg im Iran schon hoch und springt stark hin und her. Viele Fachleute erwarten für 2027 mehr Öl, als gebraucht wird. Dann würde der Preis eher fallen.",
+      "dafuer": "Trump prüft neue Angriffe auf den Iran. Kommt es dazu, kann der Preis schnell weiter steigen. Vorhersehen kann das niemand.",
+      "dagegen": "Die Bank Goldman Sachs rechnet damit, dass ein Fass Ende 2027 etwa 78 Dollar kostet. Am 31. Dezember 2026 waren es rund 90 Dollar.",
       "wende": "Neue Kämpfe oder weniger Öl aus den Ölländern würden den Preis eher steigen lassen.",
       "quellen": [
+        {
+          "name": "Global Oil Shock, Ölpreis 31. Dezember (Englisch)",
+          "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/"
+        },
+        {
+          "name": "MS Aktuell, Ölpreis 31. Dezember",
+          "url": "https://ms-aktuell.de/welt/oelpreis-silvester-iran-31-12-2026/"
+        },
         {
           "name": "aktiencheck, Öl",
           "url": "https://aktiencheck.de/artikel/oelpreis-brent-jahresplus-49-prozent-goldman-ueberschuss-2027-24-12-2026-22-uhr"
@@ -754,7 +869,7 @@
       "titel": "Frist für das Chip-Gesetz",
       "zeile": "Es soll ohne Trumps Unterschrift gelten.",
       "heute": "Heute tritt wohl das Chip-Gesetz in Kraft.",
-      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump hat am 27. Dezember gesagt, dass er das Gesetz nicht unterschreibt, es aber auch nicht stoppt. Läuft die Frist ab, gilt es auch ohne ihn. Mehrere Medien nennen den 1. Januar als Tag, eines den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
+      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump unterschreibt das Gesetz nicht, stoppt es aber auch nicht. Läuft die Frist ab, gilt es auch ohne ihn. CBS News und andere Medien nennen den 1. Januar als Tag, eines den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
       "gut": "Es gibt Klarheit, und China antwortet zurückhaltend.",
       "wenigerGut": "China antwortet mit harten Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen. Dann können Chip-Aktien wie Nvidia stark schwanken.",
       "betrifft": [
@@ -763,6 +878,14 @@
         "MSCI World"
       ],
       "quellen": [
+        {
+          "name": "CBS News, 30. Dezember (Englisch)",
+          "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+        },
+        {
+          "name": "FinanceFeeds, 31. Dezember (Englisch)",
+          "url": "https://financefeeds.com/nvidia-stock-chip-export-law-what-changes-friday/"
+        },
         {
           "name": "Fortune (Englisch)",
           "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect"
@@ -1073,13 +1196,21 @@
       "titel": "Nvidia",
       "name": "Einzelne Aktie",
       "vielLos": true,
-      "zeile": "Am 30. Dezember 2,5 Prozent tiefer als am Vortag. Sie steht noch rund 40 Prozent unter ihrem Rekord vom 6. Oktober.",
+      "zeile": "Am 31. Dezember 1,3 Prozent tiefer als am Vortag. Sie steht noch mehr als 40 Prozent unter ihrem Rekord vom 6. Oktober.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
       "achten": "Kommt der große Auftrag von SpaceX wirklich? Das Chip-Gesetz soll ab dem 1. Januar gelten. Wie antwortet China? US-Behörden untersuchen, ob Nvidia Regeln für den Verkauf ins Ausland verletzt hat. Was kommt dabei heraus? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
         {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+        },
+        {
+          "name": "Investing.com, Nvidia 2026 (Englisch)",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-closes-2026-down-28-erases-13-trillion-in-value-5109100"
+        },
+        {
+          "name": "CBS News, 30. Dezember (Englisch)",
+          "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
         },
         {
           "name": "Spectrum News, 28. Dezember (Englisch)",
@@ -1128,10 +1259,14 @@
       "titel": "MSCI World",
       "name": "iShares Core MSCI World",
       "imDepot": "ISHSIII-CORE MSCI WLD DLA",
-      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 30. Dezember 0,8 Prozent tiefer als am Vortag.",
+      "zeile": "Keine eigene Nachricht. Der S&P 500 schloss am 31. Dezember 0,9 Prozent tiefer als am Vortag.",
       "was": "Ein ETF mit rund 1.250 großen und mittleren Firmen aus Industrieländern. Er ist der Kern deiner Anlagen und für viele Jahre gedacht. Läuft es bei einer Firma schlecht, fangen andere das oft auf.",
       "achten": "Viele der größten Firmen darin kommen aus den USA, auch Nvidia. Was dort passiert, spürst du hier mit.",
       "quellen": [
+        {
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+        },
         {
           "name": "MSCI (Englisch)",
           "url": "https://www.msci.com/indexes/index/990100/msci-world-index"
@@ -1139,10 +1274,6 @@
         {
           "name": "Börse Frankfurt",
           "url": "https://live.deutsche-boerse.com/index/msci-world?mic=ARIVA"
-        },
-        {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
         }
       ]
     },
@@ -1151,17 +1282,21 @@
       "titel": "S&P 500",
       "name": "iShares Core S&P 500",
       "imDepot": "ISHSVII-CORE S+P500 DLACC",
-      "zeile": "Am 30. Dezember 0,8 Prozent tiefer als am Vortag.",
+      "zeile": "Am 31. Dezember 0,9 Prozent tiefer als am Vortag.",
       "was": "Ein ETF mit rund 500 großen Firmen aus den USA. Er gehört zum Kern deiner Anlagen und ist für viele Jahre gedacht.",
-      "achten": "Er liegt noch rund 6 Prozent unter seinem Rekord vom 6. Oktober. Wichtig sind jetzt die US-Zinsen im Januar und der Streit um Computerchips.",
+      "achten": "Er liegt noch mehr als 6 Prozent unter seinem Rekord vom 6. Oktober. Wichtig sind jetzt die US-Zinsen im Januar, die Lage im Iran und der Streit um Computerchips.",
       "quellen": [
         {
-          "name": "finanzen.net, Börsenschluss New York 30. Dezember",
-          "url": "https://www.finanzen.net/nachricht/aktien/roundup-aktien-new-york-schluss-schwacher-vorletzter-handelstag-2026-16138671"
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
         },
         {
-          "name": "Yahoo Finance, Börse am 30. Dezember (Englisch)",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+          "name": "ARIVA, Börsenschluss New York 31. Dezember",
+          "url": "https://www.ariva.de/news/roundup-aktien-new-york-schluss-verluste-am-letzten-12255321"
+        },
+        {
+          "name": "The Motley Fool, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
         }
       ]
     },
@@ -1205,10 +1340,14 @@
       "titel": "Multi-Asset",
       "name": "Amundi Multi-Asset Portfolio",
       "imDepot": "AMU.MU.AS.PTF U.ETF DIST",
-      "zeile": "Keine eigene Nachricht. Höhere Zinsen bremsen eher die Anleihen.",
+      "zeile": "Keine eigene Nachricht. Am 31. Dezember stiegen die Zinsen für US-Staatsanleihen. Das bremst eher den Teil mit Anleihen.",
       "was": "Eine fertige Mischung: vor allem Aktien aus aller Welt, dazu Anleihen und einige Rohstoffe. Eine Anleihe ist Geld, das man einem Staat oder einer Firma leiht. Einmal im Jahr wird die Mischung wieder geradegerückt.",
       "achten": "Steigen die Zinsen, fallen meist die Kurse der Anleihen. Dafür bringen neue Anleihen später mehr Zinsen. Die US-Notenbank hält weitere Erhöhungen im Jahr 2027 für wahrscheinlich.",
       "quellen": [
+        {
+          "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+          "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+        },
         {
           "name": "Amundi (PDF)",
           "url": "https://www.amundietf.de/pdfDocuments/Amundi_Verm%C3%B6gensaufbau_Multi-Asset_Portfolio_UCITS_ETF_September_2026.pdf"
@@ -1263,6 +1402,29 @@
     }
   ],
   "rueckblick": [
+    {
+      "datum": "2026-12-31",
+      "satz": "Der S&P 500 beendete das Jahr 2026 rund 6 Prozent höher als 2025. Es war sein schwächstes Jahr seit 2022.",
+      "fuer": [
+        "a-sp500",
+        "a-world"
+      ],
+      "quelle": {
+        "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
+        "url": "https://www.kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
+      }
+    },
+    {
+      "datum": "2026-12-31",
+      "satz": "Nvidia beendete das Jahr 2026 rund 28 Prozent tiefer als 2025. Bis Oktober war die Aktie noch stark gestiegen.",
+      "fuer": [
+        "a-nvidia"
+      ],
+      "quelle": {
+        "name": "Investing.com, Nvidia 2026 (Englisch)",
+        "url": "https://www.investing.com/news/stock-market-news/nvidia-closes-2026-down-28-erases-13-trillion-in-value-5109100"
+      }
+    },
     {
       "datum": "2026-12-30",
       "satz": "Die US-Notenbank hat ihren Zins am 9. Dezember erhöht. Fast alle dort halten weitere Schritte für wahrscheinlich nötig.",
@@ -1669,6 +1831,11 @@
     }
   ],
   "tagebuch": [
+    {
+      "datum": "2026-12-31",
+      "lage": "ruhig",
+      "satz": "Der S&P 500 schloss 0,9 Prozent tiefer als am Vortag, Frankfurt hatte zu. Öl wurde teurer, weil Trump Angriffe auf den Iran prüft."
+    },
     {
       "datum": "2026-12-30",
       "lage": "ruhig",
