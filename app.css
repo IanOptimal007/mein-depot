@@ -294,7 +294,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radiu
 .breit body{font-size:1.0625rem}
 .breit{--pb:min(33vw,480px);--rand:max(clamp(20px,2.1vw,34px),calc(var(--uhr) + 8px));--bw:max(49.6vw,84vh);--oben:calc(var(--rand) + 104px)}
 .breit #app{max-width:none;height:100vh;min-height:0;overflow:hidden;background:var(--himmel)}
-.breit .hero{position:fixed;inset:0;aspect-ratio:auto}
+.breit .hero{position:fixed;inset:0;height:auto}
 .breit #tief{inset:auto;left:calc(42.5vw - var(--bw)/2);bottom:calc(var(--bw)*-.095);width:var(--bw);height:calc(var(--bw)*1.45)}
 /* Alles Breite reicht 0,8 Handybreiten nach links und 0,75 nach rechts über das Handybild hinaus */
 .breit .scene,.breit .feuer,.breit #luft,.breit #snow,.breit #leben,.breit #arbeiter,.breit #nachtbild{left:-80%;right:auto;width:255%}
