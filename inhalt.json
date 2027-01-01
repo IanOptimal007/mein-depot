@@ -1,14 +1,14 @@
 {
-  "stand": "2026-12-31",
-  "standText": "31. Dezember 2026, abends",
+  "stand": "2027-01-01",
+  "standText": "1. Januar 2027, abends",
   "tageslage": "ruhig",
   "heute": {
-    "ueberschrift": "Die Börsen machen Pause",
+    "ueberschrift": "Ruhige Tage ohne Börse",
     "titel": "Heute musst du nichts tun.",
-    "text": "Am 1. Januar sind die Börsen zu, die Kurse stehen also still. Eine Nachricht lohnt sich, wenn du Zeit hast.",
+    "text": "Bis zum 4. Januar wird in Frankfurt und New York nicht gehandelt, die Kurse stehen also still. Eine Nachricht lohnt sich, wenn du Zeit hast.",
     "hinweis": null,
     "status": {
-      "vom": "2026-12-31",
+      "vom": "2027-01-01",
       "stufe": "wissen",
       "ziel": "n-iran"
     }
@@ -16,9 +16,9 @@
   "nachrichten": [
     {
       "id": "n-iran",
-      "datum": "2026-12-31",
-      "titel": "Sorge um den Iran macht Öl teurer",
-      "zeile": "Die Kurse in den USA gaben am letzten Handelstag etwas nach.",
+      "datum": "2027-01-01",
+      "titel": "Iran plant Gespräche, die Sorge bleibt",
+      "zeile": "Trump sagte am 31. Dezember, es stehe nichts unmittelbar bevor.",
       "wirkung": [
         {
           "lage": "schlecht",
@@ -52,13 +52,13 @@
       ],
       "langfristig": {
         "lage": "offen",
-        "satz": "Bisher prüft Trump die Angriffe nur. Bleibt es ruhig, kann der Ölpreis auch wieder sinken. Wird der Krieg größer, könnte Energie länger teuer bleiben."
+        "satz": "Bisher prüft Trump neue Angriffe nur. Bleibt es ruhig, kann der Ölpreis auch wieder sinken. Wird der Krieg größer, könnte Energie länger teuer bleiben."
       },
-      "passiert": "Laut New York Times überlegt Trump, den Iran wieder stärker anzugreifen. Öl der Sorte Brent kostete deshalb am 31. Dezember rund 90 Dollar je Fass, etwa 7 Prozent mehr als am Vortag. Der S&P 500 schloss 0,9 Prozent tiefer als am Vortag. Auch die Zinsen für Geld, das man dem amerikanischen Staat leiht, stiegen.",
+      "passiert": "Der Iran will in den nächsten Tagen die Außenminister von fünf Ländern der Region empfangen, darunter Katar und die Türkei. Trump prüft neue Angriffe auf den Iran. Am 31. Dezember sagte er, es stehe nichts unmittelbar bevor. Ausgeschlossen hat er sie nicht. Die Sorge hat Öl verteuert: Ein Fass der Sorte Brent kostete am 31. Dezember rund 90 Dollar, etwa 7 Prozent mehr als am Vortag. Der S&P 500 schloss 0,9 Prozent tiefer als am Vortag.",
       "kette": [
         {
           "was": "Trump prüft neue Angriffe auf den Iran",
-          "warum": "Seit Ende Februar gibt es dort Krieg. Zuletzt galt eine brüchige Waffenruhe."
+          "warum": "Seit Ende Februar gibt es dort Krieg. Direkte Gespräche zwischen beiden Ländern kommen seit Monaten kaum voran."
         },
         {
           "was": "Öl wird teurer",
@@ -84,9 +84,29 @@
         }
       ],
       "fuerDich": "0,9 Prozent an einem Tag sind für den S&P 500 eine normale Bewegung. Im Alltag könntest du teures Öl beim Tanken und Heizen merken. Dein Plan ist auf viele Jahre angelegt. Du musst nichts tun.",
-      "fest": "Nach Angaben von Trump war am 31. Dezember noch nichts entschieden. Der Iran sagt, er sei auf einen Krieg vorbereitet. Am 1. Januar sind die Börsen in Frankfurt und New York zu. Am 4. Januar wird wieder gehandelt.",
-      "einschaetzung": "Ob es neue Angriffe gibt, weiß niemand. Der Iran meldet auch brennende Tanker bei Hormus. Unabhängig bestätigt war das am 31. Dezember nicht. Katar und Oman versuchen zu vermitteln. Am 4. Januar können die Kurse stärker schwanken, in beide Richtungen.",
+      "fest": "Am 1. Januar war nach allem, was bekannt ist, kein neuer Angriff beschlossen. Großbritannien hat Personal aus seiner Botschaft im Iran abgezogen. Am 1. Januar waren die Börsen in Frankfurt und New York zu. Am 4. Januar wird wieder gehandelt.",
+      "einschaetzung": "Ob es neue Angriffe gibt, weiß niemand. In der Nacht zum 1. Januar berichteten Menschen im Iran von Explosionen. Die USA und der Iran sagen beide, es habe keinen Angriff gegeben. Katar versucht zu vermitteln. Am 4. Januar können die Kurse stärker schwanken, in beide Richtungen.",
       "quellen": [
+        {
+          "name": "Euronews, 1. Januar (Englisch)",
+          "url": "https://www.euronews.com/2027/01/01/mystery-explosions-rock-iran-on-new-years-night-as-trump-accuses-tehran-of-misbehaving"
+        },
+        {
+          "name": "Irish Times, 1. Januar (Englisch)",
+          "url": "https://www.irishtimes.com/world/us/2027/01/01/trump-say-nothing-imminent-on-iran-amid-worries-of-new-strikes/"
+        },
+        {
+          "name": "Schwäbische Post, 1. Januar",
+          "url": "https://www.schwaebische-post.de/welt/politik/trump-prueft-iran-schlag-moegliche-angriffe-treiben-den-oelpreis-zr-94661054.html"
+        },
+        {
+          "name": "Al Jazeera, Treffen im Iran (Englisch)",
+          "url": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-meeting-with-five-regional-countries-why-it-matters"
+        },
+        {
+          "name": "CNBC, 1. Januar (Englisch)",
+          "url": "https://cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html"
+        },
         {
           "name": "Global Oil Shock, Ölpreis 31. Dezember (Englisch)",
           "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/"
@@ -94,10 +114,6 @@
         {
           "name": "MS Aktuell, Ölpreis 31. Dezember",
           "url": "https://ms-aktuell.de/welt/oelpreis-silvester-iran-31-12-2026/"
-        },
-        {
-          "name": "MS Aktuell, Tanker bei Hormus",
-          "url": "https://ms-aktuell.de/welt/iran-tankerbraende-hormus-31-12-2026/"
         },
         {
           "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
@@ -121,7 +137,7 @@
       "id": "n-chips",
       "datum": "2026-12-27",
       "titel": "Das Chip-Gesetz kommt ohne Trumps Unterschrift",
-      "zeile": "Es soll ab dem 1. Januar gelten. China droht mit einer Antwort.",
+      "zeile": "Die meisten Berichte nennen den 1. Januar als ersten Tag. China droht.",
       "wirkung": [
         {
           "lage": "schlecht",
@@ -154,9 +170,9 @@
       ],
       "langfristig": {
         "lage": "ja",
-        "satz": "Ein Gesetz wirkt über Jahre, nicht nur ein paar Tage. Für Chipfirmen könnte China als Kunde kleiner werden. In Kraft ist es noch nicht, aber Trump hält es nicht auf."
+        "satz": "Ein Gesetz wirkt über Jahre, nicht nur ein paar Tage. Für Chipfirmen könnte China als Kunde kleiner werden."
       },
-      "passiert": "Trump hat am 27. Dezember gesagt, dass er das neue Chip-Gesetz nicht unterschreibt. Er stoppt es aber auch nicht. Deshalb wird es nach Angaben von CBS News am 1. Januar trotzdem Gesetz. Es soll die stärksten Computerchips von China fernhalten. Das chinesische Außenministerium drohte am 24. Dezember mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
+      "passiert": "Trump hat am 27. Dezember gesagt, dass er das neue Chip-Gesetz nicht unterschreibt. Er stoppt es aber auch nicht. Deshalb wird es trotzdem Gesetz. Die meisten Berichte nennen dafür den 1. Januar, einzelne den 2. Januar. Es soll die stärksten Computerchips von China fernhalten. Das chinesische Außenministerium drohte am 24. Dezember mit entschlossenen Gegenmaßnahmen. Welche das sind, sagte es nicht.",
       "kette": [
         {
           "was": "Das Chip-Gesetz",
@@ -195,8 +211,16 @@
       ],
       "fuerDich": "Das betrifft vor allem deine Nvidia-Aktie. Am 31. Dezember schloss sie 1,3 Prozent tiefer als am Vortag. Für Nvidia ist das eine normale Bewegung. Nvidia steckt auch in deinem MSCI World und in deinem S&P 500. Dort verteilt es sich auf viele Firmen.",
       "fest": "Laut einem Fachbericht gelten erste Regeln sofort: Für die stärksten Chips gibt es keine Erlaubnis mehr, und Strafen werden höher. Andere Regeln folgen erst in den Monaten danach. Etwas schwächere Chips wie der H200 von Nvidia dürfen laut CBS News weiter verkauft werden.",
-      "einschaetzung": "CBS News schreibt, dass das Gesetz die Gewinne von Nvidia wohl kaum trifft. Denn Nvidia rechnet in diesem Quartal schon ohne Umsatz mit Rechenzentren in China. Unsicher ist, was China macht. Laut einem Bericht vom 23. Dezember überlegt das Land, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Dazu kommt neuer Streit: Trump hat am 30. Dezember auch ein Gesetz gegen Autos aus China unterschrieben. China hat das am 31. Dezember scharf kritisiert.",
+      "einschaetzung": "CBS News schreibt, dass das Gesetz die Gewinne von Nvidia wohl kaum trifft. Denn Nvidia rechnet in diesem Quartal schon ohne Umsatz mit Rechenzentren in China. Unsicher ist, was China macht. Bis zum 31. Dezember hatte es keinen genauen Schritt angekündigt. Laut einem Bericht vom 23. Dezember überlegt das Land, weniger seltene Erden zu liefern. Das sind Rohstoffe, die viele Fabriken brauchen. Dazu kommt neuer Streit: Trump hat am 30. Dezember auch ein Gesetz gegen Autos aus China unterschrieben. China hat das am 31. Dezember scharf kritisiert.",
       "quellen": [
+        {
+          "name": "Roic, 1. Januar (Englisch)",
+          "url": "https://www.roic.ai/news/us-chip-export-curbs-set-to-become-law-without-trumps-signature-01-01-2027"
+        },
+        {
+          "name": "Storm Media, 31. Dezember (Englisch)",
+          "url": "https://world.storm.mg/articles/1196227"
+        },
         {
           "name": "CBS News, 30. Dezember (Englisch)",
           "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
@@ -471,7 +495,7 @@
       "kette": null,
       "dran": null,
       "fuerDich": "Dein DAX-ETF folgt dem DAX, dein S&P-500-ETF dem S&P 500. Die Zahlen meinen das ganze Jahr 2026. Du bist erst seit Kurzem dabei, deshalb steht in deinem Depot eine andere Zahl. Du musst nichts tun.",
-      "fest": "Am 1. Januar sind beide Börsen zu. In Frankfurt und New York wird am 4. Januar wieder gehandelt. Der DAX liegt etwa 1,5 Prozent unter seinem Rekord vom November, der S&P 500 mehr als 6 Prozent unter seinem Rekord vom 6. Oktober.",
+      "fest": "Am 1. Januar waren beide Börsen zu. In Frankfurt und New York wird am 4. Januar wieder gehandelt. Der DAX liegt etwa 1,5 Prozent unter seinem Rekord vom November, der S&P 500 mehr als 6 Prozent unter seinem Rekord vom 6. Oktober.",
       "einschaetzung": "Rund um die Feiertage wird weniger gehandelt. Dann können Kurse schneller ausschlagen, in beide Richtungen. Das muss nichts bedeuten.",
       "quellen": [
         {
@@ -688,20 +712,20 @@
   "einschaetzungen": [
     {
       "thema": "b-gold",
-      "datum": "2026-12-25",
+      "datum": "2027-01-01",
       "lage": "Noch unklar",
-      "fazit": "Die Lage ist noch unklar. Die großen Banken erwarten, dass Gold bis Ende 2027 wieder steigt. Sie haben ihre Vorhersagen zuletzt aber mehrmals gesenkt. Dass der Preis gefallen ist, reicht als Grund für einen Kauf nicht aus. Es spricht nichts für Eile.",
-      "dafuer": "Notenbanken kaufen weiter viel Gold. Große Banken nennen für Ende 2027 meist 4.100 bis 5.200 Dollar. Am 24. Dezember 2026 waren es etwa 3.640 Dollar.",
-      "dagegen": "Die US-Notenbank hält für 2027 zwei weitere Zinserhöhungen für möglich. Das bremst Gold oft. Und so billig ist es nicht: In Euro kostet es rund ein Drittel mehr als vor zwei Jahren.",
+      "fazit": "Die Lage ist noch unklar. Viele große Banken erwarten, dass Gold bis Ende 2027 wieder steigt. Mehrere haben ihre Vorhersagen zuletzt aber gesenkt oder nach hinten verschoben. Dass der Preis gefallen ist, reicht als Grund für einen Kauf nicht aus. Es spricht nichts für Eile.",
+      "dafuer": "Notenbanken kaufen weiter viel Gold. Die Commerzbank nennt für Ende 2027 rund 4.100 Dollar, Goldman Sachs 4.650 und die UBS 5.000. Am 24. Dezember 2026 waren es etwa 3.640 Dollar.",
+      "dagegen": "Die US-Notenbank hält weitere Zinserhöhungen für wahrscheinlich. Das bremst Gold oft. Der Anbieter State Street hält auch Preise unter 4.000 Dollar für möglich. Und so billig ist Gold nicht: In Euro kostet es rund ein Drittel mehr als vor zwei Jahren.",
       "wende": "Wenn die Zinsen in den USA nicht mehr steigen, würde das Gold eher helfen.",
       "quellen": [
         {
-          "name": "aktiencheck, Gold-Prognosen",
-          "url": "https://aktiencheck.de/artikel/gold-banken-prognosen-2027-spannweite"
+          "name": "finanzen.at, Gold-Prognosen",
+          "url": "https://www.finanzen.at/nachrichten/rohstoffe/kraftiges-comeback-voraus-das-sind-die-goldpreis-prognosen-fuer-2027-1036848430"
         },
         {
-          "name": "Cash., Gold 2027",
-          "url": "https://www.cash-online.de/a/warum-grossbanken-trotz-kurssturz-eine-gold-erholung-fuer-2027-erwarten-734162/"
+          "name": "aktiencheck, Gold, Silber und Öl",
+          "url": "https://aktiencheck.de/artikel/goldpreis-silberpreis-oelpreis-prognose-naechste-woche"
         },
         {
           "name": "aktiencheck, Gold in Euro",
@@ -711,20 +735,24 @@
     },
     {
       "thema": "b-silber",
-      "datum": "2026-12-25",
+      "datum": "2027-01-01",
       "lage": "Noch unklar",
-      "fazit": "Die Lage ist unklar und das Risiko ist hoch. Banken rechnen für Ende 2027 mit höheren Preisen, liegen aber weit auseinander. Silber schwankt viel stärker als deine ETFs. Solche Sprünge muss man aushalten können.",
-      "dafuer": "Mehrere Banken nennen für Ende 2027 zwischen 50 und 90 Dollar. Am 24. Dezember 2026 waren es etwa 42,50 Dollar. Fällt der Dollar, könnte das helfen.",
-      "dagegen": "Hersteller von Solarzellen brauchen weniger Silber. Einige Fachleute erwarten 2027 mehr Silber, als gebraucht wird. Dazu kommen die hohen Zinsen in den USA.",
+      "fazit": "Die Lage ist unklar und das Risiko ist hoch. Die Vorhersagen für 2027 gehen weit auseinander, und mehrere Banken haben ihre zuletzt gesenkt. Silber schwankt viel stärker als deine ETFs. Solche Sprünge muss man aushalten können.",
+      "dafuer": "Die Commerzbank nennt für Ende 2027 rund 50 Dollar, die UBS 65 Dollar. Am 24. Dezember 2026 waren es etwa 42,50 Dollar. Laut der Beratungsfirma Metals Focus wurde 2026 mehr Silber gebraucht, als neu dazukam.",
+      "dagegen": "Hersteller von Solarzellen brauchen weniger Silber. Die Weltbank rechnet für 2027 im Schnitt mit niedrigeren Preisen für Edelmetalle als 2026. Dazu kommen die hohen Zinsen in den USA.",
       "wende": "Sinkende Zinsen oder mehr Bedarf in den Fabriken würden eher helfen.",
       "quellen": [
         {
-          "name": "aktiencheck, Silber-Prognosen",
-          "url": "https://aktiencheck.de/artikel/silberpreis-prognose-2027"
+          "name": "Cash., Silber 2027",
+          "url": "https://www.cash-online.de/a/silberpreis-2027-diese-kursziele-nennen-banken-und-analysten-734302/"
         },
         {
-          "name": "aktiencheck, Silber 2027",
-          "url": "https://aktiencheck.de/artikel/silberpreis-defizit-oder-ueberschuss-das-silver-institute-sieht-35-millionen"
+          "name": "aktiencheck, Gold, Silber und Öl",
+          "url": "https://aktiencheck.de/artikel/goldpreis-silberpreis-oelpreis-prognose-naechste-woche"
+        },
+        {
+          "name": "aktiencheck, Silber-Prognosen",
+          "url": "https://aktiencheck.de/artikel/silberpreis-prognose-2027"
         }
       ]
     },
@@ -757,30 +785,34 @@
     },
     {
       "thema": "b-zinsen",
-      "datum": "2026-12-25",
+      "datum": "2027-01-01",
       "lage": "Gemischt",
       "fazit": "Für dich ist das gemischt. Dein Overnight Return bekommt mehr Zinsen. Aktien und Anleihen haben es dagegen schwerer. Dein Plan passt trotzdem, weil er auf viele Jahre angelegt ist.",
       "dafuer": "Höhere Zinsen helfen allem, was du kurz parkst. Auch neue Anleihen bringen mehr.",
-      "dagegen": "Steigen die Zinsen weiter, kann das die Kurse deiner ETFs bremsen. In den USA sind 2027 zwei weitere Schritte möglich. In Europa sind sich Fachleute nicht einig.",
+      "dagegen": "Steigen die Zinsen weiter, kann das die Kurse deiner ETFs bremsen. In den USA hält die Notenbank das für wahrscheinlich. In Europa sind Fachleute geteilter Meinung: In einer Umfrage erwarten 38 von 73 einen Zins von 3 Prozent, 34 sehen das Ende erreicht.",
       "wende": "Steigen die Preise langsamer, können auch die Zinsen eher wieder sinken.",
       "quellen": [
+        {
+          "name": "aktiencheck, Umfrage zur EZB",
+          "url": "https://aktiencheck.de/artikel/ezb-zinsausblick-2027-oekonomen-einlagensatz-dax"
+        },
         {
           "name": "LBBW",
           "url": "https://www.lbbw.de/artikel/maerkte-verstehen/ezb-zinsentscheid-leitzins-prognosen_ait4bfmrfe_d.html"
         },
         {
-          "name": "Cash., Gold 2027",
-          "url": "https://www.cash-online.de/a/warum-grossbanken-trotz-kurssturz-eine-gold-erholung-fuer-2027-erwarten-734162/"
+          "name": "Stock Analysis, Bericht der US-Notenbank (Englisch)",
+          "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
         }
       ]
     },
     {
       "thema": "b-preise",
-      "datum": "2026-12-25",
+      "datum": "2027-01-01",
       "lage": "Eher ungünstig",
       "fazit": "Die Preise dürften 2027 weiter spürbar steigen. Die Bundesbank rechnet in Deutschland mit 3,2 Prozent. Geld, das ohne Zinsen herumliegt, wird dadurch jedes Jahr etwas weniger wert.",
       "dafuer": "Lebensmittel wurden zuletzt im Schnitt kaum teurer. Für 2028 erwartet die Bundesbank 2,6 Prozent und für 2029 noch 2,1 Prozent.",
-      "dagegen": "Energie ist deutlich teurer als vor einem Jahr. Das kann nach und nach auch andere Dinge teurer machen.",
+      "dagegen": "Energie ist deutlich teurer als vor einem Jahr. Am 31. Dezember ist außerdem der Tankrabatt ausgelaufen. Der ADAC erwartet deshalb höhere Preise beim Tanken. Das kann nach und nach auch andere Dinge teurer machen.",
       "wende": "Wird Öl billiger, entlastet das auch den Alltag.",
       "quellen": [
         {
@@ -790,18 +822,30 @@
         {
           "name": "Newsquawk, Bundesbank (Englisch)",
           "url": "https://www.newsquawk.com/headlines/bundesbank-expects-german-inflation-to-rise-to-32-in-2027-prev-27-in-2026-26-in-2028-and-21-in-2029"
+        },
+        {
+          "name": "Verbraucherschutzforum, Tankrabatt",
+          "url": "https://verbraucherschutzforum.berlin/2026-12-30/tankrabatt-endet-adac-erwartet-hoehere-spritpreise-ab-januar-457861/"
+        },
+        {
+          "name": "aktiencheck, Umfrage zur EZB",
+          "url": "https://aktiencheck.de/artikel/ezb-zinsausblick-2027-oekonomen-einlagensatz-dax"
         }
       ]
     },
     {
       "thema": "b-rechenzentren",
-      "datum": "2026-12-25",
+      "datum": "2027-01-01",
       "lage": "Noch unklar",
       "fazit": "Die Lage ist unklar. Es wird sehr viel gebaut, aber vieles davon auf Kredit. Einzelne Firmen schwanken stark. Über Nvidia und deine ETFs bist du bei künstlicher Intelligenz schon gut dabei.",
       "dafuer": "Die Bank Barclays erwartet, dass 2027 weltweit mehr als 1,5 Billionen Dollar in Rechner und Chips fließen. Das wäre etwa dreimal so viel wie 2025.",
-      "dagegen": "Hohe Zinsen machen die Kredite teurer. Wird weniger gebaut, trifft es diese Firmen zuerst. Vertiv lag am 23. Dezember etwa halb so hoch wie bei seinem Rekord im Mai.",
+      "dagegen": "Hohe Zinsen machen die Kredite teurer. Goldman Sachs erwartet, dass die Ausgaben der großen Technikfirmen 2027 langsamer wachsen. Wird weniger gebaut, trifft es diese Firmen zuerst. Vertiv lag am 23. Dezember etwa halb so hoch wie bei seinem Rekord im Mai.",
       "wende": "Verdienen die Kunden mit künstlicher Intelligenz gutes Geld, wäre das ein gutes Zeichen. Die Zahlen im Februar zeigen mehr.",
       "quellen": [
+        {
+          "name": "aktiencheck, KI-Aktien 2027",
+          "url": "https://aktiencheck.de/artikel/ki-aktien-2027-infrastruktur-monetarisierung"
+        },
         {
           "name": "finanzen.net, Barclays",
           "url": "https://www.finanzen.net/nachricht/aktien/ki-boom-auf-pump-ki-aktien-im-barclays-ausblick-nicht-die-technik-wackelt-sondern-das-geld-00-16099896"
@@ -814,6 +858,52 @@
     }
   ],
   "wochenthemen": [
+    {
+      "id": "w-woche-2027-01-03",
+      "datum": "2027-01-03",
+      "titel": "Warum macht der Streit mit dem Iran Öl teurer?",
+      "zeile": "Es geht um eine schmale Stelle im Meer, die für die ganze Welt wichtig ist.",
+      "passiert": "Kurz vor Silvester wurde bekannt, dass Trump neue Angriffe auf den Iran prüft. Ein Fass Öl der Sorte Brent kostete daraufhin am 31. Dezember rund 90 Dollar, etwa 7 Prozent mehr als am Vortag. Trump sagte an dem Tag auch, es stehe nichts unmittelbar bevor. Der Iran antwortete, er sei auf einen Krieg vorbereitet. Gleichzeitig lädt er die Außenminister von fünf Ländern der Region ein.",
+      "warum": "Der Iran liegt an der Meerenge von Hormus. Durch sie fuhr vor dem Krieg etwa ein Fünftel des Öls der Welt. Der Krieg begann Ende Februar 2026, danach sperrte der Iran die Durchfahrt für viele Schiffe. Ende Dezember kam laut einem Bericht erst wieder etwa 70 Prozent der früheren Menge durch. Versicherungen und Reedereien sind vorsichtig, weil dort Schiffe angegriffen wurden.",
+      "folgen": "Fest steht: Bis zum 1. Januar war kein neuer Angriff bekannt, und Katar vermittelt. Möglich ist vieles. Greifen die USA an, könnte noch weniger Öl durchkommen, und es könnte teurer werden. Kommen die Gespräche voran, könnte der Preis wieder sinken. Goldman Sachs erwartet für Dezember 2027 etwa 78 Dollar je Fass. Auch das ist nur eine Schätzung.",
+      "fuerDich": "Du hast kein Öl gekauft. In deinem Multi-Asset steckt nur ein kleiner Anteil Rohstoffe. Merken könntest du es am ehesten beim Tanken und Heizen. Teures Öl kann auch Aktien bremsen: Der S&P 500 schloss am 31. Dezember 0,9 Prozent tiefer als am Vortag. Das ist eine normale Bewegung. Du musst nichts tun.",
+      "begriffe": [
+        {
+          "name": "Meerenge",
+          "was": "Eine schmale Stelle im Meer zwischen zwei Küsten. Wer dort durchfahren will, hat oft keinen anderen kurzen Weg."
+        },
+        {
+          "name": "Brent",
+          "was": "Eine Ölsorte aus der Nordsee. Nach ihrem Preis richten sich viele andere Ölpreise auf der Welt."
+        },
+        {
+          "name": "Fass",
+          "was": "Das Maß für Öl. Ein Fass sind rund 159 Liter."
+        }
+      ],
+      "quellen": [
+        {
+          "name": "Schwäbische Post, 1. Januar",
+          "url": "https://www.schwaebische-post.de/welt/politik/trump-prueft-iran-schlag-moegliche-angriffe-treiben-den-oelpreis-zr-94661054.html"
+        },
+        {
+          "name": "Euronews, 1. Januar (Englisch)",
+          "url": "https://www.euronews.com/2027/01/01/mystery-explosions-rock-iran-on-new-years-night-as-trump-accuses-tehran-of-misbehaving"
+        },
+        {
+          "name": "The Primary, 1. Januar (Englisch)",
+          "url": "https://theprimary.com/government/2027-01-01/trump-iran-strike-oil-prices"
+        },
+        {
+          "name": "Wikipedia, Meerenge von Hormus (Englisch)",
+          "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_campaign"
+        },
+        {
+          "name": "aktiencheck, Gold, Silber und Öl",
+          "url": "https://aktiencheck.de/artikel/goldpreis-silberpreis-oelpreis-prognose-naechste-woche"
+        }
+      ]
+    },
     {
       "id": "w-woche-2026-12-27",
       "datum": "2026-12-27",
@@ -863,80 +953,6 @@
   ],
   "termine": [
     {
-      "id": "t-chips",
-      "datum": "2027-01-01",
-      "unbestaetigt": true,
-      "titel": "Frist für das Chip-Gesetz",
-      "zeile": "Es soll ohne Trumps Unterschrift gelten.",
-      "heute": "Heute tritt wohl das Chip-Gesetz in Kraft.",
-      "worum": "Der US-Kongress will leistungsstarke KI-Chips von China fernhalten. Trump unterschreibt das Gesetz nicht, stoppt es aber auch nicht. Läuft die Frist ab, gilt es auch ohne ihn. CBS News und andere Medien nennen den 1. Januar als Tag, eines den 2. Januar. Am 1. Januar haben die Börsen geschlossen.",
-      "gut": "Es gibt Klarheit, und China antwortet zurückhaltend.",
-      "wenigerGut": "China antwortet mit harten Gegenmaßnahmen, zum Beispiel bei wichtigen Rohstoffen. Dann können Chip-Aktien wie Nvidia stark schwanken.",
-      "betrifft": [
-        "Nvidia",
-        "S&P 500",
-        "MSCI World"
-      ],
-      "quellen": [
-        {
-          "name": "CBS News, 30. Dezember (Englisch)",
-          "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
-        },
-        {
-          "name": "FinanceFeeds, 31. Dezember (Englisch)",
-          "url": "https://financefeeds.com/nvidia-stock-chip-export-law-what-changes-friday/"
-        },
-        {
-          "name": "Fortune (Englisch)",
-          "url": "https://fortune.com/2026/12/30/one-of-chinas-budding-nvidia-challengers-debuts-a-new-ai-training-chip-just-days-before-new-export-controls-take-effect"
-        },
-        {
-          "name": "Spectrum News, 28. Dezember (Englisch)",
-          "url": "https://spectrumlocalnews.com/nc/triad/politics/2026/12/28/chip-export-controls-to-become-law-without-trump-signature"
-        },
-        {
-          "name": "ARIVA, 27. Dezember",
-          "url": "https://ariva.de/news/trump-will-gesetz-zu-chip-exporten-doch-nicht-unterzeichnen-12252294"
-        },
-        {
-          "name": "KSAT (Englisch)",
-          "url": "https://www.ksat.com/news/politics/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him/"
-        },
-        {
-          "name": "onvista, 27. Dezember",
-          "url": "https://www.onvista.de/news/2026/12-27-china-haelt-ergebnisse-zu-us-handelshemmnissen-vorerst-zurueck-0-10-26597286"
-        },
-        {
-          "name": "Al Jazeera (Englisch)",
-          "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
-        },
-        {
-          "name": "CBS News (Englisch)",
-          "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
-        },
-        {
-          "name": "AIStockWire (Englisch)",
-          "url": "https://aistockwire.com/blog/when-does-chip-export-bill-take-effect-nvidia-nvda-asml-december-2026"
-        },
-        {
-          "name": "Stock Analysis (Englisch)",
-          "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
-        },
-        {
-          "name": "Washington Examiner (Englisch)",
-          "url": "https://www.washingtonexaminer.com/news/white-house/4843536/trump-export-control-bill-veto-constitutional-quirk/"
-        },
-        {
-          "name": "24/7 Wall St. (Englisch)",
-          "url": "https://247wallst.com/investing/2026/12/23/trump-says-the-china-chip-bill-could-send-chip-stocks-down-very-substantially/"
-        },
-        {
-          "name": "Handelsblatt",
-          "url": "https://www.handelsblatt.com/politik/international/handel-china-erwaegt-offenbar-exportverbot-fuer-seltene-erden/100279966.html"
-        }
-      ]
-    },
-    {
       "id": "t-steuer",
       "datum": "2027-01-04",
       "titel": "Kleine Steuer auf ETFs",
@@ -962,13 +978,39 @@
       ]
     },
     {
+      "id": "t-deinflation",
+      "datum": "2027-01-05",
+      "uhrzeit": "14:00 Uhr",
+      "titel": "Neue Preise aus Deutschland",
+      "zeile": "Die Inflation im Dezember.",
+      "heute": "Heute kommen neue Inflationszahlen aus Deutschland.",
+      "worum": "Es kommt eine erste Schätzung, wie stark die Preise in Deutschland im Dezember gestiegen sind. Im November waren sie 2,6 Prozent höher als ein Jahr davor. Fachleute erwarten für Dezember etwa 2,9 Prozent.",
+      "gut": "Die Preise steigen langsamer als erwartet. Das entlastet den Alltag und die EZB, die Notenbank für den Euro.",
+      "wenigerGut": "Die Preise steigen schneller als erwartet. Dann werden höhere Zinsen etwas wahrscheinlicher.",
+      "betrifft": [
+        "DAX",
+        "Overnight Return",
+        "Multi-Asset"
+      ],
+      "quellen": [
+        {
+          "name": "aktiencheck, Datenwoche",
+          "url": "https://aktiencheck.de/artikel/datenwoche-zum-jahresstart-inflation-arbeitsmarkt-us-jobs-was-bewegt-den-dax"
+        },
+        {
+          "name": "finanzen.ch, Wochenvorschau",
+          "url": "https://www.finanzen.ch/nachrichten/aktien/wochenvorschau-4-bis-10-januar-2027-1-kw-1036851987"
+        }
+      ]
+    },
+    {
       "id": "t-euinflation",
       "datum": "2027-01-06",
       "uhrzeit": "11:00 Uhr",
       "titel": "Neue Preise aus dem Euroraum",
       "zeile": "Die Inflation im Dezember.",
       "heute": "Heute kommen neue Inflationszahlen aus dem Euroraum.",
-      "worum": "Das Statistikamt der EU meldet, wie stark die Preise im Dezember gestiegen sind. Im November waren sie 3,7 Prozent höher als ein Jahr davor. Die Notenbank für den Euro, kurz EZB, möchte 2 Prozent erreichen.",
+      "worum": "Das Statistikamt der EU meldet, wie stark die Preise im Dezember gestiegen sind. Im November waren sie 3,7 Prozent höher als ein Jahr davor. Fachleute erwarten für Dezember etwa denselben Wert. Die Notenbank für den Euro, kurz EZB, möchte 2 Prozent erreichen.",
       "gut": "Die Preise steigen langsamer. Dann sinkt der Druck auf die EZB, die Zinsen zu erhöhen.",
       "wenigerGut": "Die Preise steigen schneller als erwartet. Dann werden höhere Zinsen wahrscheinlicher.",
       "betrifft": [
@@ -981,6 +1023,14 @@
         {
           "name": "aktiencheck, Börsentermine",
           "url": "https://aktiencheck.de/boersentermine/eurozone-inflation"
+        },
+        {
+          "name": "aktiencheck, Datenwoche",
+          "url": "https://aktiencheck.de/artikel/datenwoche-zum-jahresstart-inflation-arbeitsmarkt-us-jobs-was-bewegt-den-dax"
+        },
+        {
+          "name": "FX Leaders, Wochenvorschau (Englisch)",
+          "url": "https://www.fxleaders.com/news/2027/01/01/week-ahead-us-jobs-report-nfp-ism-eurozone-inflation/"
         }
       ]
     },
@@ -991,7 +1041,7 @@
       "titel": "Arbeitsmarkt in den USA",
       "zeile": "Wie viele Menschen haben Arbeit?",
       "heute": "Heute kommen neue Zahlen zum US-Arbeitsmarkt.",
-      "worum": "Die USA melden, wie viele Stellen im Dezember dazukamen. Im November gab es kaum Veränderung. Die Arbeitslosenquote lag bei 4,0 Prozent.",
+      "worum": "Die USA melden, wie viele Stellen im Dezember dazukamen. Im November gab es kaum Veränderung. Die Arbeitslosenquote lag bei 4,0 Prozent. Für Dezember erwarten Fachleute rund 70.000 neue Stellen und eine Quote von 4,1 Prozent.",
       "gut": "Zahlen im erwarteten Rahmen. Dann bleibt es an der Börse meist ruhig.",
       "wenigerGut": "Eine große Überraschung. Sehr starke Zahlen sprechen für höhere Zinsen, sehr schwache für eine schwächere Wirtschaft.",
       "betrifft": [
@@ -1007,6 +1057,14 @@
         {
           "name": "US-Statistikamt, November (Englisch)",
           "url": "https://www.bls.gov/news.release/empsit.htm"
+        },
+        {
+          "name": "FX Leaders, Wochenvorschau (Englisch)",
+          "url": "https://www.fxleaders.com/news/2027/01/01/week-ahead-us-jobs-report-nfp-ism-eurozone-inflation/"
+        },
+        {
+          "name": "aktiencheck, Datenwoche",
+          "url": "https://aktiencheck.de/artikel/datenwoche-zum-jahresstart-inflation-arbeitsmarkt-us-jobs-was-bewegt-den-dax"
         }
       ]
     },
@@ -1198,7 +1256,7 @@
       "vielLos": true,
       "zeile": "Am 31. Dezember 1,3 Prozent tiefer als am Vortag. Sie steht noch mehr als 40 Prozent unter ihrem Rekord vom 6. Oktober.",
       "was": "Nvidia baut Computerchips, vor allem für künstliche Intelligenz. Es ist deine einzige einzelne Aktie. Läuft es bei dieser einen Firma schlecht, gleicht das niemand aus. Deshalb schwankt sie stärker als deine ETFs.",
-      "achten": "Kommt der große Auftrag von SpaceX wirklich? Das Chip-Gesetz soll ab dem 1. Januar gelten. Wie antwortet China? US-Behörden untersuchen, ob Nvidia Regeln für den Verkauf ins Ausland verletzt hat. Was kommt dabei heraus? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
+      "achten": "Kommt der große Auftrag von SpaceX wirklich? Das Chip-Gesetz gilt nach den meisten Berichten ab dem 1. Januar. Wie antwortet China? US-Behörden untersuchen, ob Nvidia Regeln für den Verkauf ins Ausland verletzt hat. Was kommt dabei heraus? Der Chef Jensen Huang steht in der Kritik. Für den Fall, dass er ausfällt, gibt es jetzt ein Notfallteam. Mitte 2027 schaut ihr gemeinsam, wie es mit der Aktie weitergeht.",
       "quellen": [
         {
           "name": "Kiplinger, Börsenschluss 31. Dezember (Englisch)",
@@ -1207,6 +1265,10 @@
         {
           "name": "Investing.com, Nvidia 2026 (Englisch)",
           "url": "https://www.investing.com/news/stock-market-news/nvidia-closes-2026-down-28-erases-13-trillion-in-value-5109100"
+        },
+        {
+          "name": "Roic, 1. Januar (Englisch)",
+          "url": "https://www.roic.ai/news/us-chip-export-curbs-set-to-become-law-without-trumps-signature-01-01-2027"
         },
         {
           "name": "CBS News, 30. Dezember (Englisch)",
@@ -1804,6 +1866,18 @@
     ]
   },
   "briefe": [
+    {
+      "id": "brief-2027-01-03",
+      "von": "Dein Tal",
+      "datum": "2027-01-03",
+      "titel": "Ein ruhiger Blick aufs neue Jahr",
+      "absaetze": [
+        "Das Börsenjahr 2026 ist vorbei. Der DAX schloss an seinen letzten drei Handelstagen jedes Mal etwas höher als am Handelstag davor. Der S&P 500 gab an allen vier Tagen etwas nach. Über das ganze Jahr stehen beide trotzdem höher als Ende 2025: der DAX rund 8,5 Prozent, der S&P 500 rund 6 Prozent.",
+        "Die Sorge vor neuen Angriffen auf den Iran hat Öl am 31. Dezember deutlich verteuert. In den USA kommen strengere Regeln für Computerchips und ein Zoll auf Kupfer. Das kann Nvidia und deine ETFs zeitweise bremsen. Dein Plan ist aber auf viele Jahre angelegt.",
+        "Am 4. Januar öffnen die Börsen wieder, und die kleine ETF-Steuer wird fällig. Darum musst du dich nicht kümmern. Am 5. und 6. Januar kommen neue Zahlen zu den Preisen in Deutschland und im Euroraum, am 8. Januar zum Arbeitsmarkt in den USA. Hab einen schönen Sonntag!"
+      ],
+      "gruss": "Dein Tal"
+    },
     {
       "id": "brief-2026-12-27",
       "von": "Dein Tal",
